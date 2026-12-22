@@ -2,65 +2,61 @@
   <img src="docs/banner.png" alt="primitive-radar: spot new cloud attack primitives the day the SDK ships them" width="100%">
 </p>
 
-**primitive-radar** watches cloud SDK model changes, flags new operations that look like
-attack-path primitives, and **backtests its own rules against history** so you know how
-much to trust it. Supports **AWS** (botocore) and **GCP** (Discovery documents).
+Cloud providers ship new APIs every week. Most are boring. Every so often one is a new way
+to mint a credential, run code, or hand a service a role, and the SDK model files show it
+the day it ships. Nobody reads those files. primitive-radar does.
 
-## Explain it like I'm five
+## Why this exists
 
-Imagine your cloud account is a big house. Every week the builders (AWS, Google) add new
-doors to it. Most are boring closet doors: a new report setting, a new dashboard. But
-now and then they add a door that leads straight into the vault. It might mint a key, run
-any code you hand it, or quietly switch off the security cameras.
+I build cloud detections off [control-plane chokepoints](https://tresscross.blog/building-cloud-control-plane-detections-with-chokepoints):
+the finite set of API calls an attacker has to make to reach an outcome. The
+[catalog](https://github.com/tresscross/cloud-detection-chokepoints) only knows the
+chokepoints someone has already found. This is the piece that watches for new ones.
 
-The builders *do* publish blueprints for every door: the SDK model files. They just
-don't circle the dangerous ones. primitive-radar reads each new blueprint, circles
-the doors that look like vault doors, and says why.
+It diffs the AWS (botocore) and GCP (Discovery) API models between releases. It scores every
+new operation against seven categories: pass-role, credential minting, code execution,
+policy changes, cross-account sharing, public exposure and logging tampering. Every flag
+says why it fired. Then it backtests itself against history, so you know how much to trust it.
 
-### What problem does this solve?
+## The problem
 
-- **Attack-path tools know yesterday's doors.** Graph tools that map "how could someone
-  escalate in this account" only learn a new trick after someone writes it up. The SDK
-  change is public on day one; the writeup can take months.
-- **Nobody reads 3,000 new APIs a year.** AWS added ~3,400 operations in the last 12
-  months, GCP ~1,900. primitive-radar cuts that to a handful a week worth a human look.
-- **Wildcards grow on their own.** A role with `sagemaker:*` or `roles/editor` gets
-  every new action the day it ships. Today's harmless wildcard can hand out a credential-minting
-  call tomorrow, and nothing tells you.
+- **Attack-path tools know last year's edges.** A pathfinding graph learns a new privesc
+  trick after someone writes it up. The SDK change was public months earlier.
+- **Nobody reads 3,000 new APIs a year.** AWS shipped ~3,400 new operations in the last 12
+  months, GCP ~1,900. This gets it down to a couple a week worth a human look.
+- **Wildcards grow on their own.** A role with `sagemaker:*` picks up every new SageMaker
+  action the day it ships, including the ones that run code. Nothing tells you the wildcard
+  just got worse.
 
-### How well does it work?
-
-Measured, not vibes (details in [docs/PLAN.md](docs/PLAN.md)):
+## Does it work
 
 | | AWS | GCP |
 |---|---|---|
 | Known abuse primitives caught (backtest) | 30 / 32 | 26 / 36 |
-| Flagged that are real primitives (fresh window, blind labels) | 83% | 51% |
+| Flags that are real primitives (fresh window, blind labels) | 83% | 51% |
 | Real primitives surfaced per week | ~2 | ~1 |
 
-The labels are model-made and the rules were written by people who knew the answers, so
-treat these as a strong first signal, not gospel. The limits are written up honestly in the plan.
+The labels are model-made, and I wrote the rules knowing the answers, so treat this as a strong
+first signal and not gospel. The honest gaps (and what the last rule change cost) are in
+[docs/PLAN.md](docs/PLAN.md).
 
-### Ways to use it in your environment
+## Steal this
 
-- **Detection engineering.** Each flagged op is a candidate detection before anyone abuses
-  it. The AWS op name is the CloudTrail `eventName`. For GCP, the Audit Log `methodName` is
-  usually the gRPC form of the same call (`iam.projects.serviceAccounts.keys.create` logs as
-  `google.iam.admin.v1.CreateServiceAccountKey`). Run the weekly diff, then write or tune the
-  rule for the new event in your SIEM.
-- **Guardrails for brand-new actions.** Feed flagged actions into an AWS SCP or GCP IAM deny
-  policy review queue. Deny by default in sensitive OUs/folders until someone has looked.
-  Try it in a sandbox first: deny policies break things.
-- **Wildcard audits.** Cross-reference flagged ops with roles that grant `service:*`, `*` or
-  broad predefined roles, to see exactly which wildcards just became more dangerous this week.
-- **Threat modelling new services.** When a team asks to enable a new service, the flagged
-  ops are the shortlist for the review: what can pass a role, mint a credential, or run code.
-- **Authorized red team / pentest prep.** Fresh primitives that defenders and tooling may
-  not cover yet. Use them only in engagements you're scoped and authorized for.
-- **Feeding attack-path tools.** Flagged ops with their category are candidate new edges for
-  pathfinding graphs and privilege-escalation catalogues.
-- **A weekly "what changed" digest.** Run `radar window` on the latest release as a scheduled
-  job, and post the flagged list to your team channel.
+- **Write the detection before anyone needs it.** The AWS op name is the CloudTrail `eventName`.
+  For GCP, the Audit Log `methodName` is usually the gRPC form of the call
+  (`iam.projects.serviceAccounts.keys.create` logs as
+  `google.iam.admin.v1.CreateServiceAccountKey`).
+- **Check the flag against the chokepoint test.** If the attacker switches tools tomorrow, does a rule on this
+  call still fire? If yes, it's a candidate for the catalog.
+- **Deny new actions until someone's looked.** Feed flagged actions into an SCP or GCP IAM
+  deny-policy review queue for sensitive OUs and folders. Test it in a sandbox first: deny
+  policies break things.
+- **Find out which wildcards just got worse.** Cross-reference this week's flags with roles that
+  grant `service:*` or broad predefined roles.
+- **Review new services before you turn them on.** The flagged ops are the shortlist: what can
+  pass a role, mint a credential or run code.
+- **Run it weekly.** `radar window` on the latest release as a scheduled job, posted to your
+  team channel. Most weeks it's boring. That's the point.
 
 ## Quick start
 
