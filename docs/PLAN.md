@@ -19,7 +19,7 @@ is only needed for the last step (where in the kill chain, what telemetry, how a
 | 3. Map | LLM step: for flagged ops only, propose attack-path placement (ATT&CK Cloud, `aws/aws-threat-models`), expected CloudTrail event, abusability. Structured JSON output. | Not started |
 | 4. Backtest | Ground-truth list of well-known primitives. Find the commit that introduced each one, score it as of that commit, report recall per category and alert rate over a time window. | MVP done |
 | 5a. GCP | Discovery docs from `googleapis/google-api-go-client` (history to 2013), same diff/score/backtest. GCP IAM permission diffs not yet. | MVP done |
-| 5b. Azure | `Azure/azure-rest-api-specs` + RBAC role-definition diffs. | Later |
+| 5b. Azure | ARM specs from `Azure/azure-rest-api-specs`: history test passed, prototype source in `sources/azure.py`, no Azure rules yet. Entra ID (Microsoft Graph) not started. | Prototype |
 | 6. Run on a schedule | GitHub Action that diffs each new botocore release and opens an issue / writes a feed. | Later |
 
 ## Metrics for the post
@@ -249,3 +249,63 @@ because this 6-month window has now been seen.
 
 Reproduce: `scripts/build_oos.py` (union blind sheet), `scripts/merge_labels.py`,
 `scripts/score_oos.py`. Labelled fresh-window sheets are in [labels/oos/](../labels/oos/).
+
+## Azure history test (2026-12-22)
+
+**Question:** can the backtest date Azure primitives correctly, given that
+`azure-rest-api-specs` has reorganised itself several times? If not, Azure numbers would be meaningless.
+
+**What the repo does to you.**
+- **Specs moved three times:** top-level `Microsoft.Compute/` (2015) → `arm-compute/<ver>/swagger/`
+  (2015–2017) → `specification/compute/resource-manager/` (from 2017-05-10).
+- **One provider lives in several folders at once:** Microsoft.ContainerService under
+  `compute/`, `containerservices/` and `containerservice/`; Microsoft.Authorization under
+  `authorization/` and `resources/`; Monitor as both `Microsoft.Insights` and `microsoft.insights`.
+- **Every API version is a full copy** of the spec files.
+
+**Fix:** identify operations by content, not location. The key is provider + HTTP method +
+normalised request path (lowercased, `{params}` collapsed), with the provider read from the
+last `/providers/Microsoft.X/` in the path. Each op also gets its derived RBAC action
+(`Microsoft.Compute/virtualMachines/runCommand/action`), which is what the Activity Log
+`operationName` and deny policies use.
+
+**Result 1: dating works.** All 19 known primitives resolve. Their introduction dates
+are plausible, and **none land on the 2017-05-10 move date**:
+AKS `runCommand` 2021-04-01, managed VM run commands 2020-10-12, storage `listAccountSas`
+2016-11-29 (just before the `2016-12-01` API version), user-assigned identity federated credentials
+2022-06-22, Key Vault access-policy updates 2018-01-04. Raw output:
+[results/backtest-azure-2026-12-22.txt](../results/backtest-azure-2026-12-22.txt).
+
+**Result 2: moves don't create fake new ops.** Six providers, 12 months
+([results/azure-moves-2025-12-22-to-2026-12-22.txt](../results/azure-moves-2025-12-22-to-2026-12-22.txt)):
+
+| Provider | New ops (content key) | Of those, name seen before | "New" if keyed by file path |
+|---|---|---|---|
+| Microsoft.Compute | 108 | 7 | 6,099 |
+| Microsoft.Storage | 35 | 4 | 2,202 |
+| Microsoft.ContainerService | 70 | 10 | 2,173 |
+| Microsoft.Authorization | 20 | 3 | 863 |
+| Microsoft.Web | 39 | 0 | 4,946 |
+| Microsoft.KeyVault | 1 | 0 | 900 |
+| **Total** | **273** | **24** | **17,183** |
+
+The "name seen before" rows are generic names (`Cancel`, `ListByStorageAccount`) on
+genuinely new paths, not renames. A naive file-based diff would be ~60x inflated.
+
+**Result 3: the rules don't speak Azure yet. Recall is 2/19, which was expected.** ARM names
+(`ListKeys`, `ListAccountSAS`, `CreateRoleAssignment`, `LaunchExec`) and inputs nested under
+`Properties.*` aren't in the vocabulary. Azure needs its own rule layer, the way GCP did:
+`list*Keys/*Credential*/*Sas` as credential minting, `roleAssignments`/`roleDefinitions`/`accessPolicies`
+writes as policy mutation, `runCommand(s)`/`extensions`/`runbooks`/`exec` as code execution,
+`diagnosticSettings` delete as evasion, and `Identity.UserAssignedIdentities` in a PUT body as pass-role.
+
+**Practical notes.**
+- Use a **full clone** (~740 MB). Lazy blob fetching on a partial clone was too slow and flaky for ARM.
+- `operations()` needs an explicit provider list for now. Loading all ~7,000 spec files
+  per ref works but is slow.
+- **Entra ID is a separate source.** App-registration secrets, consent grants and service-principal
+  credentials live in Microsoft Graph (`microsoftgraph/msgraph-metadata`), not ARM. Without it,
+  Azure coverage misses the identity plane.
+
+**Verdict:** Azure is viable. The history problem is solved by content keys. Next: an
+Azure rule layer, a 12-month window plus blind labels, then Graph.

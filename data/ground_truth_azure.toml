@@ -1,0 +1,101 @@
+# Well-known Azure (ARM) abuse primitives. EXPERIMENTAL: Azure source is a prototype.
+# `service` is the provider namespace. `operation` is "METHOD <path suffix>", matched against
+# the normalised request path of any spec for that provider, wherever the file lives.
+# Every entry was checked to resolve in azure-rest-api-specs on 2026-12-22.
+# Entra ID primitives (app secrets, consent grants) live in Microsoft Graph, not ARM, and
+# aren't covered yet.
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "POST /virtualmachines/{}/runcommand"
+category = "code_exec"
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "PUT /virtualmachines/{}/runcommands/{}"
+category = "code_exec"
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "PUT /virtualmachines/{}/extensions/{}"
+category = "code_exec"
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "POST /disks/{}/begingetaccess"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.Storage"
+operation = "POST /storageaccounts/{}/listkeys"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.Storage"
+operation = "POST /storageaccounts/{}/listaccountsas"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.Storage"
+operation = "POST /storageaccounts/{}/listservicesas"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.Authorization"
+operation = "PUT /roleassignments/{}"
+category = "policy_mutation"
+
+[[primitive]]
+service = "Microsoft.Authorization"
+operation = "PUT /roledefinitions/{}"
+category = "policy_mutation"
+
+[[primitive]]
+service = "Microsoft.KeyVault"
+operation = "PUT /vaults/{}/accesspolicies/{}"
+category = "policy_mutation"
+
+[[primitive]]
+service = "Microsoft.Web"
+operation = "POST /sites/{}/config/publishingcredentials/list"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.Web"
+operation = "POST /sites/{}/publishxml"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.ContainerService"
+operation = "POST /managedclusters/{}/listclusteradmincredential"
+category = "credential_mint"
+
+[[primitive]]
+service = "Microsoft.ContainerService"
+operation = "POST /managedclusters/{}/runcommand"
+category = "code_exec"
+
+[[primitive]]
+service = "Microsoft.ContainerInstance"
+operation = "POST /containergroups/{}/containers/{}/exec"
+category = "code_exec"
+
+[[primitive]]
+service = "Microsoft.ManagedIdentity"
+operation = "PUT /userassignedidentities/{}/federatedidentitycredentials/{}"
+category = "policy_mutation"
+
+[[primitive]]
+service = "Microsoft.Insights"
+operation = "DELETE /diagnosticsettings/{}"
+category = "defense_evasion"
+
+[[primitive]]
+service = "Microsoft.Automation"
+operation = "PUT /automationaccounts/{}/runbooks/{}"
+category = "code_exec"
+
+[[primitive]]
+service = "Microsoft.Automation"
+operation = "PUT /automationaccounts/{}/jobs/{}"
+category = "code_exec"

@@ -1,0 +1,28 @@
+all: recall 2/19 (11%)
+tune (< 2022-01-01): recall 2/18 (11%)
+holdout (>= 2022-01-01): recall 0/1 (0%)
+
+  code_exec              1/7
+  credential_mint        0/7
+  defense_evasion        0/1
+  policy_mutation        1/4
+
+MISS Microsoft.Compute:POST /virtualmachines/{}/runcommand expected=code_exec got=[] 2017-06-06 816fecb40e
+MISS Microsoft.Compute:PUT /virtualmachines/{}/runcommands/{} expected=code_exec got=[] 2020-10-12 3330966e76
+MISS Microsoft.Compute:PUT /virtualmachines/{}/extensions/{} expected=code_exec got=[] 2015-07-16 6022e27c2a
+MISS Microsoft.Compute:POST /disks/{}/begingetaccess expected=credential_mint got=['policy_mutation'] 2017-01-23 99b77b4ff1
+MISS Microsoft.Storage:POST /storageaccounts/{}/listkeys expected=credential_mint got=[] 2015-07-16 6022e27c2a (born with service)
+MISS Microsoft.Storage:POST /storageaccounts/{}/listaccountsas expected=credential_mint got=[] 2016-11-29 51ffee4b9d
+MISS Microsoft.Storage:POST /storageaccounts/{}/listservicesas expected=credential_mint got=[] 2016-11-29 51ffee4b9d
+MISS Microsoft.Authorization:PUT /roleassignments/{} expected=policy_mutation got=[] 2015-11-11 e67bc38057
+MISS Microsoft.Authorization:PUT /roledefinitions/{} expected=policy_mutation got=[] 2015-11-11 e67bc38057
+HIT  Microsoft.KeyVault:PUT /vaults/{}/accesspolicies/{} expected=policy_mutation got=['policy_mutation'] 2018-01-04 ded42c8765
+MISS Microsoft.Web:POST /sites/{}/config/publishingcredentials/list expected=credential_mint got=[] 2015-08-10 d88f105d4f (born with service)
+MISS Microsoft.Web:POST /sites/{}/publishxml expected=credential_mint got=[] 2015-08-10 d88f105d4f (born with service)
+MISS Microsoft.ContainerService:POST /managedclusters/{}/listclusteradmincredential expected=credential_mint got=[] 2018-07-30 fe24517fe4
+HIT  Microsoft.ContainerService:POST /managedclusters/{}/runcommand expected=code_exec got=['code_exec'] 2021-04-01 cd3b05d0ea
+MISS Microsoft.ContainerInstance:POST /containergroups/{}/containers/{}/exec expected=code_exec got=['credential_mint'] 2018-03-13 94a809c750
+MISS Microsoft.ManagedIdentity:PUT /userassignedidentities/{}/federatedidentitycredentials/{} expected=policy_mutation got=['credential_mint'] 2022-06-22 5b336209b5
+MISS Microsoft.Insights:DELETE /diagnosticsettings/{} expected=defense_evasion got=[] 2017-09-15 bc5e15fa29
+MISS Microsoft.Automation:PUT /automationaccounts/{}/runbooks/{} expected=code_exec got=[] 2017-04-06 84aaf9c46c
+MISS Microsoft.Automation:PUT /automationaccounts/{}/jobs/{} expected=code_exec got=[] 2017-04-06 84aaf9c46c

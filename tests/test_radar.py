@@ -169,5 +169,22 @@ class GcpTests(unittest.TestCase):
             self.assertFalse(r.born_with_service)
 
 
+class AzureTests(unittest.TestCase):
+    def test_rbac_action_and_names(self):
+        from radar.sources.azure import op_name, operations_from_spec, rbac_action
+        vm = "/subscriptions/{s}/resourceGroups/{rg}/providers/Microsoft.Compute/virtualMachines/{vm}"
+        self.assertEqual(rbac_action(vm + "/runCommand", "post"), "Microsoft.Compute/virtualMachines/runCommand/action")
+        self.assertEqual(rbac_action("/{scope}/providers/Microsoft.Authorization/roleAssignments/{n}", "put"),
+                         "Microsoft.Authorization/roleAssignments/write")
+        self.assertEqual(rbac_action(vm + "/providers/Microsoft.Insights/diagnosticSettings/{n}", "delete"),
+                         "Microsoft.Insights/diagnosticSettings/delete")
+        self.assertEqual(op_name("RoleAssignments_Create"), "CreateRoleAssignment")
+        self.assertEqual(op_name("Disks_BeginGrantAccess"), "GrantAccess")
+        # same op in two specs with different param names and case -> one key
+        a = {"paths": {vm + "/runCommand": {"post": {"operationId": "VirtualMachines_RunCommand"}}}}
+        b = {"paths": {vm.replace("{vm}", "{vmName}").lower() + "/runcommand": {"post": {"operationId": "VirtualMachines_RunCommand"}}}}
+        self.assertEqual(set(operations_from_spec(a)), set(operations_from_spec(b)))
+
+
 if __name__ == "__main__":
     unittest.main()

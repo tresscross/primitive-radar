@@ -40,8 +40,10 @@ def load_ground_truth(path: str | Path) -> list[dict]:
 
 
 def _service_commits(source, service: str) -> list[list[str]]:
+    paths = source.service_dir(service)
+    paths = [paths] if isinstance(paths, str) else paths  # azure: several historical locations
     return [l.split() for l in source.repo.git(
-        "log", "--reverse", "--first-parent", "--format=%H %cs", "--", source.service_dir(service)
+        "log", "--reverse", "--first-parent", "--no-renames", "--format=%H %cs", "--", *paths
     ).splitlines()]
 
 

@@ -1,0 +1,21 @@
+Microsoft.Compute: ops 324 -> 432 | new by content key 108 | of those, name already existed 7 | naive (file,operationId) new 6099
+   name-existed: Cancel | microsoft.compute POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/locations/{}/launchbulk
+   name-existed: Cancel | microsoft.compute POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/locations/{}/bulkcreate
+   name-existed: Cancel | microsoft.compute POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/scheduledactions/{}/occ
+   name-existed: Cancel | microsoft.compute POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/locations/{}/bulkcreate
+Microsoft.Storage: ops 118 -> 153 | new by content key 35 | of those, name already existed 4 | naive (file,operationId) new 2202
+   name-existed: ListByStorageAccount | microsoft.storage GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storage/storageaccounts/{}/conne
+   name-existed: ListByStorageAccount | microsoft.storage GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storage/storageaccounts/{}/datas
+   name-existed: CheckNameAvailability | microsoft.storage POST /subscriptions/{}/providers/microsoft.storage/contextcachechecknameavailability
+   name-existed: ListByStorageAccount | microsoft.storage GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storage/storageaccounts/{}/bloba
+Microsoft.ContainerService: ops 167 -> 237 | new by content key 70 | of those, name already existed 10 | naive (file,operationId) new 2173
+   name-existed: ListCredential | microsoft.containerservice POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/aiman
+   name-existed: ListCredential | microsoft.containerservice POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/aiman
+   name-existed: UpdateTags | microsoft.containerservice PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/main
+   name-existed: ListByManagedCluster | microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/manage
+Microsoft.Authorization: ops 239 -> 259 | new by content key 20 | of those, name already existed 3 | naive (file,operationId) new 863
+   name-existed: ListForManagementGroup | microsoft.authorization GET /providers/microsoft.management/managementgroups/{}/providers/microsoft.authorizat
+   name-existed: ListForResource | microsoft.authorization GET /subscriptions/{}/resourcegroups/{}/providers/{}/{}/{}/{}/providers/microsoft.auth
+   name-existed: ListForResourceGroup | microsoft.authorization GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.authorization/policyenroll
+Microsoft.Web: ops 792 -> 831 | new by content key 39 | of those, name already existed 0 | naive (file,operationId) new 4946
+Microsoft.KeyVault: ops 49 -> 50 | new by content key 1 | of those, name already existed 0 | naive (file,operationId) new 900

@@ -36,6 +36,9 @@ says why it fired. Then it backtests itself against history, so you know how muc
 | Flags that are real primitives (fresh window, blind labels) | 83% | 51% |
 | Real primitives surfaced per week | ~2 | ~1 |
 
+Azure (ARM) is a working prototype: the source and backtest dating are done, but there's no Azure rule layer
+yet. See the Azure history test in [docs/PLAN.md](docs/PLAN.md).
+
 The labels are model-made, and I wrote the rules knowing the answers, so treat this as a strong
 first signal and not gospel. The honest gaps (and what the last rule change cost) are in
 [docs/PLAN.md](docs/PLAN.md).
