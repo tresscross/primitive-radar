@@ -1,12 +1,66 @@
-# primitive-radar
+<p align="center">
+  <img src="docs/banner.png" alt="primitive-radar: spot new cloud attack primitives the day the SDK ships them" width="100%">
+</p>
 
-Watch cloud SDK model changes, flag new operations that look like attack-path primitives
-(pass-role, credential minting, code execution, policy mutation, cross-account sharing,
-public exposure, logging tampering), and **backtest the rules against history** to measure
-recall and noise.
+**primitive-radar** watches cloud SDK model changes, flags new operations that look like
+attack-path primitives, and **backtests its own rules against history** so you know how
+much to trust it. Supports **AWS** (botocore) and **GCP** (Discovery documents).
 
-Supports **AWS** (botocore service models) and **GCP** (Discovery documents). Azure is on the
-roadmap in [docs/PLAN.md](docs/PLAN.md).
+## Explain it like I'm five
+
+Imagine your cloud account is a big house. Every week the builders (AWS, Google) add new
+doors to it. Most are boring closet doors: a new report setting, a new dashboard. But
+now and then they add a door that leads straight into the vault. It might mint a key, run
+any code you hand it, or quietly switch off the security cameras.
+
+The builders *do* publish blueprints for every door: the SDK model files. They just
+don't circle the dangerous ones. primitive-radar reads each new blueprint, circles
+the doors that look like vault doors, and says why.
+
+### What problem does this solve?
+
+- **Attack-path tools know yesterday's doors.** Graph tools that map "how could someone
+  escalate in this account" only learn a new trick after someone writes it up. The SDK
+  change is public on day one; the writeup can take months.
+- **Nobody reads 3,000 new APIs a year.** AWS added ~3,400 operations in the last 12
+  months, GCP ~1,900. primitive-radar cuts that to a handful a week worth a human look.
+- **Wildcards grow on their own.** A role with `sagemaker:*` or `roles/editor` gets
+  every new action the day it ships. Today's harmless wildcard can hand out a credential-minting
+  call tomorrow, and nothing tells you.
+
+### How well does it work?
+
+Measured, not vibes (details in [docs/PLAN.md](docs/PLAN.md)):
+
+| | AWS | GCP |
+|---|---|---|
+| Known abuse primitives caught (backtest) | 30 / 32 | 26 / 36 |
+| Flagged that are real primitives (fresh window, blind labels) | 83% | 51% |
+| Real primitives surfaced per week | ~2 | ~1 |
+
+The labels are model-made and the rules were written by people who knew the answers, so
+treat these as a strong first signal, not gospel. The limits are written up honestly in the plan.
+
+### Ways to use it in your environment
+
+- **Detection engineering.** Each flagged op is a candidate detection before anyone abuses
+  it. The AWS op name is the CloudTrail `eventName`. For GCP, the Audit Log `methodName` is
+  usually the gRPC form of the same call (`iam.projects.serviceAccounts.keys.create` logs as
+  `google.iam.admin.v1.CreateServiceAccountKey`). Run the weekly diff, then write or tune the
+  rule for the new event in your SIEM.
+- **Guardrails for brand-new actions.** Feed flagged actions into an AWS SCP or GCP IAM deny
+  policy review queue. Deny by default in sensitive OUs/folders until someone has looked.
+  Try it in a sandbox first: deny policies break things.
+- **Wildcard audits.** Cross-reference flagged ops with roles that grant `service:*`, `*` or
+  broad predefined roles, to see exactly which wildcards just became more dangerous this week.
+- **Threat modelling new services.** When a team asks to enable a new service, the flagged
+  ops are the shortlist for the review: what can pass a role, mint a credential, or run code.
+- **Authorized red team / pentest prep.** Fresh primitives that defenders and tooling may
+  not cover yet. Use them only in engagements you're scoped and authorized for.
+- **Feeding attack-path tools.** Flagged ops with their category are candidate new edges for
+  pathfinding graphs and privilege-escalation catalogues.
+- **A weekly "what changed" digest.** Run `radar window` on the latest release as a scheduled
+  job, and post the flagged list to your team channel.
 
 ## Quick start
 
