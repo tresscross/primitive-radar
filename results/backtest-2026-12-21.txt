@@ -1,12 +1,12 @@
-all: recall 29/31 (94%)
-tune (< 2022-01-01): recall 26/28 (93%)
+all: recall 30/32 (94%)
+tune (< 2022-01-01): recall 27/29 (93%)
 holdout (>= 2022-01-01): recall 3/3 (100%)
 
   code_exec              5/6
   credential_mint        11/11
   cross_account_share    1/2
   defense_evasion        4/4
-  pass_role              2/2
+  pass_role              3/3
   policy_mutation        5/5
   public_exposure        1/1
 
@@ -17,10 +17,7 @@ HIT  ecs:ExecuteCommand expected=code_exec got=['code_exec'] 2021-03-15 a05cf218
 HIT  codebuild:StartBuild expected=code_exec got=['code_exec'] 2016-12-01 36539cb4b6 (born with service)
 MISS sagemaker:CreateNotebookInstanceLifecycleConfig expected=code_exec got=[] 2018-03-15 07bbffcb0b
 HIT  glue:CreateDevEndpoint expected=pass_role got=['pass_role'] 2017-08-14 4aac5936d4 (born with service)
-ERR  apprunner:CreateService expected=pass_role git show 229850c7dc9adb2a0cdea4c3c4f2c4f97876eb74:botocore/data/apprunner/2020-05-15/service-2.json: fatal: You are attempting to fetch a0995f49faf705badf04554cf0f9b4668ab33140, which is in the commit graph file but not in the object database.
-This is probably due to repo corruption.
-If you are attempting to repair this repo corruption by refetching the missing object, use 'git fetch --refetch' with the missing object.
-fatal: could not fetch c9c030697983d53d546209d5e66fee563ac856fa from promisor remote
+HIT  apprunner:CreateService expected=pass_role got=['pass_role'] 2021-05-18 0cf8ab3f0d (born with service)
 HIT  bedrock-agent:CreateAgent expected=pass_role got=['pass_role'] 2023-11-28 febc9ea085 (born with service)
 HIT  ec2-instance-connect:SendSSHPublicKey expected=credential_mint got=['credential_mint'] 2019-06-27 4366ab623a (born with service)
 HIT  ec2-instance-connect:SendSerialConsoleSSHPublicKey expected=credential_mint got=['credential_mint'] 2021-03-30 d3535ca7ee

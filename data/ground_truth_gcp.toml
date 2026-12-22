@@ -1,0 +1,188 @@
+# Well-known GCP abuse primitives (largely from public GCP privilege-escalation research,
+# e.g. Rhino Security Labs' GCP privesc series), with the category a defender would file them under.
+# `service` is the API directory in googleapis/google-api-go-client; `operation` is the
+# Discovery method id. Every id below was checked to exist in the repo on 2026-12-21.
+#
+# Note the three setIamPolicy entries filed as public_exposure / cross_account_share: the
+# model alone can't tell "grant to allUsers / another org" from any other policy change,
+# so the rules are expected to call these policy_mutation. They're kept to show that limit.
+
+[[primitive]]
+service = "iamcredentials"
+operation = "iamcredentials.projects.serviceAccounts.generateAccessToken"
+category = "credential_mint"
+
+[[primitive]]
+service = "iamcredentials"
+operation = "iamcredentials.projects.serviceAccounts.generateIdToken"
+category = "credential_mint"
+
+[[primitive]]
+service = "iamcredentials"
+operation = "iamcredentials.projects.serviceAccounts.signBlob"
+category = "credential_mint"
+
+[[primitive]]
+service = "iamcredentials"
+operation = "iamcredentials.projects.serviceAccounts.signJwt"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "iam.projects.serviceAccounts.keys.create"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "iam.projects.serviceAccounts.keys.upload"
+category = "credential_mint"
+
+[[primitive]]
+service = "storage"
+operation = "storage.projects.hmacKeys.create"
+category = "credential_mint"
+
+[[primitive]]
+service = "oslogin"
+operation = "oslogin.users.importSshPublicKey"
+category = "credential_mint"
+
+[[primitive]]
+service = "apikeys"
+operation = "apikeys.projects.locations.keys.create"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "iam.projects.roles.patch"
+category = "policy_mutation"
+
+[[primitive]]
+service = "iam"
+operation = "iam.organizations.roles.patch"
+category = "policy_mutation"
+
+[[primitive]]
+service = "iam"
+operation = "iam.projects.serviceAccounts.setIamPolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "cloudresourcemanager"
+operation = "cloudresourcemanager.projects.setIamPolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "cloudresourcemanager"
+operation = "cloudresourcemanager.organizations.setIamPolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "iam"
+operation = "iam.projects.locations.workloadIdentityPools.providers.create"
+category = "policy_mutation"
+
+[[primitive]]
+service = "storage"
+operation = "storage.buckets.setIamPolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "cloudfunctions"
+operation = "cloudfunctions.projects.locations.functions.create"
+category = "pass_role"
+
+[[primitive]]
+service = "compute"
+operation = "compute.instances.insert"
+category = "pass_role"
+
+[[primitive]]
+service = "compute"
+operation = "compute.instances.setServiceAccount"
+category = "pass_role"
+
+[[primitive]]
+service = "run"
+operation = "run.projects.locations.services.create"
+category = "pass_role"
+
+[[primitive]]
+service = "composer"
+operation = "composer.projects.locations.environments.create"
+category = "pass_role"
+
+[[primitive]]
+service = "dataproc"
+operation = "dataproc.projects.regions.clusters.create"
+category = "pass_role"
+
+[[primitive]]
+service = "cloudscheduler"
+operation = "cloudscheduler.projects.locations.jobs.create"
+category = "pass_role"
+
+[[primitive]]
+service = "deploymentmanager"
+operation = "deploymentmanager.deployments.insert"
+category = "pass_role"
+
+[[primitive]]
+service = "compute"
+operation = "compute.instances.setMetadata"
+category = "code_exec"
+
+[[primitive]]
+service = "compute"
+operation = "compute.projects.setCommonInstanceMetadata"
+category = "code_exec"
+
+[[primitive]]
+service = "cloudbuild"
+operation = "cloudbuild.projects.builds.create"
+category = "code_exec"
+
+[[primitive]]
+service = "run"
+operation = "run.projects.locations.jobs.run"
+category = "code_exec"
+
+[[primitive]]
+service = "dataproc"
+operation = "dataproc.projects.regions.jobs.submit"
+category = "code_exec"
+
+[[primitive]]
+service = "notebooks"
+operation = "notebooks.projects.locations.instances.create"
+category = "code_exec"
+
+[[primitive]]
+service = "logging"
+operation = "logging.projects.sinks.delete"
+category = "defense_evasion"
+
+[[primitive]]
+service = "logging"
+operation = "logging.projects.sinks.update"
+category = "defense_evasion"
+
+[[primitive]]
+service = "logging"
+operation = "logging.projects.exclusions.create"
+category = "defense_evasion"
+
+[[primitive]]
+service = "cloudfunctions"
+operation = "cloudfunctions.projects.locations.functions.setIamPolicy"
+category = "public_exposure"
+
+[[primitive]]
+service = "compute"
+operation = "compute.snapshots.setIamPolicy"
+category = "cross_account_share"
+
+[[primitive]]
+service = "compute"
+operation = "compute.images.setIamPolicy"
+category = "cross_account_share"

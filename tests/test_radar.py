@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 
 from radar.backtest import recall
-from radar.botocore_models import Operation, Repo, new_operations
+from radar.model import Operation, new_operations
+from radar.sources.aws import AwsSource
+from radar.sources.gcp import GcpSource, normalise_name
 from radar.rules import score
 
 
@@ -61,7 +63,7 @@ class GitTests(unittest.TestCase):
         (path / "service-2.json.gz").write_bytes(gzip.compress(json.dumps(
             model({"ListClusters": [], "RunTask": ["taskDefinition"], "ExecuteCommand": ["cluster", "task", "command"]})).encode()))
         g("add", "-A"), g("commit", "-qm", "add exec"), g("tag", "v2")
-        self.repo = Repo(self.root)
+        self.repo = AwsSource(self.root)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -98,6 +100,60 @@ class LabelTests(unittest.TestCase):
             report = precision_report(read_sheet(path))
             self.assertIn("precision (tp / (tp+fp)): 1/2 = 50%", report)
             self.assertIn("read-only list", report)
+
+
+def discovery(api, version, methods):
+    """methods: {method_id: request members}"""
+    resources, schemas = {}, {}
+    for mid, members in methods.items():
+        *res, meth = mid.split(".")[1:]
+        node = resources
+        for r in res:
+            node = node.setdefault(r, {}).setdefault("resources", {}) if r != res[-1] else node.setdefault(r, {})
+        req = mid.replace(".", "_") + "_Req"
+        schemas[req] = {"properties": {m: {"type": "string"} for m in members}}
+        node.setdefault("methods", {})[meth] = {"id": mid, "request": {"$ref": req}, "parameters": {}}
+    return {"name": api, "version": version, "resources": resources, "schemas": schemas}
+
+
+class GcpTests(unittest.TestCase):
+    def test_normalise_name(self):
+        self.assertEqual(normalise_name("iam.projects.serviceAccounts.keys.create"), "CreateServiceAccountKey")
+        self.assertEqual(normalise_name("iamcredentials.projects.serviceAccounts.generateAccessToken"), "GenerateAccessToken")
+        self.assertEqual(normalise_name("compute.instances.insert"), "CreateInstance")
+        self.assertEqual(normalise_name("run.projects.locations.jobs.run"), "RunJob")
+        self.assertEqual(normalise_name("iam.projects.roles.patch"), "UpdateRole")
+        self.assertEqual(normalise_name("logging.projects.sinks.delete"), "DeleteSink")
+
+    def test_gcp_rules(self):
+        g = lambda mid, inp=(), out=(): score(Operation(mid.split(".")[0], normalise_name(mid), "v1", list(inp), list(out), provider="gcp", op_id=mid)).top()
+        self.assertIn("credential_mint", g("iamcredentials.projects.serviceAccounts.signBlob", ["Payload"]))
+        self.assertIn("pass_role", g("cloudfunctions.projects.locations.functions.create", ["Name", "ServiceAccountEmail"]))
+        self.assertIn("policy_mutation", g("cloudresourcemanager.projects.setIamPolicy", ["Policy"]))
+        self.assertIn("defense_evasion", g("logging.projects.sinks.delete"))
+        self.assertEqual(g("compute.instances.list", ["Filter", "ServiceAccount"]), [])
+
+    def test_gcp_source_diff_and_backtest(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            g = lambda *a: subprocess.run(["git", "-C", d, *a], check=True, capture_output=True)
+            g("init", "-q"), g("config", "user.email", "t@example.com"), g("config", "user.name", "t")
+            doc = root / "iamcredentials/v1/iamcredentials-api.json"
+            doc.parent.mkdir(parents=True)
+            base = {"iamcredentials.projects.serviceAccounts.generateAccessToken": ["Scope"]}
+            doc.write_text(json.dumps(discovery("iamcredentials", "v1", base)))
+            alpha = root / "iamcredentials/v1alpha/iamcredentials-api.json"
+            alpha.parent.mkdir(parents=True)
+            alpha.write_text(json.dumps(discovery("iamcredentials", "v1alpha", {"iamcredentials.projects.serviceAccounts.secret": []})))
+            g("add", "."), g("commit", "-qm", "1"), g("tag", "v1")
+            doc.write_text(json.dumps(discovery("iamcredentials", "v1", {**base, "iamcredentials.projects.serviceAccounts.signJwt": ["Payload"]})))
+            g("add", "."), g("commit", "-qm", "2"), g("tag", "v2")
+            src = GcpSource(root)
+            new = new_operations(src.operations("v1"), src.operations("v2"))
+            self.assertEqual([o.key for o in new], ["iamcredentials.projects.serviceAccounts.signJwt"])  # alpha skipped
+            [r] = recall(src, [{"service": "iamcredentials", "operation": "iamcredentials.projects.serviceAccounts.signJwt", "category": "credential_mint"}])
+            self.assertTrue(r.hit, r)
+            self.assertFalse(r.born_with_service)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,48 @@
+all: recall 26/36 (72%)
+tune (< 2022-01-01): recall 25/35 (71%)
+holdout (>= 2022-01-01): recall 1/1 (100%)
+
+  code_exec              5/6
+  credential_mint        9/9
+  cross_account_share    0/2
+  defense_evasion        3/3
+  pass_role              2/8
+  policy_mutation        7/7
+  public_exposure        0/1
+
+HIT  iamcredentials:iamcredentials.projects.serviceAccounts.generateAccessToken expected=credential_mint got=['credential_mint'] 2018-06-29 7c8bab9c4f
+HIT  iamcredentials:iamcredentials.projects.serviceAccounts.generateIdToken expected=credential_mint got=['credential_mint'] 2018-06-29 7c8bab9c4f
+HIT  iamcredentials:iamcredentials.projects.serviceAccounts.signBlob expected=credential_mint got=['credential_mint'] 2018-06-29 7c8bab9c4f
+HIT  iamcredentials:iamcredentials.projects.serviceAccounts.signJwt expected=credential_mint got=['credential_mint'] 2018-06-29 7c8bab9c4f
+HIT  iam:iam.projects.serviceAccounts.keys.create expected=credential_mint got=['credential_mint'] 2016-02-04 61d74df3f9 (born with service)
+HIT  iam:iam.projects.serviceAccounts.keys.upload expected=credential_mint got=['credential_mint'] 2019-08-21 329ecc3c9c
+HIT  storage:storage.projects.hmacKeys.create expected=credential_mint got=['credential_mint', 'pass_role'] 2019-04-10 6d1d651912
+HIT  oslogin:oslogin.users.importSshPublicKey expected=credential_mint got=['credential_mint'] 2017-09-21 586095a6e4
+HIT  apikeys:apikeys.projects.locations.keys.create expected=credential_mint got=['credential_mint'] 2021-04-21 c03e4ac02f (born with service)
+HIT  iam:iam.projects.roles.patch expected=policy_mutation got=['policy_mutation'] 2017-08-04 93a219feb7
+HIT  iam:iam.organizations.roles.patch expected=policy_mutation got=['policy_mutation'] 2017-08-04 93a219feb7
+HIT  iam:iam.projects.serviceAccounts.setIamPolicy expected=policy_mutation got=['policy_mutation'] 2016-02-04 61d74df3f9 (born with service)
+HIT  cloudresourcemanager:cloudresourcemanager.projects.setIamPolicy expected=policy_mutation got=['policy_mutation'] 2015-08-20 a5c3e2a479
+HIT  cloudresourcemanager:cloudresourcemanager.organizations.setIamPolicy expected=policy_mutation got=['policy_mutation'] 2015-09-10 e7c0934161
+HIT  iam:iam.projects.locations.workloadIdentityPools.providers.create expected=policy_mutation got=['policy_mutation'] 2021-02-20 4d03a95580
+HIT  storage:storage.buckets.setIamPolicy expected=policy_mutation got=['policy_mutation'] 2017-03-16 650535c7d6
+HIT  cloudfunctions:cloudfunctions.projects.locations.functions.create expected=pass_role got=['code_exec', 'pass_role'] 2017-03-10 1202890e80 (born with service)
+HIT  compute:compute.instances.insert expected=pass_role got=['pass_role'] 2012-07-11 3491637588 (born with service)
+MISS compute:compute.instances.setServiceAccount expected=pass_role got=[] 2016-11-21 c8d75a8ec7
+MISS run:run.projects.locations.services.create expected=pass_role got=[] 2019-09-20 cf57179cab
+MISS composer:composer.projects.locations.environments.create expected=pass_role got=[] 2018-05-02 ce90db2c36 (born with service)
+MISS dataproc:dataproc.projects.regions.clusters.create expected=pass_role got=[] 2016-03-16 910020f453
+MISS cloudscheduler:cloudscheduler.projects.locations.jobs.create expected=pass_role got=[] 2018-11-29 af4fc4062c (born with service)
+MISS deploymentmanager:deploymentmanager.deployments.insert expected=pass_role got=[] 2015-01-14 edbc00de77 (born with service)
+HIT  compute:compute.instances.setMetadata expected=code_exec got=['code_exec'] 2013-02-26 45902082a4
+HIT  compute:compute.projects.setCommonInstanceMetadata expected=code_exec got=['code_exec'] 2012-07-11 3491637588 (born with service)
+HIT  cloudbuild:cloudbuild.projects.builds.create expected=code_exec got=['code_exec'] 2016-02-04 61d74df3f9 (born with service)
+HIT  run:run.projects.locations.jobs.run expected=code_exec got=['code_exec'] 2022-04-22 dea6b021fb
+HIT  dataproc:dataproc.projects.regions.jobs.submit expected=code_exec got=['code_exec'] 2016-03-16 910020f453
+MISS notebooks:notebooks.projects.locations.instances.create expected=code_exec got=['pass_role'] 2020-11-10 0409c50cb9 (born with service)
+HIT  logging:logging.projects.sinks.delete expected=defense_evasion got=['defense_evasion'] 2015-08-20 a5c3e2a479
+HIT  logging:logging.projects.sinks.update expected=defense_evasion got=['defense_evasion'] 2015-08-20 a5c3e2a479
+HIT  logging:logging.projects.exclusions.create expected=defense_evasion got=['defense_evasion'] 2017-08-30 731876f62a
+MISS cloudfunctions:cloudfunctions.projects.locations.functions.setIamPolicy expected=public_exposure got=['policy_mutation'] 2018-10-26 511bab8e55
+MISS compute:compute.snapshots.setIamPolicy expected=cross_account_share got=['policy_mutation'] 2018-07-16 28dc565bad
+MISS compute:compute.images.setIamPolicy expected=cross_account_share got=['policy_mutation'] 2018-07-16 28dc565bad

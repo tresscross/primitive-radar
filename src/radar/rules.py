@@ -9,10 +9,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .botocore_models import Operation
+from .model import Operation
 
 READ_ONLY = re.compile(r"^(Describe|List|Get|Search|Lookup|Batch(Get|Describe)|Head|Check|Validate|Preview|Estimate)")
 MUTATING = re.compile(r"^(Create|Put|Update|Modify|Attach|Associate|Add|Set|Start|Run|Send|Execute|Invoke|Enable|Grant|Register|Import|Replace|Authorize|Share|Copy|Restore|Accept)")
+
+GCP_MUTATING = re.compile(r"^(Generate|Sign|Submit|Patch|Import|Move|Undelete)")
 
 # (category, where, pattern, weight). where: name | input | output
 RULES: list[tuple[str, str, str, int]] = [
@@ -38,7 +40,24 @@ RULES: list[tuple[str, str, str, int]] = [
     ("defense_evasion", "name", r"^(Delete|Stop|Disable|Update|Put|Remove|Deregister)\w*(Trail|Logging|LogGroup|Logs?|Detector|Monitor\w*|FlowLogs|Findings?Filter|Recorder|EventSelectors|InsightSelectors|Alarm|Rule|Hub|Standards|SecurityConfiguration)\w*$", 3),
 ]
 
+# GCP-only additions (2026-12-21). Applied on top of RULES for provider == "gcp" only, so
+# adding them can't move the AWS numbers. GCP names/members are normalised to PascalCase
+# by sources/gcp.py before scoring.
+GCP_RULES: list[tuple[str, str, str, int]] = [
+    # actAs surface: a service account attached to a resource the caller creates/updates.
+    ("pass_role", "input", r"(^|\.)(ServiceAccount|ServiceAccounts|ServiceAccountEmail|ServiceAccountName|\w+ServiceAccount|ServiceAccount\.Email)$", 3),
+    ("credential_mint", "name", r"(SignBlob|SignJwt|ServiceAccountKey|HmacKey|SshPublicKey|^CreateKey$|^GenerateIdToken$)", 3),
+    ("credential_mint", "output", r"(^|\.)(PrivateKeyData|SignedJwt|SignedBlob|Secret|KeyString|Token|AccessToken)$", 3),
+    ("code_exec", "name", r"^(SetMetadata|SetCommonInstanceMetadata|Run\w*|Submit\w*Job|CreateBuild|ExecuteSql|CreateExecution)$", 3),
+    ("code_exec", "input", r"(^|\.)(Metadata|Metadata\.Items|StartupScript|Steps|SourceArchiveUrl|SourceUploadUrl|InitializationActions|Containers|Template\.Containers)$", 2),
+    ("policy_mutation", "name", r"^(CreateRole|UpdateRole|Create\w*ProviderKey|CreateWorkloadIdentityPoolProvider|UpdateWorkloadIdentityPoolProvider)$", 3),
+    ("policy_mutation", "input", r"(^|\.)(IncludedPermissions|Bindings|Policy\.Bindings|AttributeCondition|AttributeMapping)$", 2),
+    ("defense_evasion", "name", r"^(Delete|Update|Create)\w*(Sink|Exclusion|AuditConfig|LogBucket|LogView)$", 3),
+    ("public_exposure", "input", r"(^|\.)(Ingress|PublicAccessPrevention|AllowUnauthenticated|IamConfiguration)$", 2),
+]
+
 COMPILED = [(c, w, re.compile(p), wt) for c, w, p, wt in RULES]
+COMPILED_GCP = COMPILED + [(c, w, re.compile(p), wt) for c, w, p, wt in GCP_RULES]
 
 # A category needs this much evidence to count. Name-level rules carry their own weight;
 # member-only hits need to be on a mutating op to matter.
@@ -66,10 +85,10 @@ class Score:
 def score(op: Operation) -> Score:
     s = Score(op)
     read_only = bool(READ_ONLY.match(op.name))
-    mutating = bool(MUTATING.match(op.name))
+    mutating = bool(MUTATING.match(op.name) or (op.provider == "gcp" and GCP_MUTATING.match(op.name)))
     fields = {"name": [op.name], "input": op.input_members, "output": op.output_members}
 
-    for category, where, rx, weight in COMPILED:
+    for category, where, rx, weight in (COMPILED_GCP if op.provider == "gcp" else COMPILED):
         # Input-member evidence on a read-only call is noise (e.g. DescribeX(RoleArn=...)).
         if where == "input" and read_only:
             continue

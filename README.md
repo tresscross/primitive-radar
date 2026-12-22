@@ -5,7 +5,8 @@ Watch cloud SDK model changes, flag new operations that look like attack-path pr
 public exposure, logging tampering), and **backtest the rules against history** to measure
 recall and noise.
 
-AWS (botocore) first. Azure and GCP are on the roadmap in [docs/PLAN.md](docs/PLAN.md).
+Supports **AWS** (botocore service models) and **GCP** (Discovery documents). Azure is on the
+roadmap in [docs/PLAN.md](docs/PLAN.md).
 
 ## Quick start
 
@@ -17,6 +18,18 @@ radar diff     --repo ../botocore 1.35.0 1.36.0           # new ops between two 
 radar window   --repo ../botocore 1.34.0 1.36.0           # alert rate over a range
 radar backtest --repo ../botocore --split 2022-01-01      # recall vs ground truth
 ```
+
+GCP works the same way against `googleapis/google-api-go-client`, which vendors every
+Discovery document with history back to 2013:
+
+```bash
+git clone --filter=blob:none https://github.com/googleapis/google-api-go-client ../gcp-go
+radar --provider gcp window   --repo ../gcp-go v0.258.0 v0.319.0
+radar --provider gcp backtest --repo ../gcp-go --split 2022-01-01
+```
+
+Blobless clones fetch files on demand, so a first run is slow and a flaky proxy can drop
+fetches (git calls retry). Alpha API versions are skipped for GCP.
 
 ### Labelling flagged ops (precision)
 
@@ -34,13 +47,17 @@ Python 3.11+, no runtime dependencies. Tests: `PYTHONPATH=src python3 -m unittes
 
 ## How it works
 
-1. **Diff**: read `botocore/data/<service>/<version>/service-2.json[.gz]` at two git refs
-   with `git show`, then list operations that are new.
+1. **Diff**: read each provider's API models at two git refs with `git show`, then list
+   operations that are new. AWS: `botocore/data/<service>/<version>/service-2.json[.gz]`.
+   GCP: `<api>/<version>/<api>-api.json`; method names are normalised to verb-first
+   PascalCase (`serviceAccounts.keys.create` → `CreateServiceAccountKey`) so one rule
+   set reads both.
 2. **Score**: regex rules over the op name and its input/output member names
    ([rules.py](src/radar/rules.py)). Every hit records why it fired. Read-only verbs are
    suppressed, except where they return credentials.
-3. **Backtest**: for each primitive in [data/ground_truth_aws.toml](data/ground_truth_aws.toml),
-   bisect botocore history to find the commit that introduced it, score it as modelled
+3. **Backtest**: for each primitive in [data/ground_truth_aws.toml](data/ground_truth_aws.toml)
+   or [data/ground_truth_gcp.toml](data/ground_truth_gcp.toml),
+   bisect the upstream history to find the commit that introduced it, score it as modelled
    there, and report recall per category, split into a tuning set and a holdout set by date.
 
 ## Responsible use

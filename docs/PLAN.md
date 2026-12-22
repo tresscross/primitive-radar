@@ -18,7 +18,8 @@ is only needed for the last step (where in the kill chain, what telemetry, how a
 | 2. Filter | Deterministic rules score each new op into chokepoint categories (pass-role, credential mint, code exec, policy mutation, cross-account share, public exposure, defense evasion). | MVP done |
 | 3. Map | LLM step: for flagged ops only, propose attack-path placement (ATT&CK Cloud, `aws/aws-threat-models`), expected CloudTrail event, abusability. Structured JSON output. | Not started |
 | 4. Backtest | Ground-truth list of well-known primitives. Find the commit that introduced each one, score it as of that commit, report recall per category and alert rate over a time window. | MVP done |
-| 5. Azure / GCP | `Azure/azure-rest-api-specs` + RBAC role diffs; GCP Discovery docs + IAM permission changes. | Later |
+| 5a. GCP | Discovery docs from `googleapis/google-api-go-client` (history to 2013), same diff/score/backtest. GCP IAM permission diffs not yet. | MVP done |
+| 5b. Azure | `Azure/azure-rest-api-specs` + RBAC role-definition diffs. | Later |
 | 6. Run on a schedule | GitHub Action that diffs each new botocore release and opens an issue / writes a feed. | Later |
 
 ## Metrics for the post
@@ -62,6 +63,8 @@ Raw output: [results/backtest-2026-12-21.txt](../results/backtest-2026-12-21.txt
 ERR from a dropped fetch there; a rerun scored it as a hit),
 [results/window-1.42.15-1.45.6.txt](../results/window-1.42.15-1.45.6.txt).
 
+AWS backtest re-run after the GCP refactor: same per-primitive results, and apprunner now scores without the fetch error.
+
 **Recall: 30/32**, but read it with these caveats before quoting it:
 - 19 of the 32 are "born with service", and 2015-04-27 is the start of botocore's data
   history, not when AWS shipped those APIs. Of the 13 introduced later, the rules caught 12.
@@ -93,3 +96,57 @@ Flags worth a look for the "what's new" section: `lambda-microvms:CreateMicrovmS
 
 **Next:** hand-label the 184 in [labels/window-1.42.15-1.45.6.csv](../labels/window-1.42.15-1.45.6.csv) for precision, then fix the case bug and the noise patterns as
 dated changelog entries, then rerun on a fresh holdout.
+
+## GCP first run (2026-12-21, google-api-go-client HEAD 9fc99c2)
+
+Raw output: [results/backtest-gcp-2026-12-21.txt](../results/backtest-gcp-2026-12-21.txt),
+[results/gcp-window-v0.258.0-v0.319.0.txt](../results/gcp-window-v0.258.0-v0.319.0.txt),
+labelling sheet [labels/gcp-window-v0.258.0-v0.319.0.csv](../labels/gcp-window-v0.258.0-v0.319.0.csv).
+
+**Recall: 26/36 (72%).** Every method id in the ground truth was checked to exist first.
+Same hindsight caveat as AWS: the GCP rules and ground truth were written together. Only 1
+primitive falls after the 2022 split, so there is no holdout to speak of yet.
+
+| Category | Caught | Note |
+|---|---|---|
+| credential_mint | 9/9 | |
+| policy_mutation | 7/7 | |
+| defense_evasion | 3/3 | |
+| code_exec | 5/6 | notebooks instances.create flagged, but as pass_role |
+| pass_role | 2/8 | see below |
+| cross_account_share | 0/2 | expected: setIamPolicy looks the same whoever it grants to |
+| public_exposure | 0/1 | same |
+
+**The pass_role misses are one structural cause, not six rule gaps.** The service-account
+field sits deeper than the one level of nesting the GCP parser reads:
+`Template.Template.ServiceAccount` (Cloud Run), `Config.NodeConfig.ServiceAccount`
+(Composer), `Config.GceClusterConfig.ServiceAccount` (Dataproc),
+`HttpTarget.OidcToken.ServiceAccountEmail` (Cloud Scheduler). `compute.instances.setServiceAccount`
+takes a bare `Email`. Deployment Manager passes the account inside a config file that no
+model field shows, which is a real limit of model-only analysis. Not fixed yet: doing it
+now would tune on the test set. Planned fix: walk schemas deeper for GCP and match
+`ServiceAccount` anywhere in the path. Log it in the changelog, and treat those primitives as tuning data afterwards.
+
+**The setIamPolicy limit is a good point for the post:** the model can say *a policy
+changed* but not *it was granted to allUsers or another org*. That needs telemetry (Audit
+Logs `SetIamPolicy` with `bindingDeltas`), not the API model, which is where stage 3 comes in.
+
+**Noise: 107 of 1,862 new methods flagged over 12 months (v0.258.0 → v0.319.0), 5.7%, ~2/week.**
+Close to AWS (5.4%). Not hand-labelled yet. From a skim, the clear noise is:
+- `Run\w*` catching anything named run (`runEvaluationResultMetrics`, `reports.run`).
+- `List*Token` reads (`enrollmentTokens.list`) scored as minting. The same read-only
+  credential carve-out problem as AWS.
+- `setIamPolicy` on low-value resources (`sslPolicies`), and `*Policies.patch` where
+  "policy" means config, not IAM.
+
+Worth a look: `redis.projects.locations.clusters.tokenAuthUsers.addAuthToken`,
+`webcontentpublisher.users.generatePlatformSiteTokens`,
+`iam.projects.locations.workloadIdentityPools.removeAttestationRule`.
+
+## Both providers side by side
+
+| | AWS | GCP |
+|---|---|---|
+| Ground truth caught | 30/32 (94%) | 26/36 (72%) |
+| Flagged in 12 months | 184/3,386 (5.4%) | 107/1,862 (5.7%) |
+| Main miss cause | case-sensitive member names | nesting depth of service-account fields |

@@ -3,6 +3,7 @@
 recall:     for each ground-truth primitive, find the botocore commit that introduced it,
             score the op as modelled at that commit, and check the expected category fired.
 alert rate: over a window of commits (old_ref..new_ref), the share of all new ops flagged.
+Works for any source (AWS botocore, GCP Discovery) via source.op_at / source.operations.
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from .botocore_models import MODEL_RE, Repo, new_operations, operations_from_model
+from .model import new_operations
 from .rules import score
 
 
@@ -38,64 +39,57 @@ def load_ground_truth(path: str | Path) -> list[dict]:
         return tomllib.load(f)["primitive"]
 
 
-def _model_with_op(repo: Repo, sha: str, service: str, operation: str) -> str | None:
-    for path in repo.git("ls-tree", "-r", "--name-only", sha, f"botocore/data/{service}/").splitlines():
-        if MODEL_RE.match(path) and operation in repo.load_model(sha, path).get("operations", {}):
-            return path
-    return None
+def _service_commits(source, service: str) -> list[list[str]]:
+    return [l.split() for l in source.repo.git(
+        "log", "--reverse", "--first-parent", "--format=%H %cs", "--", source.service_dir(service)
+    ).splitlines()]
 
 
-def introducing_commit(repo: Repo, service: str, operation: str) -> tuple[str, str, str] | None:
-    """(sha, date, path) of the first commit where the op exists in the service's model.
+def introducing_commit(source, service: str, operation: str):
+    """(sha, date, op) at the first commit where the op exists in the service's model.
 
     Bisects over commits touching the service directory. `git log -S` can't be used because
     it doesn't look inside .json.gz blobs. Assumes ops aren't removed and re-added (rare).
     """
-    commits = [l.split() for l in repo.git(
-        "log", "--reverse", "--first-parent", "--format=%H %cs", "--", f"botocore/data/{service}/"
-    ).splitlines()]
-    if not commits or not _model_with_op(repo, commits[-1][0], service, operation):
+    commits = _service_commits(source, service)
+    if not commits or not source.op_at(commits[-1][0], service, operation):
         return None
     lo, hi = 0, len(commits) - 1  # invariant: op present at hi
     while lo < hi:
         mid = (lo + hi) // 2
-        if _model_with_op(repo, commits[mid][0], service, operation):
+        if source.op_at(commits[mid][0], service, operation):
             hi = mid
         else:
             lo = mid + 1
     sha, date = commits[hi]
-    return sha, date, _model_with_op(repo, sha, service, operation)
+    return sha, date, source.op_at(sha, service, operation)
 
 
-def recall(repo: Repo, truth: list[dict]) -> list[Result]:
+def recall(source, truth: list[dict]) -> list[Result]:
     results = []
     for t in truth:
         r = Result(t["service"], t["operation"], t["category"])
         try:
-            found = introducing_commit(repo, r.service, r.operation)
+            found = introducing_commit(source, r.service, r.operation)
+            if found:
+                r.born_with_service = _service_commits(source, r.service)[0][0] == found[0]
         except Exception as e:  # noqa: BLE001 - report, don't crash the run
-            r.error = str(e)
+            r.error = str(e)[:300]
             results.append(r)
             continue
         if not found:
             r.error = "not found in history"
             results.append(r)
             continue
-        r.commit, r.date, path = found
-        version = MODEL_RE.match(path).group(2)
-        model = repo.load_model(r.commit, path)
-        op = operations_from_model(r.service, version, model)[f"{r.service}:{r.operation}"]
-        # Born with the service: the op is in the service's very first commit.
-        first = repo.git("log", "--reverse", "--first-parent", "--format=%H", "--", f"botocore/data/{r.service}/").split()[0]
-        r.born_with_service = first == r.commit
+        r.commit, r.date, op = found
         s = score(op)
         r.flagged, r.got, r.reasons = s.flagged, s.top(), s.reasons
         results.append(r)
     return results
 
 
-def alert_rate(repo: Repo, old_ref: str, new_ref: str) -> tuple[int, list]:
-    new = new_operations(repo.operations(old_ref), repo.operations(new_ref))
+def alert_rate(source, old_ref: str, new_ref: str) -> tuple[int, list]:
+    new = new_operations(source.operations(old_ref), source.operations(new_ref))
     flagged = [s for s in map(score, new) if s.flagged]
     return len(new), flagged
 
