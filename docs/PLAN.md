@@ -150,3 +150,58 @@ Worth a look: `redis.projects.locations.clusters.tokenAuthUsers.addAuthToken`,
 | Ground truth caught | 30/32 (94%) | 26/36 (72%) |
 | Flagged in 12 months | 184/3,386 (5.4%) | 107/1,862 (5.7%) |
 | Main miss cause | case-sensitive member names | nesting depth of service-account fields |
+
+## Precision (2026-12-21): blind labels
+
+**Method.** Both sheets were labelled by three independent Claude subagents working *blind*:
+each saw only the op id, its input/output members and the docs, shuffled, never the
+predicted category or the rule reasons. They followed one written rubric (tp = belongs in a cloud attack-path
+threat model, in one of the seven categories). I spot-checked a random 24 and agreed with all of
+them on tp/fp. **These are model labels, not human ones.** Report them as such in the post,
+and ideally have a human re-label a random 50 to measure agreement before quoting numbers.
+
+| | AWS | GCP |
+|---|---|---|
+| Precision (tp / (tp+fp)) | **119/181 = 66%** | **51/102 = 50%** |
+| Unsure (excluded) | 3 | 5 |
+| tp with the predicted category right | 109/119 | 46/51 |
+| Real primitives per week (approx.) | ~2.3 | ~1 |
+
+Per predicted category:
+
+| Category | AWS | GCP |
+|---|---|---|
+| pass_role | 60/60 (100%)* | 7/9 (78%) |
+| policy_mutation | 24/35 (69%) | 23/32 (72%) |
+| credential_mint | 23/45 (51%) | 14/32 (44%) |
+| defense_evasion | 11/25 (44%) | 1/6 (17%) |
+| code_exec | 5/20 (25%) | 8/25 (32%) |
+
+\* **pass_role at 100% is partly definitional.** The rubric counts any caller-supplied
+execution role as tp, and the labellers flagged that many are low-impact (a role that only
+delivers a cost report or writes to a Kinesis stream). They estimated a stricter definition
+(a passed role only counts when the caller also controls code or targets) would flip roughly 30% of them. 56 AWS
+tps rest on pass_role alone, so under the strict reading AWS precision drops to roughly 55–58%. Pick one
+definition for the post and state it.
+
+**Where the noise comes from** (fp notes, both sheets), in fix order:
+1. **code_exec `Invoke*` / `Run*` / `Execute*`** catches ML inference, agent invocations and
+   report/export jobs (AWS 15/20 fp, GCP 17/25 fp). The single biggest precision win.
+2. **credential_mint name rule isn't verb-aware.** "Token" anywhere in the name fires, so
+   `DeleteTokenAuthUser`, `RevokeEnrollmentToken`, `GetVerificationToken` count. Restrict to
+   mint verbs (Create/Generate/Get*Credentials/Sign/Issue) and drop Delete/Revoke/List.
+3. **`\w*Credentials` output rule** fires on config objects (`InstagramCredentials`,
+   `UserCredentials` in a list response, `Volumes.Secret`).
+4. **"Policy" meaning configuration** (supply-chain policy, snapshot policy, rate-limit
+   policy): AWS's top fp note (10). Hard to fix from the name alone. Possibly require a
+   `Policy`/`PolicyDocument` member that holds JSON, or `Principal`-like fields.
+5. **defense_evasion `Delete*Rule`** on business rules (auto-labelling, analysis rules).
+
+Labellers also surfaced primitives the categories don't cover well: confused-deputy calls
+that use stored credentials on your behalf (`connectors...executeHttpRequest`,
+`credentialbroker:GetApiKey`), and credential *planting* (`workstations...pushCredentials`).
+That may be worth an eighth category.
+
+**Next:** apply fixes 1–3 as one dated rule change. Re-run both windows (labels carry
+over; only newly flagged rows need labelling). Re-run both backtests to confirm recall doesn't drop.
+That's the before/after table for the post.
