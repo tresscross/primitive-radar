@@ -1,0 +1,166 @@
+# Well-known AWS abuse primitives, with the category a defender would file them under.
+# The backtest finds the commit that introduced each one in botocore, so no dates live here.
+# Add an entry only with a public reference (writeup, pathfinding tool edge, or AWS docs).
+# Entries marked verify=true still need their botocore service/op name confirmed against the repo.
+
+[[primitive]]
+service = "ssm"
+operation = "SendCommand"
+category = "code_exec"
+
+[[primitive]]
+service = "ssm"
+operation = "StartSession"
+category = "code_exec"
+
+[[primitive]]
+service = "ssm"
+operation = "StartAutomationExecution"
+category = "code_exec"
+
+[[primitive]]
+service = "ecs"
+operation = "ExecuteCommand"
+category = "code_exec"
+
+[[primitive]]
+service = "codebuild"
+operation = "StartBuild"
+category = "code_exec"
+
+[[primitive]]
+service = "sagemaker"
+operation = "CreateNotebookInstanceLifecycleConfig"
+category = "code_exec"
+
+[[primitive]]
+service = "glue"
+operation = "CreateDevEndpoint"
+category = "pass_role"
+
+[[primitive]]
+service = "apprunner"
+operation = "CreateService"
+category = "pass_role"
+verify = true
+
+[[primitive]]
+service = "bedrock-agent"
+operation = "CreateAgent"
+category = "pass_role"
+verify = true
+
+[[primitive]]
+service = "ec2-instance-connect"
+operation = "SendSSHPublicKey"
+category = "credential_mint"
+
+[[primitive]]
+service = "ec2-instance-connect"
+operation = "SendSerialConsoleSSHPublicKey"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "CreateServiceSpecificCredential"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "CreateLoginProfile"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "CreateAccessKey"
+category = "credential_mint"
+
+[[primitive]]
+service = "sagemaker"
+operation = "CreatePresignedNotebookInstanceUrl"
+category = "credential_mint"
+
+[[primitive]]
+service = "sagemaker"
+operation = "CreatePresignedDomainUrl"
+category = "credential_mint"
+
+[[primitive]]
+service = "ecr"
+operation = "GetAuthorizationToken"
+category = "credential_mint"
+
+[[primitive]]
+service = "sso"
+operation = "GetRoleCredentials"
+category = "credential_mint"
+
+[[primitive]]
+service = "cognito-identity"
+operation = "GetCredentialsForIdentity"
+category = "credential_mint"
+
+[[primitive]]
+service = "ec2"
+operation = "GetPasswordData"
+category = "credential_mint"
+
+[[primitive]]
+service = "iam"
+operation = "UpdateAssumeRolePolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "lambda"
+operation = "AddPermission"
+category = "policy_mutation"
+
+[[primitive]]
+service = "secretsmanager"
+operation = "PutResourcePolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "eks"
+operation = "CreateAccessEntry"
+category = "policy_mutation"
+
+[[primitive]]
+service = "eks"
+operation = "AssociateAccessPolicy"
+category = "policy_mutation"
+
+[[primitive]]
+service = "ec2"
+operation = "ModifySnapshotAttribute"
+category = "cross_account_share"
+
+[[primitive]]
+service = "ram"
+operation = "CreateResourceShare"
+category = "cross_account_share"
+
+[[primitive]]
+service = "lambda"
+operation = "CreateFunctionUrlConfig"
+category = "public_exposure"
+
+[[primitive]]
+service = "cloudtrail"
+operation = "StopLogging"
+category = "defense_evasion"
+
+[[primitive]]
+service = "cloudtrail"
+operation = "PutEventSelectors"
+category = "defense_evasion"
+
+[[primitive]]
+service = "guardduty"
+operation = "UpdateDetector"
+category = "defense_evasion"
+
+[[primitive]]
+service = "guardduty"
+operation = "DeleteDetector"
+category = "defense_evasion"

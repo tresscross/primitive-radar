@@ -1,0 +1,47 @@
+all: recall 29/31 (94%)
+tune (< 2022-01-01): recall 26/28 (93%)
+holdout (>= 2022-01-01): recall 3/3 (100%)
+
+  code_exec              5/6
+  credential_mint        11/11
+  cross_account_share    1/2
+  defense_evasion        4/4
+  pass_role              2/2
+  policy_mutation        5/5
+  public_exposure        1/1
+
+HIT  ssm:SendCommand expected=code_exec got=['code_exec'] 2015-10-26 be6a6b0efc
+HIT  ssm:StartSession expected=code_exec got=['code_exec'] 2018-09-11 0ff81c054a
+HIT  ssm:StartAutomationExecution expected=code_exec got=['code_exec'] 2016-12-01 36539cb4b6
+HIT  ecs:ExecuteCommand expected=code_exec got=['code_exec'] 2021-03-15 a05cf218b3
+HIT  codebuild:StartBuild expected=code_exec got=['code_exec'] 2016-12-01 36539cb4b6 (born with service)
+MISS sagemaker:CreateNotebookInstanceLifecycleConfig expected=code_exec got=[] 2018-03-15 07bbffcb0b
+HIT  glue:CreateDevEndpoint expected=pass_role got=['pass_role'] 2017-08-14 4aac5936d4 (born with service)
+ERR  apprunner:CreateService expected=pass_role git show 229850c7dc9adb2a0cdea4c3c4f2c4f97876eb74:botocore/data/apprunner/2020-05-15/service-2.json: fatal: You are attempting to fetch a0995f49faf705badf04554cf0f9b4668ab33140, which is in the commit graph file but not in the object database.
+This is probably due to repo corruption.
+If you are attempting to repair this repo corruption by refetching the missing object, use 'git fetch --refetch' with the missing object.
+fatal: could not fetch c9c030697983d53d546209d5e66fee563ac856fa from promisor remote
+HIT  bedrock-agent:CreateAgent expected=pass_role got=['pass_role'] 2023-11-28 febc9ea085 (born with service)
+HIT  ec2-instance-connect:SendSSHPublicKey expected=credential_mint got=['credential_mint'] 2019-06-27 4366ab623a (born with service)
+HIT  ec2-instance-connect:SendSerialConsoleSSHPublicKey expected=credential_mint got=['credential_mint'] 2021-03-30 d3535ca7ee
+HIT  iam:CreateServiceSpecificCredential expected=credential_mint got=['credential_mint'] 2016-12-22 66427e7f39
+HIT  iam:CreateLoginProfile expected=credential_mint got=['credential_mint'] 2015-04-27 fade342d2d (born with service)
+HIT  iam:CreateAccessKey expected=credential_mint got=['credential_mint'] 2015-04-27 fade342d2d (born with service)
+HIT  sagemaker:CreatePresignedNotebookInstanceUrl expected=credential_mint got=['credential_mint'] 2017-11-29 f85eb45124 (born with service)
+HIT  sagemaker:CreatePresignedDomainUrl expected=credential_mint got=['credential_mint'] 2019-12-04 d65260ab70
+HIT  ecr:GetAuthorizationToken expected=credential_mint got=['credential_mint'] 2015-12-21 80fda09e3a (born with service)
+HIT  sso:GetRoleCredentials expected=credential_mint got=['credential_mint'] 2019-11-07 454792f0cc (born with service)
+HIT  cognito-identity:GetCredentialsForIdentity expected=credential_mint got=['credential_mint'] 2015-04-27 fade342d2d (born with service)
+HIT  ec2:GetPasswordData expected=credential_mint got=['credential_mint'] 2015-04-27 fade342d2d (born with service)
+HIT  iam:UpdateAssumeRolePolicy expected=policy_mutation got=['policy_mutation'] 2015-04-27 fade342d2d (born with service)
+HIT  lambda:AddPermission expected=policy_mutation got=['policy_mutation'] 2015-04-27 fade342d2d (born with service)
+HIT  secretsmanager:PutResourcePolicy expected=policy_mutation got=['policy_mutation'] 2018-06-26 d66e0efa6e
+HIT  eks:CreateAccessEntry expected=policy_mutation got=['policy_mutation'] 2023-12-18 29da699de7
+HIT  eks:AssociateAccessPolicy expected=policy_mutation got=['policy_mutation'] 2023-12-18 29da699de7
+HIT  ec2:ModifySnapshotAttribute expected=cross_account_share got=['cross_account_share'] 2015-04-27 fade342d2d (born with service)
+MISS ram:CreateResourceShare expected=cross_account_share got=[] 2018-11-15 29a2934417 (born with service)
+HIT  lambda:CreateFunctionUrlConfig expected=public_exposure got=['public_exposure', 'credential_mint'] 2021-11-19 2d937e4320
+HIT  cloudtrail:StopLogging expected=defense_evasion got=['defense_evasion'] 2015-04-27 fade342d2d (born with service)
+HIT  cloudtrail:PutEventSelectors expected=defense_evasion got=['defense_evasion'] 2016-11-21 75cfd0fb69
+HIT  guardduty:UpdateDetector expected=defense_evasion got=['defense_evasion'] 2017-11-29 c20ebb85df (born with service)
+HIT  guardduty:DeleteDetector expected=defense_evasion got=['defense_evasion'] 2017-11-29 c20ebb85df (born with service)

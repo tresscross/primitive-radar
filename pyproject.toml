@@ -1,0 +1,17 @@
+[project]
+name = "primitive-radar"
+version = "0.1.0"
+description = "Flag new cloud API primitives from SDK model diffs and backtest the rules against history."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+radar = "radar.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
