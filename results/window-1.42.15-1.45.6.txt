@@ -1,12 +1,10 @@
-184/3386 new ops flagged (5.4%)
+147/3386 new ops flagged (4.3%)
   account-access-runtime:GetRoleCredentials                    credential_mint
   acm:CreateAcmeExternalAccountBinding                         pass_role
   acm:GetAcmeExternalAccountBindingCredentials                 credential_mint
   amplifygen3:CreateEnvironment                                pass_role
   amplifygen3:CreateNetworkConnector                           pass_role
   amplifygen3:GetApiKey                                        credential_mint
-  amplifygen3:ListApiKeys                                      credential_mint
-  amplifygen3:RevokeApiKey                                     credential_mint
   amplifygen3:UpdateEnvironment                                pass_role
   amplifygen3:UpdateNetworkConnector                           pass_role
   apiportal:PutProductSharingPolicy                            policy_mutation
@@ -14,30 +12,17 @@
   backup-external:GetActivationCredentials                     credential_mint
   backup-external:UpdateAppliance                              pass_role
   bcm-dashboards:CreateScheduledReport                         pass_role
-  bcm-dashboards:ExecuteScheduledReport                        code_exec
   bcm-dashboards:UpdateScheduledReport                         pass_role
   bedrock-agent:PutResourcePolicy                              policy_mutation
   bedrock-agentcore-control:CreateCapacityProvider             pass_role
   bedrock-agentcore-control:CreateConsentPortal                pass_role
   bedrock-agentcore-control:CreateHarness                      pass_role
-  bedrock-agentcore-control:CreatePaymentCredentialProvider    credential_mint
   bedrock-agentcore-control:DeleteGatewayRule                  defense_evasion
-  bedrock-agentcore-control:DeletePaymentCredentialProvider    credential_mint
-  bedrock-agentcore-control:GetPaymentCredentialProvider       credential_mint
-  bedrock-agentcore-control:ListPaymentCredentialProviders     credential_mint
-  bedrock-agentcore-control:ResetTokenVaultKeyMaterial         credential_mint
   bedrock-agentcore-control:RotatePaymentConnectorCredentials  credential_mint
   bedrock-agentcore-control:UpdateConsentPortal                pass_role
   bedrock-agentcore-control:UpdateGatewayRule                  defense_evasion
   bedrock-agentcore-control:UpdateHarness                      pass_role
-  bedrock-agentcore-control:UpdatePaymentCredentialProvider    credential_mint
   bedrock-agentcore:GetResourcePaymentToken                    credential_mint
-  bedrock-agentcore:InvokeAgentRuntimeCommand                  code_exec
-  bedrock-agentcore:InvokeBrowser                              code_exec
-  bedrock-agentcore:InvokeHarness                              code_exec
-  bedrock-agentcore:InvokeWebSearch                            code_exec
-  bedrock-data-automation:InvokeDataAutomationLibraryIngestionJob code_exec
-  bedrock-runtime:InvokeGuardrailChecks                        code_exec
   bedrock:PutResourcePolicy                                    policy_mutation
   cleanrooms:DeleteIntermediateTableAnalysisRule               defense_evasion
   cleanrooms:UpdateIntermediateTableAnalysisRule               defense_evasion
@@ -51,28 +36,16 @@
   cloudwatchomni:GetSpaceCredentialsForOrganization            credential_mint
   cloudwatchomni:UpdateSpace                                   pass_role
   coda:PutAccessGroupPolicy                                    policy_mutation
-  cognito-idp:AdminDeleteSoftwareToken                         credential_mint
   cognito-idp:GetClientToken                                   credential_mint
   cognito-idp:GetDerivedToken                                  credential_mint
   cognito-idp:UpdateCIMDPolicy                                 policy_mutation
   config:PutThirdPartyServiceLinkedConfigurationRecorder       defense_evasion
   context:AssociateCurationPolicy                              policy_mutation
-  context:ExecuteSql                                           code_exec
   context:PutResourcePolicy                                    policy_mutation
   context:UpdateCurationPolicy                                 policy_mutation
   continuum:AssociateCollector                                 pass_role
   continuum:PutResourcePolicy                                  policy_mutation
   continuum:UpdateSupplyChainPolicy                            policy_mutation
-  credentialbroker-control:CreateCredentialProvider            credential_mint
-  credentialbroker-control:CreateCredentialProviderPool        credential_mint
-  credentialbroker-control:DeleteCredentialProvider            credential_mint
-  credentialbroker-control:DeleteCredentialProviderPool        credential_mint
-  credentialbroker-control:GetCredentialProvider               credential_mint
-  credentialbroker-control:GetCredentialProviderPool           credential_mint
-  credentialbroker-control:ListCredentialProviderPools         credential_mint
-  credentialbroker-control:ListCredentialProviders             credential_mint
-  credentialbroker-control:UpdateCredentialProvider            credential_mint
-  credentialbroker-control:UpdateCredentialProviderPool        credential_mint
   credentialbroker:GetApiKey                                   credential_mint
   credentialbroker:GetOAuthToken                               credential_mint
   customer-profiles:AssociateStreamForSegments                 pass_role
@@ -109,7 +82,6 @@
   healthlake:StartDataTransformationJob                        pass_role
   iam:PutWorkloadIdentityProviderResourcePolicy                policy_mutation
   iam:PutWorkloadIdentityTemplateAttestationPolicy             policy_mutation
-  ivs-realtime:RevokeConnectionToken                           credential_mint
   kafka:CreateChannel                                          pass_role
   kinesis:CreateChannel                                        pass_role
   kinesisanalyticsv2:ImportSnapshot                            pass_role
@@ -126,7 +98,6 @@
   lambda-web:PutResourcePolicy                                 policy_mutation
   lambda:PutResourcePolicy                                     policy_mutation
   location:StartJob                                            pass_role
-  logs:PutBearerTokenAuthentication                            credential_mint
   logs:PutStorageTierPolicy                                    policy_mutation
   mwaa-serverless:CreateAirflowUiUrl                           credential_mint
   network-security-manager:DeleteRule                          defense_evasion
@@ -148,10 +119,6 @@
   s3files:PutFileSystemPolicy                                  policy_mutation
   s3tables:PutTableBucketLogging                               defense_evasion
   s3vectors:PutVectorBucketLogging                             defense_evasion
-  sagemaker-gateway-runtime:InvokeGlobalInferenceGateway       code_exec
-  sagemaker-gateway-runtime:InvokeGlobalInferenceGatewayWithResponseStream code_exec
-  sagemaker-inference-router-runtime:InvokeInferenceRouter     code_exec
-  sagemaker-inference-router-runtime:InvokeInferenceRouterAsync code_exec
   sagemaker:CreateAIBenchmarkJob                               pass_role
   sagemaker:CreateAIRecommendationJob                          pass_role
   sagemaker:CreateGlobalInferenceGateway                       pass_role
@@ -161,8 +128,6 @@
   sagemaker:DeleteModelMonitorConfig                           defense_evasion
   sagemaker:PutEndpointPolicy                                  policy_mutation
   sagemaker:UpdateModelMonitorConfig                           pass_role,defense_evasion
-  sagemakertrainingsessionruntime:ExecuteSamplingOperation     code_exec
-  sagemakertrainingsessionruntime:ExecuteTrainingOperation     code_exec
   secretsmanager:AssociateCrossAccountReplica                  pass_role
   securityhub:CreateProviderDeployment                         pass_role
   securityhub:DisableSecurityHubFeatureV2                      defense_evasion
@@ -171,8 +136,6 @@
   signin:CreateBearerToken                                     credential_mint
   signin:CreateOAuth2TokenWithIAM                              credential_mint
   signin:CreateOAuth2TokenWithTokenExchange                    credential_mint
-  signin:IntrospectOAuth2TokenWithIAM                          credential_mint
-  signin:RevokeOAuth2TokenWithIAM                              credential_mint
   ssm:CreateCloudConnector                                     pass_role
   ssm:RegisterDefaultHostManagementConfiguration               pass_role
   sts:GetScopedCredentials                                     credential_mint
@@ -183,3 +146,5 @@
   wellarchitected:UpdateAgentProfile                           pass_role
   workspaces:AssociateAgentEnforcedPolicy                      policy_mutation
   workspaces:AssociateWorkspaceEnforcedPolicy                  policy_mutation
+
+wrote 147 rows to labels/window-1.42.15-1.45.6.csv (147 kept existing labels)

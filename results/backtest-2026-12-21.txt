@@ -37,7 +37,7 @@ HIT  eks:CreateAccessEntry expected=policy_mutation got=['policy_mutation'] 2023
 HIT  eks:AssociateAccessPolicy expected=policy_mutation got=['policy_mutation'] 2023-12-18 29da699de7
 HIT  ec2:ModifySnapshotAttribute expected=cross_account_share got=['cross_account_share'] 2015-04-27 fade342d2d (born with service)
 MISS ram:CreateResourceShare expected=cross_account_share got=[] 2018-11-15 29a2934417 (born with service)
-HIT  lambda:CreateFunctionUrlConfig expected=public_exposure got=['public_exposure', 'credential_mint'] 2021-11-19 2d937e4320
+HIT  lambda:CreateFunctionUrlConfig expected=public_exposure got=['public_exposure'] 2021-11-19 2d937e4320
 HIT  cloudtrail:StopLogging expected=defense_evasion got=['defense_evasion'] 2015-04-27 fade342d2d (born with service)
 HIT  cloudtrail:PutEventSelectors expected=defense_evasion got=['defense_evasion'] 2016-11-21 75cfd0fb69
 HIT  guardduty:UpdateDetector expected=defense_evasion got=['defense_evasion'] 2017-11-29 c20ebb85df (born with service)

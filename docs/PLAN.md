@@ -205,3 +205,47 @@ That may be worth an eighth category.
 **Next:** apply fixes 1–3 as one dated rule change. Re-run both windows (labels carry
 over; only newly flagged rows need labelling). Re-run both backtests to confirm recall doesn't drop.
 That's the before/after table for the post.
+
+## Rule change 2026-12-22: before / after
+
+Fixes 1–3 from the precision section (CHANGELOG 2026-12-22): weak `Invoke/Execute/Run`
+names, mint-verb-aware credential names (and never for Delete/Revoke/...), exact
+credential output fields.
+
+**Recall (ground truth): unchanged.** AWS 30/32, GCP 26/36. The only difference is
+that `lambda:CreateFunctionUrlConfig` lost its spurious credential_mint tag.
+
+**Precision, in-sample** (the 12-month windows whose labels motivated the fixes; optimistic):
+
+| | Flagged | Precision | Real ones lost |
+|---|---|---|---|
+| AWS before → after | 184 → 147 | 66% → 80% | 4 of 119 |
+| GCP before → after | 107 → 66 | 50% → 68% | 9 of 51 |
+
+**Precision, out-of-sample**: the 6 months *before* those windows (AWS 1.38.42 → 1.42.15,
+GCP v0.238.0 → v0.258.0). Never looked at while writing the fixes. The union of old- and new-rule
+flags was labelled blind by fresh labellers using the same rubric. These are the numbers to quote.
+
+| | Flagged | Precision | Real ones lost |
+|---|---|---|---|
+| AWS before → after | 93 → 71 | **65% → 83%** | 1 of 60 (`bedrock-agentcore:InvokeCodeInterpreter`) |
+| GCP before → after | 50 → 38 | **43% → 51%** | 2 of 21 (SCIM tenant `tokens.list`, `tokens.undelete`) |
+
+The AWS gain held out of sample, and old-rule precision is almost identical in both
+windows (66% vs 65%), so the labelling looks consistent. The GCP gain is smaller out of
+sample. GCP noise there is mostly `setIamPolicy` on resource types that don't matter for
+access (backend buckets, reservation blocks, schema bundles), which fixes 1–3 don't touch.
+
+**What the fixes cost, and the pattern behind it.** Every lost primitive fits one of two shapes:
+- **A weak verb with a strong noun.** `InvokeCodeInterpreter` and `InvokeAgentRuntimeCommand` run
+  caller code, but share the `Invoke*` verb with inference calls. A candidate fix is to restore +3
+  when the name also contains `Code|Command|Shell|Script|Interpreter`.
+- **Reads that return secrets.** `scimTenants.tokens.list`, `enrollmentTokens.list` and
+  `authTokens.list` return token values. The read-only carve-out can't see that from the name.
+  It needs the response schema, for example a list whose items carry a `Token`/`SecurityToken` field.
+
+Both are candidates for the next dated change. Evaluate it on yet another fresh window,
+because this 6-month window has now been seen.
+
+Reproduce: `scripts/build_oos.py` (union blind sheet), `scripts/merge_labels.py`,
+`scripts/score_oos.py`. Labelled fresh-window sheets are in [labels/oos/](../labels/oos/).

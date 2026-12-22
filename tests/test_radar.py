@@ -30,6 +30,19 @@ class RuleTests(unittest.TestCase):
         self.assertIn("defense_evasion", self.cats(op("StopLogging", ["Name"])))
         self.assertIn("cross_account_share", self.cats(op("ModifySnapshotAttribute", ["SnapshotId", "UserIds"])))
 
+    def test_noise_fixes_2026_12_22(self):
+        # fix 1: bare invoke/execute is weak evidence
+        self.assertFalse(score(op("InvokeHarness", ["harnessId", "payload"])).flagged)
+        self.assertIn("code_exec", self.cats(op("ExecuteThing", ["Script"])))
+        # fix 2: credential noun must follow a mint verb; revoke/delete never mint
+        self.assertFalse(score(op("DeleteTokenAuthUser", ["Name"])).flagged)
+        self.assertFalse(score(op("RevokeEnrollmentToken", ["Name"], ["Token"])).flagged)
+        self.assertFalse(score(op("GetClusterTokenAuthUser", ["Name"])).flagged)
+        self.assertIn("credential_mint", self.cats(op("GetCredentialsForIdentity", ["IdentityId"])))
+        # fix 3: config objects named *Credentials aren't credentials
+        self.assertFalse(score(op("GetDeployment", [], ["InstagramCredentials"])).flagged)
+        self.assertIn("credential_mint", self.cats(op("AssumeRole", ["RoleArn"], ["Credentials"])))
+
     def test_read_only_noise_suppressed(self):
         self.assertFalse(score(op("DescribeJob", ["JobId", "RoleArn"])).flagged)
         self.assertFalse(score(op("ListPolicies", ["Scope"])).flagged)

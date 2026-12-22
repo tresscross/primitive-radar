@@ -1,0 +1,94 @@
+op,old_predicted,new_predicted,label,category,notes
+amp:DeleteAnomalyDetector,defense_evasion,defense_evasion,fp,none,monitoring config not security
+amp:DeleteScraperLoggingConfiguration,defense_evasion,defense_evasion,fp,none,monitoring config not security
+amp:PutAnomalyDetector,defense_evasion,defense_evasion,fp,none,monitoring config not security
+amp:PutResourcePolicy,policy_mutation,policy_mutation,tp,policy_mutation,sets workspace resource policy
+amp:UpdateScraperLoggingConfiguration,defense_evasion,defense_evasion,fp,none,monitoring config not security
+apigatewayv2:PutPortalProductSharingPolicy,policy_mutation,policy_mutation,tp,cross_account_share,sets product sharing policy
+appstream:CreateExportImageTask,pass_role,pass_role,tp,pass_role,IamRoleArn supplied
+appstream:CreateImportedImage,pass_role,pass_role,tp,pass_role,IamRoleArn supplied
+backup:StartScanJob,pass_role,pass_role,tp,pass_role,scanner IAM roles supplied
+bedrock-agentcore-control:CreateApiKeyCredentialProvider,credential_mint,,fp,none,stores config not mints
+bedrock-agentcore-control:CreateBrowser,pass_role,pass_role,tp,pass_role,executionRoleArn supplied
+bedrock-agentcore-control:CreateCodeInterpreter,pass_role,pass_role,tp,pass_role,executionRoleArn supplied
+bedrock-agentcore-control:CreateMemory,pass_role,pass_role,tp,pass_role,memoryExecutionRoleArn supplied
+bedrock-agentcore-control:CreateOauth2CredentialProvider,credential_mint,,fp,none,stores config not mints
+bedrock-agentcore-control:CreateOnlineEvaluationConfig,pass_role,pass_role,tp,pass_role,evaluationExecutionRoleArn supplied
+bedrock-agentcore-control:DeleteApiKeyCredentialProvider,credential_mint,,fp,none,deletes own resource
+bedrock-agentcore-control:DeleteOauth2CredentialProvider,credential_mint,,fp,none,deletes own resource
+bedrock-agentcore-control:GetApiKeyCredentialProvider,credential_mint,,fp,none,"read-only, secret ARN only"
+bedrock-agentcore-control:GetOauth2CredentialProvider,credential_mint,,fp,none,"read-only, secret ARN only"
+bedrock-agentcore-control:GetTokenVault,credential_mint,,fp,none,read-only metadata
+bedrock-agentcore-control:ListApiKeyCredentialProviders,credential_mint,,fp,none,read-only list
+bedrock-agentcore-control:ListOauth2CredentialProviders,credential_mint,,fp,none,read-only list
+bedrock-agentcore-control:PutResourcePolicy,policy_mutation,policy_mutation,tp,policy_mutation,sets resource policy
+bedrock-agentcore-control:SetTokenVaultCMK,credential_mint,,fp,none,encryption config
+bedrock-agentcore-control:UpdateApiKeyCredentialProvider,credential_mint,,fp,none,stores config not mints
+bedrock-agentcore-control:UpdateMemory,pass_role,pass_role,tp,pass_role,memoryExecutionRoleArn supplied
+bedrock-agentcore-control:UpdateOauth2CredentialProvider,credential_mint,,fp,none,stores config not mints
+bedrock-agentcore-control:UpdateOnlineEvaluationConfig,pass_role,pass_role,tp,pass_role,evaluationExecutionRoleArn supplied
+bedrock-agentcore-control:UpdatePolicy,policy_mutation,policy_mutation,tp,policy_mutation,changes Cedar authorization policy
+bedrock-agentcore:CompleteResourceTokenAuth,credential_mint,,fp,none,"auth flow step, no token"
+bedrock-agentcore:GetResourceApiKey,credential_mint,credential_mint,tp,credential_mint,returns API key
+bedrock-agentcore:GetResourceOauth2Token,credential_mint,credential_mint,tp,credential_mint,returns OAuth2 token
+bedrock-agentcore:GetWorkloadAccessToken,credential_mint,credential_mint,tp,credential_mint,returns workload access token
+bedrock-agentcore:GetWorkloadAccessTokenForJWT,credential_mint,credential_mint,tp,credential_mint,returns workload access token
+bedrock-agentcore:GetWorkloadAccessTokenForUserId,credential_mint,credential_mint,tp,credential_mint,returns workload access token
+bedrock-agentcore:InvokeAgentRuntime,code_exec,,fp,none,inference call not code exec
+bedrock-agentcore:InvokeCodeInterpreter,code_exec,,tp,code_exec,runs caller-supplied code
+bedrock-data-automation-runtime:InvokeDataAutomation,code_exec,,fp,none,business data op
+bedrock-data-automation:InvokeBlueprintOptimizationAsync,code_exec,,fp,none,report/job run
+bedrock-runtime:CountTokens,credential_mint,,fp,none,inference call not code exec
+bedrock:UpdateAutomatedReasoningPolicy,policy_mutation,policy_mutation,fp,none,config not access policy
+cloudfront:PutResourcePolicy,policy_mutation,policy_mutation,tp,policy_mutation,sets resource policy
+compute-optimizer-automation:DeleteAutomationRule,defense_evasion,defense_evasion,fp,none,deletes own resource
+compute-optimizer-automation:UpdateAutomationRule,defense_evasion,defense_evasion,fp,none,config not access policy
+dsql:PutClusterPolicy,policy_mutation,policy_mutation,tp,policy_mutation,sets cluster resource policy
+ecs:CreateExpressGatewayService,pass_role,pass_role,tp,pass_role,task/execution roles supplied
+ecs:UpdateExpressGatewayService,pass_role,pass_role,tp,pass_role,task/execution roles supplied
+iam:SendDelegationToken,credential_mint,credential_mint,tp,credential_mint,sends exchange token to partner
+iot:UpdateEncryptionConfiguration,pass_role,pass_role,tp,pass_role,kmsAccessRoleArn supplied
+lambda:CreateCapacityProvider,pass_role,pass_role,tp,pass_role,operator role supplied
+license-manager:DeleteLicenseAssetRuleset,defense_evasion,defense_evasion,fp,none,deletes own resource
+license-manager:UpdateLicenseAssetRuleset,defense_evasion,defense_evasion,fp,none,config not access policy
+logs:CreateImportTask,pass_role,pass_role,tp,pass_role,importRoleArn supplied
+logs:CreateScheduledQuery,pass_role,pass_role,tp,pass_role,executionRoleArn supplied
+logs:PutLogGroupDeletionProtection,defense_evasion,defense_evasion,tp,defense_evasion,can disable log deletion protection
+logs:UpdateScheduledQuery,pass_role,pass_role,tp,pass_role,executionRoleArn supplied
+mwaa-serverless:CreateWorkflow,pass_role,pass_role,tp,pass_role,workflow runs with RoleArn
+mwaa-serverless:UpdateWorkflow,pass_role,pass_role,tp,pass_role,workflow runs with RoleArn
+network-firewall:DeleteProxyRuleGroup,defense_evasion,defense_evasion,tp,defense_evasion,deletes firewall proxy rules
+network-firewall:DeleteProxyRules,defense_evasion,defense_evasion,tp,defense_evasion,deletes firewall proxy rules
+network-firewall:UpdateProxyRule,defense_evasion,defense_evasion,tp,defense_evasion,can weaken proxy rule
+network-firewall:UpdateProxyRuleGroupPriorities,defense_evasion,defense_evasion,fp,none,config not access policy
+network-firewall:UpdateProxyRulePriorities,defense_evasion,defense_evasion,fp,none,config not access policy
+nova-act:InvokeActStep,code_exec,,fp,none,inference call not code exec
+observabilityadmin:CreateS3TableIntegration,pass_role,pass_role,tp,pass_role,caller supplies RoleArn
+observabilityadmin:DeleteCentralizationRuleForOrganization,defense_evasion,defense_evasion,tp,defense_evasion,stops central log copy
+observabilityadmin:DeleteTelemetryRule,defense_evasion,defense_evasion,tp,defense_evasion,removes telemetry enablement rule
+observabilityadmin:DeleteTelemetryRuleForOrganization,defense_evasion,defense_evasion,tp,defense_evasion,removes org telemetry rule
+observabilityadmin:UpdateCentralizationRuleForOrganization,defense_evasion,defense_evasion,tp,defense_evasion,can redirect central logging
+observabilityadmin:UpdateTelemetryRule,defense_evasion,defense_evasion,tp,defense_evasion,can weaken telemetry
+observabilityadmin:UpdateTelemetryRuleForOrganization,defense_evasion,defense_evasion,tp,defense_evasion,can weaken org telemetry
+odb:AssociateIamRoleToResource,pass_role,pass_role,tp,pass_role,attaches caller IAM role
+osis:PutResourcePolicy,policy_mutation,policy_mutation,tp,policy_mutation,sets resource policy
+redshift-serverless:GetIdentityCenterAuthToken,credential_mint,credential_mint,tp,credential_mint,returns auth token
+redshift:GetIdentityCenterAuthToken,credential_mint,credential_mint,tp,credential_mint,returns auth token
+route53globalresolver:CreateAccessToken,credential_mint,credential_mint,tp,credential_mint,creates DoH access token
+route53globalresolver:DeleteAccessToken,credential_mint,,fp,none,revokes not mints
+route53globalresolver:DeleteFirewallRule,defense_evasion,defense_evasion,tp,defense_evasion,deletes DNS firewall rule
+route53globalresolver:GetAccessToken,credential_mint,credential_mint,tp,credential_mint,returns token value
+route53globalresolver:ListAccessTokens,credential_mint,,fp,none,read-only list
+route53globalresolver:UpdateAccessToken,credential_mint,,fp,none,renames token only
+route53globalresolver:UpdateFirewallRule,defense_evasion,defense_evasion,tp,defense_evasion,can weaken DNS firewall
+s3vectors:PutVectorBucketPolicy,policy_mutation,policy_mutation,tp,policy_mutation,sets bucket resource policy
+sagemaker:CreateHubContentPresignedUrls,credential_mint,credential_mint,tp,credential_mint,returns presigned URLs
+sagemaker:CreateMlflowApp,pass_role,pass_role,tp,pass_role,RoleArn supplied
+sagemaker:CreatePresignedMlflowAppUrl,credential_mint,credential_mint,tp,credential_mint,returns presigned URL
+sagemaker:StartSession,code_exec,code_exec,tp,code_exec,remote session to space
+sesv2:UpdateReputationEntityPolicy,policy_mutation,policy_mutation,fp,none,config not access policy
+signin:CreateOAuth2Token,credential_mint,credential_mint,tp,credential_mint,returns OAuth2 tokens
+sts:GetDelegatedAccessToken,credential_mint,credential_mint,tp,credential_mint,returns temporary AWS credentials
+sts:GetWebIdentityToken,credential_mint,credential_mint,tp,credential_mint,returns signed JWT
+workspaces-web:DeleteSessionLogger,defense_evasion,defense_evasion,tp,defense_evasion,deletes session logging
+workspaces-web:UpdateSessionLogger,defense_evasion,defense_evasion,tp,defense_evasion,can narrow session logging

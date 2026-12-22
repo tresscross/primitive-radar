@@ -1,0 +1,51 @@
+op,old_predicted,new_predicted,label,category,notes
+aiplatform.modelDeploymentMonitoringJobs.operations.delete,defense_evasion,defense_evasion,fp,none,deletes own resource
+aiplatform.projects.locations.datasets.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,dataset data access policy
+aiplatform.projects.locations.endpoints.deployedModels.invoke.invoke,code_exec,,fp,none,inference call not code exec
+aiplatform.projects.locations.endpoints.invoke.invoke,code_exec,,fp,none,inference call not code exec
+aiplatform.projects.locations.evaluationItems.create,code_exec,code_exec,fp,none,report/job run
+aiplatform.projects.locations.evaluationRuns.create,code_exec,code_exec,fp,none,report/job run
+aiplatform.projects.locations.featureOnlineStores.featureViews.generateFetchAccessToken,credential_mint,credential_mint,tp,credential_mint,mints feature view access token
+aiplatform.projects.locations.reasoningEngines.sandboxEnvironments.execute,code_exec,code_exec,tp,code_exec,runs code in sandbox
+apigee.organizations.apis.keyvaluemaps.get,credential_mint,,fp,none,"read-only, values masked"
+apigee.organizations.apis.keyvaluemaps.update,credential_mint,,fp,none,config not access policy
+apihub.projects.locations.plugins.instances.patch,pass_role,pass_role,fp,none,display name/schedule config only
+biglake.projects.catalogs.namespaces.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,data catalog access policy
+biglake.projects.catalogs.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,data catalog access policy
+bigtableadmin.projects.instances.tables.schemaBundles.setIamPolicy,policy_mutation,policy_mutation,fp,none,schema config resource IAM
+cloudidentity.policies.patch,policy_mutation,policy_mutation,unsure,defense_evasion,"Workspace settings, may be security"
+cloudshell.users.environments.generateAccessToken,credential_mint,credential_mint,tp,credential_mint,returns environment access token
+compute.globalVmExtensionPolicies.update,policy_mutation,policy_mutation,fp,none,managed extension config
+compute.regionBackendBuckets.setIamPolicy,policy_mutation,policy_mutation,fp,none,LB config resource IAM
+compute.regionHealthAggregationPolicies.patch,policy_mutation,policy_mutation,fp,none,config not access policy
+compute.regionNetworkPolicies.patch,policy_mutation,policy_mutation,fp,none,traffic QoS config
+compute.regionNetworkPolicies.removeTrafficClassificationRule,defense_evasion,defense_evasion,fp,none,traffic QoS config
+compute.reservationBlocks.setIamPolicy,policy_mutation,policy_mutation,fp,none,capacity reservation IAM
+compute.reservationSubBlocks.setIamPolicy,policy_mutation,policy_mutation,fp,none,capacity reservation IAM
+compute.zoneVmExtensionPolicies.update,policy_mutation,policy_mutation,fp,none,managed extension config
+connectors.projects.locations.connections.tools.execute,code_exec,,fp,none,business data op
+contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,conversation data view access
+dataform.projects.locations.folders.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,folder of code repos IAM
+dataform.projects.locations.teamFolders.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,folder of code repos IAM
+dataplex.projects.locations.changeRequests.setIamPolicy,policy_mutation,policy_mutation,fp,none,workflow object IAM
+dataplex.projects.locations.dataProducts.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,data product access policy
+iam.locations.workforcePools.providers.scimTenants.tokens.create,credential_mint,credential_mint,tp,credential_mint,mints SCIM provisioning token
+iam.locations.workforcePools.providers.scimTenants.tokens.delete,credential_mint,,fp,none,revokes not mints
+iam.locations.workforcePools.providers.scimTenants.tokens.get,credential_mint,credential_mint,tp,credential_mint,returns SCIM security token
+iam.locations.workforcePools.providers.scimTenants.tokens.list,credential_mint,,tp,credential_mint,returns SCIM security tokens
+iam.locations.workforcePools.providers.scimTenants.tokens.patch,credential_mint,,fp,none,updates token metadata only
+iam.locations.workforcePools.providers.scimTenants.tokens.undelete,credential_mint,,tp,credential_mint,restores SCIM credential
+mybusinessverifications.verificationTokens.generate,credential_mint,credential_mint,fp,none,business data op
+networksecurity.projects.locations.dnsThreatDetectors.delete,defense_evasion,defense_evasion,tp,defense_evasion,deletes DNS threat detection
+networksecurity.projects.locations.dnsThreatDetectors.patch,defense_evasion,defense_evasion,tp,defense_evasion,can exclude networks from detection
+notebooks.projects.locations.instances.generateAccessToken,credential_mint,credential_mint,tp,credential_mint,returns owner access token
+securesourcemanager.projects.locations.instances.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,source instance access policy
+securesourcemanager.projects.locations.repositories.branchRules.delete,defense_evasion,defense_evasion,tp,defense_evasion,removes branch protection
+securesourcemanager.projects.locations.repositories.branchRules.patch,defense_evasion,defense_evasion,tp,defense_evasion,can disable branch protection
+securesourcemanager.projects.locations.repositories.setIamPolicy,policy_mutation,policy_mutation,tp,policy_mutation,source repo access policy
+sql.instances.executeSql,code_exec,code_exec,fp,none,business data op
+vmmigration.projects.locations.sources.diskMigrationJobs.create,code_exec,code_exec,fp,none,business data op
+vmmigration.projects.locations.sources.diskMigrationJobs.patch,code_exec,code_exec,fp,none,business data op
+vmmigration.projects.locations.sources.diskMigrationJobs.run,code_exec,,fp,none,business data op
+workspaceevents.tasks.pushNotificationConfigs.create,credential_mint,,fp,none,notification config not access
+workspaceevents.tasks.pushNotificationConfigs.get,credential_mint,,fp,none,read-only get

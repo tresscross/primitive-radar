@@ -21,11 +21,12 @@ RULES: list[tuple[str, str, str, int]] = [
     # Identity delegation: the caller hands a role to a service (iam:PassRole surface).
     ("pass_role", "input", r"(^|\.)(\w*RoleArn|\w*RoleARN|ExecutionRole\w*|ServiceRole\w*|IamRole\w*|InstanceProfile\w*|\w*ResourceRoleArn)$", 3),
     # Credential / token minting or handing out access material.
-    ("credential_mint", "name", r"(Token|Credential|AccessKey|Password|LoginProfile|PresignedUrl|PresignedDomainUrl|SignedUrl|SessionToken|AuthorizationToken|SSHPublicKey|ApiKey)s?\w*$", 3),
-    ("credential_mint", "output", r"(^|\.)(SecretAccessKey|SessionToken|AccessToken|Password|PasswordData|AuthorizedUrl|PresignedUrl|AuthorizationToken|\w*Credentials)$", 3),
+    ("credential_mint", "name", r"^(Create|Generate|Get|Issue|Sign|Mint|Request|Import|Upload|Send|Rotate|Reset|Add|Exchange|Assume)\w*(Token|Credential|AccessKey|Password|LoginProfile|PresignedUrl|PresignedDomainUrl|SignedUrl|SSHPublicKey|SshPublicKey|ApiKey)s?((For|With|From)\w*)?$", 3),
+    ("credential_mint", "output", r"(^|\.)(SecretAccessKey|SessionToken|AccessToken|Password|PasswordData|AuthorizedUrl|PresignedUrl|AuthorizationToken|Credentials|RoleCredentials|TemporaryCredentials|SessionCredentials)$", 3),
     ("credential_mint", "input", r"(^|\.)(SSHPublicKey|PublicKey|SshPublicKey|PublicKeys)$", 2),
     # Arbitrary code / command execution on compute the attacker doesn't otherwise reach.
-    ("code_exec", "name", r"^(SendCommand|ExecuteCommand|StartSession|StartBuild|StartAutomationExecution|RunTask|Invoke\w*|Execute\w*|StartJobRun|RunJob\w*|StartNotebook\w*)$", 3),
+    ("code_exec", "name", r"^(SendCommand|ExecuteCommand|StartSession|StartBuild|StartAutomationExecution|RunTask|StartJobRun|RunJob\w*|StartNotebook\w*)$", 3),
+    ("code_exec", "name", r"^(Invoke|Execute|Run)\w*$", 1),  # weak: inference/agent/report calls look the same
     ("code_exec", "input", r"(^|\.)(Command|Commands|Script|ScriptLocation|Code|ZipFile|UserData|EntryPoint|Buildspec\w*|OnCreate|OnStart|LifecycleConfig\w*|Handler)$", 2),
     # Resource / trust policy mutation.
     ("policy_mutation", "name", r"^(Put\w*Policy|Attach\w*Policy|Update\w*Policy|Set\w*Policy|AddPermission|Grant\w*|Create\w*Grant|Associate\w*Policy|Create(Access|Policy)Entry|CreateAccessEntry|UpdateAssumeRolePolicy)$", 3),
@@ -46,9 +47,10 @@ RULES: list[tuple[str, str, str, int]] = [
 GCP_RULES: list[tuple[str, str, str, int]] = [
     # actAs surface: a service account attached to a resource the caller creates/updates.
     ("pass_role", "input", r"(^|\.)(ServiceAccount|ServiceAccounts|ServiceAccountEmail|ServiceAccountName|\w+ServiceAccount|ServiceAccount\.Email)$", 3),
-    ("credential_mint", "name", r"(SignBlob|SignJwt|ServiceAccountKey|HmacKey|SshPublicKey|^CreateKey$|^GenerateIdToken$)", 3),
-    ("credential_mint", "output", r"(^|\.)(PrivateKeyData|SignedJwt|SignedBlob|Secret|KeyString|Token|AccessToken)$", 3),
-    ("code_exec", "name", r"^(SetMetadata|SetCommonInstanceMetadata|Run\w*|Submit\w*Job|CreateBuild|ExecuteSql|CreateExecution)$", 3),
+    ("credential_mint", "name", r"^(SignBlob|SignJwt|Create\w*(ServiceAccountKey|HmacKey)|Upload\w*Key|Import\w*SshPublicKey|CreateKey|GenerateIdToken)$", 3),
+    # specific credential fields anywhere; generic Token/Secret only as a top-level response field
+    ("credential_mint", "output", r"((^|\.)(PrivateKeyData|SignedJwt|SignedBlob|KeyString|AccessToken)|^(Token|Secret))$", 3),
+    ("code_exec", "name", r"^(SetMetadata|SetCommonInstanceMetadata|Run(Job|Task|Build\w*)|Submit\w*Job|CreateBuild|ExecuteSql|CreateExecution)$", 3),
     ("code_exec", "input", r"(^|\.)(Metadata|Metadata\.Items|StartupScript|Steps|SourceArchiveUrl|SourceUploadUrl|InitializationActions|Containers|Template\.Containers)$", 2),
     ("policy_mutation", "name", r"^(CreateRole|UpdateRole|Create\w*ProviderKey|CreateWorkloadIdentityPoolProvider|UpdateWorkloadIdentityPoolProvider)$", 3),
     ("policy_mutation", "input", r"(^|\.)(IncludedPermissions|Bindings|Policy\.Bindings|AttributeCondition|AttributeMapping)$", 2),
@@ -62,6 +64,9 @@ COMPILED_GCP = COMPILED + [(c, w, re.compile(p), wt) for c, w, p, wt in GCP_RULE
 # A category needs this much evidence to count. Name-level rules carry their own weight;
 # member-only hits need to be on a mutating op to matter.
 FLAG_THRESHOLD = 3
+
+# Removing, revoking or inspecting a credential is never minting one (2026-12-22).
+NOT_MINT = re.compile(r"^(Delete|Revoke|Remove|Disable|Deactivate|Expire|Invalidate|Introspect|Verify|Validate|Cancel)")
 
 
 @dataclass
@@ -99,6 +104,8 @@ def score(op: Operation) -> Score:
                 s.categories[category] = s.categories.get(category, 0) + w
                 s.reasons.append(f"{category}: {where} '{value}' (+{w})")
                 break  # one hit per rule
+    if NOT_MINT.match(op.name):
+        s.categories.pop("credential_mint", None)
     # Read-only name hits only count for credential minting (Get*Token etc).
     if read_only:
         for c in list(s.categories):
