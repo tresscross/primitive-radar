@@ -28,6 +28,7 @@ class Result:
     got: list[str] | None = None
     reasons: list[str] | None = None
     error: str | None = None
+    set: str = "tune"
 
     @property
     def hit(self) -> bool:
@@ -70,7 +71,7 @@ def introducing_commit(source, service: str, operation: str):
 def recall(source, truth: list[dict]) -> list[Result]:
     results = []
     for t in truth:
-        r = Result(t["service"], t["operation"], t["category"])
+        r = Result(t["service"], t["operation"], t["category"], set=t.get("set", "tune"))
         try:
             found = introducing_commit(source, r.service, r.operation)
             if found:
@@ -99,6 +100,9 @@ def alert_rate(source, old_ref: str, new_ref: str) -> tuple[int, list]:
 def summarize(results: list[Result], split: str | None = None) -> str:
     lines = []
     buckets = {"all": results}
+    if any(r.set != "tune" for r in results):  # ground truth with an explicit holdout list
+        for name in sorted({r.set for r in results}, reverse=True):
+            buckets[f"set={name}"] = [r for r in results if r.set == name]
     if split:
         buckets["tune (< %s)" % split] = [r for r in results if r.date and r.date < split]
         buckets["holdout (>= %s)" % split] = [r for r in results if r.date and r.date >= split]
@@ -118,5 +122,6 @@ def summarize(results: list[Result], split: str | None = None) -> str:
         mark = "ERR " if r.error else ("HIT " if r.hit else "MISS")
         born = " (born with service)" if r.born_with_service else ""
         detail = r.error or f"got={r.got} {r.date} {r.commit[:10]}{born}"
-        lines.append(f"{mark} {r.service}:{r.operation} expected={r.expected} {detail}")
+        tag = f"[{r.set}] " if r.set != "tune" else ""
+        lines.append(f"{mark} {tag}{r.service}:{r.operation} expected={r.expected} {detail}")
     return "\n".join(lines)

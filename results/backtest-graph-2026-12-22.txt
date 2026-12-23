@@ -1,0 +1,45 @@
+all: recall 26/32 (81%)
+set=tune: recall 15/15 (100%)
+set=holdout: recall 11/17 (65%)
+tune (< 2022-01-01): recall 25/30 (83%)
+holdout (>= 2022-01-01): recall 1/2 (50%)
+
+  code_exec              3/3
+  credential_mint        8/8
+  cross_account_share    1/2
+  defense_evasion        1/2
+  pass_role              0/1
+  policy_mutation        13/16
+
+HIT  graph-beta:action application.addPassword expected=credential_mint got=['credential_mint'] 2019-01-22 252d70c225 (born with service)
+HIT  graph-beta:action application.addKey expected=credential_mint got=['credential_mint'] 2019-11-05 79460dc8b5
+HIT  graph-beta:action servicePrincipal.addTokenSigningCertificate expected=credential_mint got=['credential_mint'] 2021-02-17 437771445a
+HIT  graph-beta:create authentication.temporaryAccessPassMethods expected=credential_mint got=['credential_mint'] 2020-07-28 4d2c25bc36
+HIT  graph-beta:create application.federatedIdentityCredentials expected=policy_mutation got=['credential_mint', 'policy_mutation'] 2021-10-26 a9e113f9f2
+HIT  graph-beta:create servicePrincipal.appRoleAssignedTo expected=policy_mutation got=['policy_mutation'] 2019-08-20 f8c8546c19
+HIT  graph-beta:create root.oauth2PermissionGrants expected=policy_mutation got=['policy_mutation'] 2019-01-22 252d70c225 (born with service)
+HIT  graph-beta:addref application.owners expected=policy_mutation got=['policy_mutation'] 2019-01-22 252d70c225 (born with service)
+HIT  graph-beta:addref directoryRole.members expected=policy_mutation got=['policy_mutation'] 2019-01-22 252d70c225 (born with service)
+HIT  graph-beta:create rbacApplication.roleAssignments expected=policy_mutation got=['policy_mutation'] 2019-08-13 9e4eb4b980
+HIT  graph-beta:create domain.federationConfiguration expected=policy_mutation got=['policy_mutation'] 2022-01-11 ab4494109d
+HIT  graph-beta:create deviceManagement.deviceManagementScripts expected=code_exec got=['code_exec'] 2019-01-22 252d70c225 (born with service)
+HIT  graph-beta:create conditionalAccessRoot.policies expected=defense_evasion got=['defense_evasion'] 2019-10-22 634e6cd426
+HIT  graph-beta:create root.invitations expected=cross_account_share got=['cross_account_share'] 2019-01-22 252d70c225 (born with service)
+HIT  graph-v1.0:action user.changePassword expected=credential_mint got=['credential_mint'] 2019-01-15 49e80f8610 (born with service)
+HIT  [holdout] graph-v1.0:action servicePrincipal.addPassword expected=credential_mint got=['credential_mint'] 2020-05-19 35ee8aed9c
+HIT  [holdout] graph-v1.0:action servicePrincipal.addKey expected=credential_mint got=['credential_mint'] 2020-05-19 35ee8aed9c
+HIT  [holdout] graph-beta:create authentication.phoneMethods expected=credential_mint got=['credential_mint'] 2020-04-15 dbdca7b8f2
+HIT  [holdout] graph-beta:create user.appRoleAssignments expected=policy_mutation got=['policy_mutation'] 2019-08-20 f8c8546c19
+HIT  [holdout] graph-beta:create servicePrincipal.appRoleAssignments expected=policy_mutation got=['policy_mutation'] 2019-08-20 f8c8546c19
+HIT  [holdout] graph-beta:addref servicePrincipal.owners expected=policy_mutation got=['policy_mutation'] 2019-01-22 252d70c225 (born with service)
+HIT  [holdout] graph-beta:addref group.members expected=policy_mutation got=['policy_mutation'] 2019-01-22 252d70c225 (born with service)
+HIT  [holdout] graph-beta:addref group.owners expected=policy_mutation got=['policy_mutation'] 2019-01-22 252d70c225 (born with service)
+HIT  [holdout] graph-beta:create rbacApplication.roleAssignmentScheduleRequests expected=policy_mutation got=['policy_mutation'] 2021-04-27 931064f480
+MISS [holdout] graph-beta:create rbacApplication.roleEligibilityScheduleRequests expected=policy_mutation got=[] 2021-04-27 931064f480
+MISS [holdout] graph-beta:create administrativeUnit.scopedRoleMembers expected=policy_mutation got=[] 2019-01-22 252d70c225 (born with service)
+MISS [holdout] graph-beta:create root.identityProviders expected=policy_mutation got=['credential_mint'] 2019-01-22 252d70c225 (born with service)
+MISS [holdout] graph-beta:create conditionalAccessRoot.namedLocations expected=defense_evasion got=[] 2019-10-22 634e6cd426
+MISS [holdout] graph-beta:create crossTenantAccessPolicy.partners expected=cross_account_share got=[] 2022-02-17 9a7f9e4a49
+HIT  [holdout] graph-beta:create deviceManagement.deviceShellScripts expected=code_exec got=['code_exec'] 2019-12-17 1c99033a3a
+HIT  [holdout] graph-beta:create deviceManagement.deviceHealthScripts expected=code_exec got=['code_exec'] 2019-10-22 634e6cd426
+MISS [holdout] graph-beta:create root.servicePrincipals expected=pass_role got=['credential_mint'] 2019-01-22 252d70c225 (born with service)

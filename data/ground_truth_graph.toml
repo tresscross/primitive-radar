@@ -1,0 +1,190 @@
+# Microsoft Graph (Entra ID, Intune) abuse primitives. EXPERIMENTAL: Graph source is a prototype.
+# `service` is graph-beta or graph-v1.0 (beta is where capabilities usually appear first).
+# `operation` is "<kind> <owner>.<name>" as derived by sources/graph.py:
+#   action/function = bound OData action/function, create = POST to a collection,
+#   addref = POST .../$ref (add an existing object to a relationship, e.g. app owners).
+# msgraph-metadata history starts 2018-12-18, so anything older is "born with service".
+# All entries checked to resolve at HEAD on 2026-12-22.
+
+[[primitive]]
+service = "graph-beta"
+operation = "action application.addPassword"
+category = "credential_mint"
+
+[[primitive]]
+service = "graph-beta"
+operation = "action application.addKey"
+category = "credential_mint"
+
+[[primitive]]
+service = "graph-beta"
+operation = "action servicePrincipal.addTokenSigningCertificate"
+category = "credential_mint"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create authentication.temporaryAccessPassMethods"
+category = "credential_mint"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create application.federatedIdentityCredentials"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create servicePrincipal.appRoleAssignedTo"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create root.oauth2PermissionGrants"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "addref application.owners"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "addref directoryRole.members"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create rbacApplication.roleAssignments"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create domain.federationConfiguration"
+category = "policy_mutation"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create deviceManagement.deviceManagementScripts"
+category = "code_exec"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create conditionalAccessRoot.policies"
+category = "defense_evasion"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create root.invitations"
+category = "cross_account_share"
+
+[[primitive]]
+service = "graph-v1.0"
+operation = "action user.changePassword"
+category = "credential_mint"
+
+# ---------------------------------------------------------------------------------------
+# HOLDOUT (written 2026-12-22, before any Graph rule existed). Same caveat as Azure: same
+# author, so it mainly catches rules that only fit the tune entries' exact names.
+# root.servicePrincipals is here as pass_role: creating a service principal for a
+# multi-tenant app brings that app's permissions into the tenant.
+
+[[primitive]]
+service = "graph-v1.0"
+operation = "action servicePrincipal.addPassword"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "graph-v1.0"
+operation = "action servicePrincipal.addKey"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create authentication.phoneMethods"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create user.appRoleAssignments"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create servicePrincipal.appRoleAssignments"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "addref servicePrincipal.owners"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "addref group.members"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "addref group.owners"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create rbacApplication.roleAssignmentScheduleRequests"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create rbacApplication.roleEligibilityScheduleRequests"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create administrativeUnit.scopedRoleMembers"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create root.identityProviders"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create conditionalAccessRoot.namedLocations"
+category = "defense_evasion"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create crossTenantAccessPolicy.partners"
+category = "cross_account_share"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create deviceManagement.deviceShellScripts"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create deviceManagement.deviceHealthScripts"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "graph-beta"
+operation = "create root.servicePrincipals"
+category = "pass_role"
+set = "holdout"

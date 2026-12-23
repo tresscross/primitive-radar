@@ -1,0 +1,5 @@
+new rules: flagged 38, precision 19/37 = 51% (unsure 1)
+unflagged sample: tp 8/198 = 4.0% (95% CI 2.1%-7.8%) of 878 unflagged
+  => est. missed primitives 35 (18-68)
+  => est. window recall 35% (range 22%-51%); 19 tp flagged
+  missed, by category: {'policy_mutation': 2, 'pass_role': 2, 'code_exec': 2, 'defense_evasion': 1, 'public_exposure': 1}

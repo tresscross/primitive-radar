@@ -19,6 +19,7 @@ class Operation:
     documentation: str = ""
     provider: str = "aws"
     op_id: str = ""      # provider-native id (GCP method id); AWS uses service:name
+    action: str = ""     # azure: RBAC action, e.g. Microsoft.Compute/virtualMachines/runCommand/action
 
     @property
     def key(self) -> str:

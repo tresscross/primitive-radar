@@ -185,6 +185,86 @@ class AzureTests(unittest.TestCase):
         b = {"paths": {vm.replace("{vm}", "{vmName}").lower() + "/runcommand": {"post": {"operationId": "VirtualMachines_RunCommand"}}}}
         self.assertEqual(set(operations_from_spec(a)), set(operations_from_spec(b)))
 
+    def az(self, name, action, inp=(), out=()):
+        return Operation("Microsoft.X", name, "2024-01-01", list(inp), list(out), provider="azure", action=action)
+
+    def test_azure_rules(self):
+        cats = lambda o: score(o).top()
+        self.assertIn("credential_mint", cats(self.az("ListKeys", "Microsoft.Storage/storageAccounts/listKeys/action", out=["Keys"])))
+        self.assertIn("code_exec", cats(self.az("CreateVirtualMachineRunCommand", "Microsoft.Compute/virtualMachines/runCommands/write")))
+        self.assertIn("policy_mutation", cats(self.az("CreateRoleAssignment", "Microsoft.Authorization/roleAssignments/write")))
+        self.assertIn("defense_evasion", cats(self.az("DeleteDiagnosticSetting", "Microsoft.Insights/diagnosticSettings/delete")))
+        self.assertIn("pass_role", cats(self.az("CreateWidget", "Microsoft.X/widgets/write",
+                                                 inp=["Identity", "Identity.UserAssignedIdentities"])))
+        # plain GET listings never flag, even with key-looking outputs
+        self.assertEqual(cats(self.az("ListWidgets", "Microsoft.X/widgets/read", out=["Value.Keys"])), [])
+
+    def test_azure_noise_fixes_v2(self):
+        cats = lambda o: score(o).top()
+        # start/stop returning the resource (with its write-only admin password field)
+        self.assertEqual(cats(self.az("Start", "Microsoft.X/clusters/start/action",
+                                      out=["Properties.AdministratorLoginPassword"])), [])
+        # rotating a password that isn't returned
+        self.assertEqual(cats(self.az("RotatePasswords", "Microsoft.X/fabrics/rotatePasswords/action", out=["Status"])), [])
+        self.assertIn("credential_mint", cats(self.az("RotateKeys", "Microsoft.X/ns/rotateKeys/action", out=["PrimaryKey"])))
+        # the AWS defense_evasion name rule doesn't apply to ARM deletes
+        self.assertEqual(cats(self.az("DeleteMonitor", "Microsoft.X/monitors/delete")), [])
+
+    def test_azure_spec_allof_members(self):
+        from radar.sources.azure import operations_from_spec
+        spec = {"paths": {"/subscriptions/{s}/providers/Microsoft.X/widgets/{w}": {"put": {
+            "operationId": "Widgets_CreateOrUpdate",
+            "parameters": [{"in": "body", "name": "b", "schema": {"$ref": "#/definitions/Widget"}}],
+            "responses": {"201": {"schema": {"$ref": "#/definitions/Widget"}}}}}},
+            "definitions": {"Tracked": {"properties": {"identity": {"$ref": "#/definitions/Id"}}},
+                            "Id": {"properties": {"userAssignedIdentities": {"type": "object"}}},
+                            "Widget": {"allOf": [{"$ref": "#/definitions/Tracked"}],
+                                       "properties": {"properties": {"properties": {"script": {"type": "string"}}}}}}}
+        (o,) = operations_from_spec(spec).values()
+        self.assertEqual(o.name, "CreateWidget")
+        self.assertEqual(o.action, "Microsoft.X/widgets/write")
+        self.assertIn("Identity.UserAssignedIdentities", o.input_members)
+        self.assertIn("Properties.Script", o.input_members)
+        self.assertIn("pass_role", score(o).top())
+
+
+CSDL = b"""<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:DataServices>
+<Schema Namespace="microsoft.graph" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+  <EntityType Name="directoryObject"><Property Name="id" Type="Edm.String"/></EntityType>
+  <ComplexType Name="passwordCredential"><Property Name="secretText" Type="Edm.String"/></ComplexType>
+  <EntityType Name="application" BaseType="graph.directoryObject">
+    <Property Name="appId" Type="Edm.String"/>
+    <NavigationProperty Name="owners" Type="Collection(graph.directoryObject)"/>
+    <NavigationProperty Name="federatedIdentityCredentials" Type="Collection(graph.federatedIdentityCredential)" ContainsTarget="true"/>
+  </EntityType>
+  <EntityType Name="federatedIdentityCredential"><Property Name="issuer" Type="Edm.String"/><Property Name="subject" Type="Edm.String"/></EntityType>
+  <Action Name="addPassword" IsBound="true">
+    <Parameter Name="bindingParameter" Type="graph.application"/>
+    <Parameter Name="passwordCredential" Type="graph.passwordCredential"/>
+    <ReturnType Type="graph.passwordCredential"/>
+  </Action>
+  <Function Name="checkThing" IsBound="true"><Parameter Name="bindingParameter" Type="graph.application"/><ReturnType Type="Edm.Boolean"/></Function>
+  <EntityContainer Name="GraphService"><EntitySet Name="applications" EntityType="graph.application"/></EntityContainer>
+</Schema></edmx:DataServices></edmx:Edmx>"""
+
+
+class GraphTests(unittest.TestCase):
+    def test_csdl_operations_and_rules(self):
+        from radar.sources.graph import operations_from_csdl
+        ops = operations_from_csdl(CSDL, "graph-beta")
+        self.assertEqual(set(ops), {
+            "graph-beta action application.addPassword", "graph-beta function application.checkThing",
+            "graph-beta create root.applications", "graph-beta create application.federatedIdentityCredentials",
+            "graph-beta addref application.owners"})
+        add = ops["graph-beta action application.addPassword"]
+        self.assertEqual(add.output_members, ["SecretText"])
+        self.assertIn("Id", ops["graph-beta create root.applications"].input_members)  # inherited from base type
+        self.assertIn("credential_mint", score(add).top())
+        self.assertIn("policy_mutation", score(ops["graph-beta addref application.owners"]).top())
+        self.assertIn("policy_mutation", score(ops["graph-beta create application.federatedIdentityCredentials"]).top())
+        self.assertEqual(score(ops["graph-beta function application.checkThing"]).top(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,10 @@ from the path: POST .../virtualMachines/{}/runCommand -> Microsoft.Compute/virtu
 from __future__ import annotations
 
 import json
+import os
+import pickle
 import re
+import subprocess
 
 from ..model import GitRepo, Operation
 
@@ -91,10 +94,19 @@ def _resolve(spec: dict, schema: dict | None) -> dict:
     return schema or {}
 
 
-def _members(spec: dict, schema: dict | None, depth: int = 1) -> list[str]:
+def _members(spec: dict, schema: dict | None, depth: int = 2) -> list[str]:
+    """Member names to `depth` levels (ARM puts almost everything under Properties.*).
+    Follows local $refs and allOf (ARM's inheritance), not cross-file refs."""
     s = _resolve(spec, schema)
+    props = dict(s.get("properties", {}) or {})
+    for parent in s.get("allOf", []) or []:
+        if isinstance(parent, dict):
+            for k, v in (_resolve(spec, parent).get("properties", {}) or {}).items():
+                props.setdefault(k, v)
     names = []
-    for prop, sub in s.get("properties", {}).items():
+    for prop, sub in props.items():
+        if not isinstance(sub, dict):
+            continue
         names.append(_cap(prop))
         if depth > 0:
             names += [f"{_cap(prop)}.{n}" for n in _members(spec, sub, depth - 1)]
@@ -113,7 +125,8 @@ def operations_from_spec(spec: dict) -> dict[str, Operation]:
                 continue
             params = op.get("parameters", []) + item.get("parameters", [])
             body = next((p for p in params if isinstance(p, dict) and p.get("in") == "body"), None)
-            ok = (op.get("responses") or {}).get("200") or {}
+            resp = op.get("responses") or {}
+            ok = resp.get("200") or resp.get("201") or {}
             action = rbac_action(path, method) or ""
             key = f"{provider.lower()} {method.upper()} {norm_path(path)}"
             ops[key] = Operation(
@@ -125,15 +138,74 @@ def operations_from_spec(spec: dict) -> dict[str, Operation]:
                 documentation=f"[{action}] " + (op.get("description") or op.get("summary") or "")[:450],
                 provider="azure",
                 op_id=key,
+                action=action,
             )
     return ops
+
+
+# Every layout ARM specs have used. Data-plane specs are out of scope.
+ARM_FILE = re.compile(r"^(specification/[^/]+/resource-manager/|arm-[^/]+/|Microsoft\.[^/]+/).*\.json$", re.I)
+
+
+def _newer(a: Operation, b: Operation) -> bool:
+    return (a.api_version or "") > (b.api_version or "")
 
 
 class AzureSource:
     provider = "azure"
 
-    def __init__(self, path):
+    def __init__(self, path, cache: str | None = None):
         self.repo = GitRepo(path)
+        # blob sha -> {key: Operation}. Most blobs are shared between two refs, so a window
+        # diff parses each spec once. Set RADAR_CACHE to a file to keep it across runs.
+        self.cache_path = cache or os.environ.get("RADAR_CACHE")
+        self._blob_ops: dict[str, dict[str, Operation]] = {}
+        if self.cache_path and os.path.exists(self.cache_path):
+            with open(self.cache_path, "rb") as f:
+                self._blob_ops = pickle.load(f)
+
+    def _tree(self, ref: str) -> list[tuple[str, str]]:
+        out = []
+        for line in self.repo.git("ls-tree", "-r", ref).splitlines():
+            meta, path = line.split("\t", 1)
+            if ARM_FILE.match(path) and "/examples/" not in path:
+                out.append((meta.split()[2], path))
+        return out
+
+    def _parse_blobs(self, shas: list[str]) -> None:
+        """Stream blobs through one `git cat-file --batch` and cache their operations."""
+        if not shas:
+            return
+        proc = subprocess.Popen(["git", "-C", str(self.repo.path), "cat-file", "--batch"],
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        import threading
+        threading.Thread(target=lambda: (proc.stdin.write("".join(s + "\n" for s in shas).encode()),
+                                         proc.stdin.close()), daemon=True).start()
+        for _ in shas:
+            header = proc.stdout.readline().split()
+            sha, size = header[0].decode(), int(header[2])
+            raw = proc.stdout.read(size)
+            proc.stdout.read(1)
+            try:
+                self._blob_ops[sha] = operations_from_spec(json.loads(raw))
+            except (ValueError, UnicodeDecodeError, AttributeError, TypeError):
+                self._blob_ops[sha] = {}
+        proc.wait()
+        if self.cache_path:
+            with open(self.cache_path, "wb") as f:
+                pickle.dump(self._blob_ops, f)
+
+    def all_operations(self, ref: str) -> dict[str, Operation]:
+        """Every ARM operation at ref, by content key. When several API versions define
+        the same key, the newest version's model is kept."""
+        tree = self._tree(ref)
+        self._parse_blobs(sorted({sha for sha, _ in tree} - self._blob_ops.keys()))
+        ops: dict[str, Operation] = {}
+        for sha, _ in tree:
+            for k, op in self._blob_ops.get(sha, {}).items():
+                if k not in ops or _newer(op, ops[k]):
+                    ops[k] = op
+        return ops
 
     def service_dir(self, service: str) -> list[str]:
         """Every place this provider's ARM specs have lived (git pathspecs)."""
@@ -166,7 +238,7 @@ class AzureSource:
 
     def operations(self, ref: str, services: set[str] | None = None) -> dict[str, Operation]:
         if not services:
-            raise ValueError("azure: pass services (provider namespaces); whole-repo loads are too slow for now")
+            return self.all_operations(ref)
         ops: dict[str, Operation] = {}
         for service in services:
             for path in self._files(ref, service):

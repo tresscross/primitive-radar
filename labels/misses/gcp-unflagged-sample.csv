@@ -1,0 +1,201 @@
+op,stratum,predicted,old_predicted,stratum_size,label,category,notes
+aiplatform.dataLabelingJobs.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.dataItems.annotations.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.dataItems.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.dataItems.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.dataItems.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.savedQueries.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.datasets.savedQueries.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.deploymentResourcePools.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.deploymentResourcePools.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.endpoints.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.endpoints.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featureGroups.features.operations.listWait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featureGroups.features.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featureGroups.operations.listWait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featureOnlineStores.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featureOnlineStores.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featurestores.entityTypes.features.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featurestores.entityTypes.features.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featurestores.entityTypes.features.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.featurestores.entityTypes.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.generateInstanceRubrics,unflagged_sample,,,878,fp,none,inference call not code exec
+aiplatform.hyperparameterTuningJobs.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.indexes.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.indexes.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.metadataStores.artifacts.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.metadataStores.contexts.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.metadataStores.contexts.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.metadataStores.contexts.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.metadataStores.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.migratableResources.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.modelDeploymentMonitoringJobs.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.modelDeploymentMonitoringJobs.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.models.evaluations.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.models.evaluations.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.notebookExecutionJobs.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.notebookRuntimeTemplates.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.notebookRuntimes.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.notebookRuntimes.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.evaluationItems.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.evaluationRuns.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.evaluationRuns.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.evaluationRuns.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.evaluationSets.list,unflagged_sample,,,878,fp,none,read-only list
+aiplatform.projects.locations.evaluationSets.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.evaluationSets.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.projects.locations.generateInstanceRubrics,unflagged_sample,,,878,fp,none,inference call not code exec
+aiplatform.projects.locations.generateSyntheticData,unflagged_sample,,,878,fp,none,inference call not code exec
+aiplatform.projects.locations.reasoningEngines.memories.delete,unflagged_sample,,,878,fp,none,deletes own resource
+aiplatform.projects.locations.reasoningEngines.memories.generate,unflagged_sample,,,878,fp,none,inference call not code exec
+aiplatform.projects.locations.reasoningEngines.memories.list,unflagged_sample,,,878,fp,none,read-only list
+aiplatform.projects.locations.reasoningEngines.memories.revisions.list,unflagged_sample,,,878,fp,none,read-only list
+aiplatform.projects.locations.reasoningEngines.sandboxEnvironments.create,unflagged_sample,,,878,tp,code_exec,creates code execution sandbox
+aiplatform.projects.locations.reasoningEngines.sandboxEnvironments.get,unflagged_sample,,,878,fp,none,read-only get
+aiplatform.projects.locations.recommendSpec,unflagged_sample,,,878,fp,none,business data op
+aiplatform.ragCorpora.ragFiles.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.reasoningEngines.memories.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.reasoningEngines.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.reasoningEngines.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.reasoningEngines.sessions.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.specialistPools.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.specialistPools.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.studies.operations.get,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.studies.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.studies.trials.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.tensorboards.experiments.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.tensorboards.experiments.runs.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.tensorboards.experiments.runs.timeSeries.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.tensorboards.experiments.runs.timeSeries.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+aiplatform.tensorboards.operations.wait,unflagged_sample,,,878,fp,none,LRO housekeeping
+analyticshub.projects.locations.dataExchanges.queryTemplates.get,unflagged_sample,,,878,fp,none,read-only get
+androidpublisher.monetization.onetimeproducts.get,unflagged_sample,,,878,fp,none,read-only get
+androidpublisher.monetization.onetimeproducts.purchaseOptions.batchUpdateStates,unflagged_sample,,,878,fp,none,business data op
+androidpublisher.monetization.onetimeproducts.purchaseOptions.offers.activate,unflagged_sample,,,878,fp,none,business data op
+androidpublisher.purchases.productsv2.getproductpurchasev2,unflagged_sample,,,878,fp,none,read-only get
+apigee.organizations.environments.securityActions.patch,unflagged_sample,,,878,tp,defense_evasion,can weaken API security allow/deny
+apigee.organizations.keyvaluemaps.update,unflagged_sample,,,878,fp,none,config not access policy
+apihub.projects.locations.addons.get,unflagged_sample,,,878,fp,none,read-only get
+apihub.projects.locations.discoveredApiObservations.get,unflagged_sample,,,878,fp,none,read-only get
+apihub.projects.locations.plugins.instances.manageSourceData,unflagged_sample,,,878,fp,none,business data op
+appengine.apps.services.versions.exportAppImage,unflagged_sample,,,878,tp,pass_role,export runs as supplied SA
+appengine.projects.locations.applications.domainMappings.create,unflagged_sample,,,878,fp,none,domain config not exposure
+appengine.projects.locations.applications.services.versions.exportAppImage,unflagged_sample,,,878,tp,pass_role,export runs as supplied SA
+apphub.projects.locations.extendedMetadataSchemas.get,unflagged_sample,,,878,fp,none,read-only get
+apphub.projects.locations.getBoundary,unflagged_sample,,,878,fp,none,read-only get
+artifactregistry.projects.locations.repositories.exportArtifact,unflagged_sample,,,878,fp,none,business data op
+authorizedbuyersmarketplace.curators.dataSegments.activate,unflagged_sample,,,878,fp,none,business data op
+authorizedbuyersmarketplace.curators.dataSegments.create,unflagged_sample,,,878,fp,none,config not access policy
+biglake.projects.catalogs.getIamPolicy,unflagged_sample,,,878,fp,none,read-only get
+bigquerydatapolicy.projects.locations.dataPolicies.addGrantees,unflagged_sample,,,878,tp,policy_mutation,grants unmasked data access
+bigquerydatapolicy.projects.locations.dataPolicies.removeGrantees,unflagged_sample,,,878,fp,none,revokes not grants
+bigtableadmin.projects.instances.tables.schemaBundles.create,unflagged_sample,,,878,fp,none,config not access policy
+chromemanagement.customers.certificateProvisioningProcesses.signData,unflagged_sample,,,878,unsure,credential_mint,cert provisioning signing step
+chromemanagement.customers.profiles.commands.list,unflagged_sample,,,878,fp,none,read-only list
+chromemanagement.customers.thirdPartyProfileUsers.move,unflagged_sample,,,878,fp,none,OU move config
+chromemanagement.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+chromewebstore.publishers.items.cancelSubmission,unflagged_sample,,,878,fp,none,business data op
+chromewebstore.publishers.items.fetchStatus,unflagged_sample,,,878,fp,none,read-only list
+cloudidentity.policies.create,unflagged_sample,,,878,unsure,defense_evasion,workspace settings may be security
+cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.decapsulate,unflagged_sample,,,878,fp,none,crypto data op
+cloudresourcemanager.locations.tagBindingCollections.patch,unflagged_sample,,,878,tp,policy_mutation,tags drive conditional IAM/org policy
+cloudscheduler.projects.locations.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+cloudscheduler.projects.locations.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+cloudscheduler.projects.locations.updateCmekConfig,unflagged_sample,,,878,fp,none,business data op
+cloudsupport.cases.attachments.get,unflagged_sample,,,878,fp,none,read-only get
+compute.regionBackendBuckets.delete,unflagged_sample,,,878,fp,none,deletes own resource
+compute.regionBackendBuckets.insert,unflagged_sample,,,878,fp,none,config not access policy
+compute.regionHealthAggregationPolicies.aggregatedList,unflagged_sample,,,878,fp,none,read-only list
+compute.regionHealthAggregationPolicies.get,unflagged_sample,,,878,fp,none,read-only get
+compute.regionHealthSources.testIamPermissions,unflagged_sample,,,878,fp,none,read-only get
+compute.regionNetworkPolicies.addTrafficClassificationRule,unflagged_sample,,,878,fp,none,business data op
+compute.regionNetworkPolicies.get,unflagged_sample,,,878,fp,none,read-only get
+compute.reservationSubBlocks.reportFaulty,unflagged_sample,,,878,fp,none,report/job run
+compute.rolloutPlans.get,unflagged_sample,,,878,fp,none,read-only get
+compute.zoneVmExtensionPolicies.insert,unflagged_sample,,,878,tp,code_exec,installs extensions on VMs fleet-wide
+config.projects.locations.getAutoMigrationConfig,unflagged_sample,,,878,fp,none,read-only get
+contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.getIamPolicy,unflagged_sample,,,878,fp,none,read-only get
+contactcenterinsights.projects.locations.datasets.create,unflagged_sample,,,878,fp,none,config not access policy
+contactcenterinsights.projects.locations.datasets.list,unflagged_sample,,,878,fp,none,read-only list
+contactcenterinsights.projects.locations.qaQuestionTags.create,unflagged_sample,,,878,fp,none,config not access policy
+container.projects.zones.clusters.completeControlPlaneUpgrade,unflagged_sample,,,878,fp,none,business data op
+dataflow.projects.locations.jobs.debug.getWorkerStacktraces,unflagged_sample,,,878,fp,none,read-only debug info
+dataform.projects.locations.folders.testIamPermissions,unflagged_sample,,,878,fp,none,read-only get
+dataform.projects.locations.operations.cancel,unflagged_sample,,,878,fp,none,LRO housekeeping
+dataform.projects.locations.operations.list,unflagged_sample,,,878,fp,none,LRO housekeeping
+dataform.projects.locations.teamFolders.getIamPolicy,unflagged_sample,,,878,fp,none,read-only get
+datamanager.audienceMembers.remove,unflagged_sample,,,878,fp,none,business data op
+datamanager.events.ingest,unflagged_sample,,,878,fp,none,business data op
+dataplex.projects.locations.dataProducts.dataAssets.get,unflagged_sample,,,878,fp,none,read-only get
+dataplex.projects.locations.dataProducts.delete,unflagged_sample,,,878,fp,none,deletes own resource
+developerconnect.projects.locations.accountConnectors.users.finishOAuthFlow,unflagged_sample,,,878,fp,none,completes own OAuth link
+dfareporting.dynamicProfiles.get,unflagged_sample,,,878,fp,none,read-only get
+dfareporting.dynamicProfiles.publish,unflagged_sample,,,878,fp,none,business data op
+dfareporting.studioCreatives.get,unflagged_sample,,,878,fp,none,read-only get
+dialogflow.projects.locations.tools.list,unflagged_sample,,,878,fp,none,read-only list
+dialogflow.projects.locations.tools.patch,unflagged_sample,,,878,fp,none,config not access policy
+discoveryengine.projects.locations.collections.delete,unflagged_sample,,,878,fp,none,deletes own resource
+discoveryengine.projects.locations.collections.engines.assistants.create,unflagged_sample,,,878,fp,none,config not access policy
+discoveryengine.projects.locations.collections.engines.assistants.get,unflagged_sample,,,878,fp,none,read-only get
+discoveryengine.projects.locations.collections.engines.assistants.streamAssist,unflagged_sample,,,878,fp,none,inference call not code exec
+discoveryengine.projects.locations.collections.engines.widgetConfigs.get,unflagged_sample,,,878,fp,none,read-only get
+discoveryengine.projects.locations.dataStores.widgetConfigs.patch,unflagged_sample,,,878,tp,public_exposure,AllowPublicAccess on search widget
+discoveryengine.projects.locations.licenseConfigs.create,unflagged_sample,,,878,fp,none,config not access policy
+discoveryengine.projects.locations.setUpDataConnectorV2,unflagged_sample,,,878,fp,none,business data op
+displayvideo.advertisers.adAssets.create,unflagged_sample,,,878,fp,none,config not access policy
+displayvideo.advertisers.adGroups.youtubeAssetTypes.youtubeAssetAssociations.create,unflagged_sample,,,878,fp,none,config not access policy
+documentai.projects.locations.schemas.create,unflagged_sample,,,878,fp,none,config not access policy
+documentai.projects.locations.schemas.schemaVersions.delete,unflagged_sample,,,878,fp,none,deletes own resource
+drive.approvals.get,unflagged_sample,,,878,fp,none,read-only get
+firebasedataconnect.projects.locations.services.connectors.impersonateQuery,unflagged_sample,,,878,fp,none,business data op
+firebasedataconnect.projects.locations.services.introspectGraphql,unflagged_sample,,,878,fp,none,read-only schema metadata
+gkehub.projects.locations.rollouts.list,unflagged_sample,,,878,fp,none,read-only list
+healthcare.projects.locations.datasets.dicomStores.studies.updateMetadata,unflagged_sample,,,878,fp,none,business data op
+iam.locations.workforcePools.providers.scimTenants.get,unflagged_sample,,,878,fp,none,read-only get
+iam.locations.workforcePools.providers.scimTenants.list,unflagged_sample,,,878,fp,none,read-only list
+iam.locations.workforcePools.providers.scimTenants.tokens.patch,unflagged_sample,,,878,fp,none,updates metadata not mints
+merchantapi.accounts.developerRegistration.registerGcp,unflagged_sample,,,878,fp,none,merchant registration config
+merchantapi.accounts.users.me.verifySelf,unflagged_sample,,,878,fp,none,business data op
+netapp.projects.locations.hostGroups.list,unflagged_sample,,,878,fp,none,read-only list
+networkconnectivity.projects.locations.multicloudDataTransferConfigs.delete,unflagged_sample,,,878,fp,none,deletes own resource
+networkconnectivity.projects.locations.multicloudDataTransferConfigs.destinations.patch,unflagged_sample,,,878,fp,none,config not access policy
+networkconnectivity.projects.locations.multicloudDataTransferConfigs.get,unflagged_sample,,,878,fp,none,read-only get
+networkmanagement.projects.locations.vpcFlowLogsConfigs.showEffectiveFlowLogsConfigs,unflagged_sample,,,878,fp,none,read-only list
+networksecurity.projects.locations.dnsThreatDetectors.get,unflagged_sample,,,878,fp,none,read-only get
+networksecurity.projects.locations.firewallEndpoints.create,unflagged_sample,,,878,fp,none,adds security not weakens
+networkservices.projects.locations.lbTcpExtensions.create,unflagged_sample,,,878,fp,none,config not access policy
+networkservices.projects.locations.lbTcpExtensions.list,unflagged_sample,,,878,fp,none,read-only list
+networkservices.projects.locations.lbTcpExtensions.patch,unflagged_sample,,,878,fp,none,config not access policy
+observability.organizations.locations.updateSettings,unflagged_sample,,,878,fp,none,monitoring config not security
+observability.projects.locations.getSettings,unflagged_sample,,,878,fp,none,read-only get
+observability.projects.locations.updateSettings,unflagged_sample,,,878,fp,none,monitoring config not security
+oracledatabase.projects.locations.dbSystemInitialStorageSizes.list,unflagged_sample,,,878,fp,none,read-only list
+oracledatabase.projects.locations.exadbVmClusters.dbNodes.list,unflagged_sample,,,878,fp,none,read-only list
+oracledatabase.projects.locations.exadbVmClusters.get,unflagged_sample,,,878,fp,none,read-only get
+oracledatabase.projects.locations.exascaleDbStorageVaults.create,unflagged_sample,,,878,fp,none,config not access policy
+oracledatabase.projects.locations.odbNetworks.delete,unflagged_sample,,,878,fp,none,deletes own resource
+oracledatabase.projects.locations.odbNetworks.get,unflagged_sample,,,878,fp,none,read-only get
+oracledatabase.projects.locations.pluggableDatabases.list,unflagged_sample,,,878,fp,none,read-only list
+parametermanager.projects.locations.get,unflagged_sample,,,878,fp,none,read-only get
+parametermanager.projects.locations.parameters.versions.delete,unflagged_sample,,,878,fp,none,deletes own resource
+parametermanager.projects.locations.parameters.versions.list,unflagged_sample,,,878,fp,none,read-only list
+policysimulator.organizations.locations.replays.list,unflagged_sample,,,878,fp,none,read-only list
+retail.projects.locations.catalogs.placements.conversationalSearch,unflagged_sample,,,878,fp,none,inference call not code exec
+securesourcemanager.projects.locations.instances.delete,unflagged_sample,,,878,fp,none,deletes own resource
+securesourcemanager.projects.locations.operations.delete,unflagged_sample,,,878,fp,none,LRO housekeeping
+securesourcemanager.projects.locations.repositories.get,unflagged_sample,,,878,fp,none,read-only get
+securesourcemanager.projects.locations.repositories.hooks.create,unflagged_sample,,,878,fp,none,config not access policy
+securesourcemanager.projects.locations.repositories.hooks.delete,unflagged_sample,,,878,fp,none,deletes own resource
+securesourcemanager.projects.locations.repositories.issues.close,unflagged_sample,,,878,fp,none,business data op
+securesourcemanager.projects.locations.repositories.issues.issueComments.create,unflagged_sample,,,878,fp,none,config not access policy
+securesourcemanager.projects.locations.repositories.issues.issueComments.delete,unflagged_sample,,,878,fp,none,deletes own resource
+securesourcemanager.projects.locations.repositories.issues.issueComments.get,unflagged_sample,,,878,fp,none,read-only get
+securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.patch,unflagged_sample,,,878,fp,none,config not access policy
+securesourcemanager.projects.locations.repositories.pullRequests.pullRequestComments.unresolve,unflagged_sample,,,878,fp,none,business data op
+vmwareengine.projects.locations.datastores.create,unflagged_sample,,,878,fp,none,config not access policy
+vmwareengine.projects.locations.datastores.list,unflagged_sample,,,878,fp,none,read-only list
+vmwareengine.projects.locations.datastores.patch,unflagged_sample,,,878,fp,none,config not access policy
+workspaceevents.tasks.pushNotificationConfigs.delete,unflagged_sample,,,878,fp,none,deletes own resource
+workspaceevents.tasks.pushNotificationConfigs.list,unflagged_sample,,,878,fp,none,read-only list

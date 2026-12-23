@@ -1,0 +1,258 @@
+op,stratum,predicted,old_predicted,stratum_size,label,category,notes
+graph-beta action androidManagedStoreAccountEnterpriseSettings.createZeroTouchWebToken,flagged,credential_mint,,7,fp,none,UI embed token
+graph-beta create authentication.resourceAccountKeyAuthenticationMethods,flagged,credential_mint,,7,tp,credential_mint,registers resource account key
+graph-beta create tenantGovernance.governanceInvitations,flagged,cross_account_share,,7,tp,cross_account_share,cross-tenant governance invitation
+graph-v1.0 create authentication.externalAuthenticationMethods,flagged,credential_mint,,7,tp,credential_mint,registers external auth method
+graph-v1.0 create authentication.resourceAccountKeyAuthenticationMethods,flagged,credential_mint,,7,tp,credential_mint,registers resource account key
+graph-v1.0 create mobileAppContent.scripts,flagged,code_exec,,7,tp,code_exec,uploads Intune app script content
+graph-v1.0 create tenantGovernance.governanceInvitations,flagged,cross_account_share,,7,tp,cross_account_share,cross-tenant governance invitation
+graph-beta action accessReviewInstance.batchApplyCustomDataProvidedResourceDecisions,unflagged_sample,,,555,fp,none,access review decision
+graph-beta action accessReviewStage.acceptRecommendations,unflagged_sample,,,555,fp,none,access review decision
+graph-beta action accessReviewStage.batchRecordDecisions,unflagged_sample,,,555,fp,none,access review decision
+graph-beta action androidAppConfigurationSchema.retrieveSchema,unflagged_sample,,,555,fp,none,read-only list
+graph-beta action authenticationMethod.attestProvenance,unflagged_sample,,,555,fp,none,attestation metadata
+graph-beta action billedAggregatedUsage.export,unflagged_sample,,,555,fp,none,report/job run
+graph-beta action chatMessage[].markReadForUser,unflagged_sample,,,555,fp,none,business data op
+graph-beta action chatMessage[].markUnreadForUser,unflagged_sample,,,555,fp,none,business data op
+graph-beta action cloudCertificationAuthority.getCloudCertificationAuthorityVersion,unflagged_sample,,,555,fp,none,public cert info
+graph-beta action cloudCertificationAuthority.getCloudCertificationAuthorityVersions,unflagged_sample,,,555,fp,none,public cert info
+graph-beta action cloudPC.relocate,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta action cloudPC.setDeviceName,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta action cloudPCUserSettingsPersistenceDetail.bulkExportUserProfileSnapshot,unflagged_sample,,,555,fp,none,business data op
+graph-beta action cloudPcDeviceImage.retryUpload,unflagged_sample,,,555,fp,none,retries upload
+graph-beta action cloudPcExternalPartner.configureAgent,unflagged_sample,,,555,tp,code_exec,deploys agent binary to Cloud PCs
+graph-beta action cloudPcReports.retrieveCloudPcPerformanceMetricsReport,unflagged_sample,,,555,fp,none,report/job run
+graph-beta action contentManagementRepository.disconnect,unflagged_sample,,,555,fp,none,disconnects repo
+graph-beta action contentManagementRepository.modify,unflagged_sample,,,555,tp,pass_role,changes repo source and credential
+graph-beta action contentManagementRepository[].connect,unflagged_sample,,,555,tp,pass_role,repo deploys with chosen identity
+graph-beta action copilotPackage.reassign,unflagged_sample,,,555,fp,none,license assignment
+graph-beta action crossTenantMigrationJob.migrate,unflagged_sample,,,555,tp,cross_account_share,migrates users to other tenant
+graph-beta action crossTenantMigrationJob.validate,unflagged_sample,,,555,fp,none,validation only
+graph-beta action distributionList.addMembers,unflagged_sample,,,555,fp,none,business data op
+graph-beta action distributionList.deleteMembers,unflagged_sample,,,555,fp,none,business data op
+graph-beta action driveItem.archive,unflagged_sample,,,555,fp,none,business data op
+graph-beta action driveItem.unarchive,unflagged_sample,,,555,fp,none,business data op
+graph-beta action ediscoveryHoldPolicy.enablePolicy,unflagged_sample,,,555,fp,none,compliance config
+graph-beta action fileStorageContainer.archive,unflagged_sample,,,555,fp,none,business data op
+graph-beta action impactedResource.acceptRisk,unflagged_sample,,,555,fp,none,risk triage
+graph-beta action impactedResource.addTag,unflagged_sample,,,555,fp,none,incident triage
+graph-beta action impactedResource.applyAlternateMitigation,unflagged_sample,,,555,fp,none,risk triage
+graph-beta action investigationSession.cancel,unflagged_sample,,,555,fp,none,cancels job
+graph-beta action lifecyclePolicy.restore,unflagged_sample,,,555,fp,none,restores config object
+graph-beta action managedDevice.cancelEnhancedLogCollection,unflagged_sample,,,555,fp,none,diagnostic not security log
+graph-beta action managedDevice.suspendManagedHomeScreen,unflagged_sample,,,555,fp,none,device config
+graph-beta action plannerTaskChatMessage.unsetReaction,unflagged_sample,,,555,fp,none,business data op
+graph-beta action printJob[].release,unflagged_sample,,,555,fp,none,print job op
+graph-beta action recommendation.markPlanned,unflagged_sample,,,555,fp,none,ui/ordering only
+graph-beta action recoveryJobBase.cancel,unflagged_sample,,,555,fp,none,cancels job
+graph-beta action relatedTenant[].refresh,unflagged_sample,,,555,fp,none,report/job run
+graph-beta action resourcePolicyAssignment.restore,unflagged_sample,,,555,fp,none,restores config object
+graph-beta action resourcePolicyDefinition.restore,unflagged_sample,,,555,fp,none,restores config object
+graph-beta action sensorMigration[].migrate,unflagged_sample,,,555,fp,none,sensor maintenance
+graph-beta action servicePrincipal.attest,unflagged_sample,,,555,fp,none,attestation metadata
+graph-beta action serviceProviderConstraints.restore,unflagged_sample,,,555,fp,none,restores config object
+graph-beta action sharePointReportSettings.enableApiUsageReport,unflagged_sample,,,555,fp,none,report/job run
+graph-beta action storyline.follow,unflagged_sample,,,555,fp,none,business data op
+graph-beta action teamJoinRequest[].reject,unflagged_sample,,,555,fp,none,business data op
+graph-beta action teamworkSectionItem.move,unflagged_sample,,,555,fp,none,ui/ordering only
+graph-beta action teamworkSectionItem[].reorder,unflagged_sample,,,555,fp,none,ui/ordering only
+graph-beta action teamworkSection[].reorder,unflagged_sample,,,555,fp,none,ui/ordering only
+graph-beta action unifiedRoleDefinition.restore,unflagged_sample,,,555,fp,none,restores definition not assignment
+graph-beta action userTeamwork.deleteTargetedMessage,unflagged_sample,,,555,fp,none,business data op
+graph-beta action workflow.clearQuarantine,unflagged_sample,,,555,fp,none,workflow maintenance
+graph-beta action workflow.previewTaskFailures,unflagged_sample,,,555,fp,none,preview only
+graph-beta addref agentIdentity.inheritedAppRoleAssignments,unflagged_sample,,,555,tp,policy_mutation,adds app role to agent
+graph-beta addref agentIdentity.inheritedOauth2PermissionGrants,unflagged_sample,,,555,tp,policy_mutation,adds consent grant to agent
+graph-beta addref allotment.assignments,unflagged_sample,,,555,fp,none,license assignment
+graph-beta addref configurationTemplateVersion.referencedInternalMonitors,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta addref contentManagementRoot.packageContents,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta addref costManagementAlertSetting.recipients,unflagged_sample,,,555,fp,none,notification config
+graph-beta addref exchangeProtectionPolicy.mailboxExclusionUnits,unflagged_sample,,,555,fp,none,backup config
+graph-beta addref externalTenantMonitors.monitors,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta addref group.sponsorOf,unflagged_sample,,,555,fp,none,accountability metadata no access
+graph-beta addref oneDriveForBusinessProtectionPolicy.driveExclusionUnits,unflagged_sample,,,555,fp,none,backup config
+graph-beta addref plan.goals,unflagged_sample,,,555,fp,none,business data op
+graph-beta addref plan.historyItems,unflagged_sample,,,555,fp,none,business data op
+graph-beta addref plan.tasks,unflagged_sample,,,555,fp,none,business data op
+graph-beta addref plannerGroup.plans_v2,unflagged_sample,,,555,fp,none,business data op
+graph-beta addref resourcePolicyDefinition.assignments,unflagged_sample,,,555,fp,none,restrictive governance policy
+graph-beta create accessDriftSummary.details,unflagged_sample,,,555,fp,none,report data
+graph-beta create agenticSecurityRoot.playbookDefinitions,unflagged_sample,,,555,fp,none,security automation config
+graph-beta create b2BSignInActivityMetrics.investigationHints,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta create b2bRegistrationMetrics.investigationHints,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta create backupRestoreRoot.activityLogs,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta create backupRestoreRoot.driveExclusionUnitsBulkAdditionJobs,unflagged_sample,,,555,fp,none,backup config
+graph-beta create backupRestoreRoot.entraProtectionPolicies,unflagged_sample,,,555,fp,none,backup config
+graph-beta create backupRestoreRoot.mailboxExclusionUnits,unflagged_sample,,,555,fp,none,backup config
+graph-beta create backupRestoreRoot.mailboxExclusionUnitsBulkAdditionJobs,unflagged_sample,,,555,fp,none,backup config
+graph-beta create backupRestoreRoot.siteExclusionUnits,unflagged_sample,,,555,fp,none,backup config
+graph-beta create backupRestoreRoot.siteExclusionUnitsBulkAdditionJobs,unflagged_sample,,,555,fp,none,backup config
+graph-beta create billingMetrics.investigationHints,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta create caseManagementRoot.caseTypeConfigurations,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create caseTypeConfiguration.slaPolicies,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create caseTypeConfiguration.statuses,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create channel.joinedUsers,unflagged_sample,,,555,fp,none,business data op
+graph-beta create channel.tags,unflagged_sample,,,555,fp,none,business data op
+graph-beta create chat.targetedMessages,unflagged_sample,,,555,fp,none,business data op
+graph-beta create cloudPCUserSettingsPersistenceDetail.userProfileSnapshots,unflagged_sample,,,555,fp,none,business data op
+graph-beta create cloudPcPool.assignments,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create contentManagementRoot.repositories,unflagged_sample,,,555,tp,pass_role,repo deploys with chosen identity
+graph-beta create copilotAdmin.policySettings,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create copilotRoot.agentRegistrations,unflagged_sample,,,555,fp,none,registry metadata
+graph-beta create costManagementUsageReportRoot.fundingUsageRecords,unflagged_sample,,,555,fp,none,billing data
+graph-beta create costManagementUsageReportRoot.userUsageRecords,unflagged_sample,,,555,fp,none,billing data
+graph-beta create crossTenantAccessPolicyConfigurationDefault.m365Capabilities,unflagged_sample,,,555,tp,cross_account_share,cross-tenant inbound access default
+graph-beta create customFieldDefinition.choiceOptions,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create deletedItemContainer.lifecyclePolicies,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create deviceManagement.deviceESimStatuses,unflagged_sample,,,555,fp,none,device config
+graph-beta create distributionList.singleValueExtendedProperties,unflagged_sample,,,555,fp,none,business data op
+graph-beta create driverUpdateReport.deviceStatuses,unflagged_sample,,,555,fp,none,report/job run
+graph-beta create externalTenants.configurationMonitors,unflagged_sample,,,555,fp,none,monitoring config not security
+graph-beta create identityCorrelation.identities,unflagged_sample,,,555,fp,none,identity correlation data
+graph-beta create identityLifecycle.complianceIssues,unflagged_sample,,,555,fp,none,compliance tracking
+graph-beta create impactedResource.tags,unflagged_sample,,,555,fp,none,incident triage
+graph-beta create investigationSession.inputs,unflagged_sample,,,555,fp,none,investigation input
+graph-beta create lifecyclePolicy.rules,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create lifecyclePolicy.versions,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create manualAlert.entityDefinitions,unflagged_sample,,,555,fp,none,incident triage
+graph-beta create messageTracingRoot.messageTraces,unflagged_sample,,,555,fp,none,report/job run
+graph-beta create microsoftAppsFileStorageContainerGeoUsage.usageByApp,unflagged_sample,,,555,fp,none,report data
+graph-beta create networkAccessRoot.cloudFirewallPolicies,unflagged_sample,,,555,fp,none,network config not weakening
+graph-beta create plan.buckets,unflagged_sample,,,555,fp,none,business data op
+graph-beta create plan.contexts,unflagged_sample,,,555,fp,none,business data op
+graph-beta create plan.links,unflagged_sample,,,555,fp,none,business data op
+graph-beta create plannerPlan.historyItems,unflagged_sample,,,555,fp,none,business data op
+graph-beta create plannerTask.messages,unflagged_sample,,,555,fp,none,business data op
+graph-beta create privilegedAccessRoot.customExtensions,unflagged_sample,,,555,fp,none,workflow callout config
+graph-beta create recoveryUpdateCatalogEntry.productRevisions,unflagged_sample,,,555,fp,none,update catalog data
+graph-beta create reportRoot.correlations,unflagged_sample,,,555,fp,none,report/job run
+graph-beta create resourcePolicyDefinition.previousVersions,unflagged_sample,,,555,fp,none,restrictive governance policy
+graph-beta create resourcePolicyRoot.assignments,unflagged_sample,,,555,fp,none,restrictive governance policy
+graph-beta create resourcePolicyRoot.builtInDefinitions,unflagged_sample,,,555,fp,none,restrictive governance policy
+graph-beta create resourcePolicyRoot.definitions,unflagged_sample,,,555,fp,none,restrictive governance policy
+graph-beta create security.huntingSavedFunctions,unflagged_sample,,,555,fp,none,hunting query saved
+graph-beta create security.workbooks,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create security.zones,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create storyline.followers,unflagged_sample,,,555,fp,none,business data op
+graph-beta create task.checklist,unflagged_sample,,,555,fp,none,business data op
+graph-beta create task.customFieldValues,unflagged_sample,,,555,fp,none,business data op
+graph-beta create task.links,unflagged_sample,,,555,fp,none,business data op
+graph-beta create task.messages,unflagged_sample,,,555,fp,none,business data op
+graph-beta create team.joinRequests,unflagged_sample,,,555,fp,none,business data op
+graph-beta create tenantGovernance.governancePolicyTemplates,unflagged_sample,,,555,tp,cross_account_share,delegated admin roles cross-tenant
+graph-beta create tenantGovernance.relatedTenants,unflagged_sample,,,555,fp,none,tenant discovery list
+graph-beta create tenantSetting.mdmAppSettings,unflagged_sample,,,555,fp,none,device config
+graph-beta create todoTaskList.singleValueExtendedProperties,unflagged_sample,,,555,fp,none,business data op
+graph-beta create unifiedRoot.decisions,unflagged_sample,,,555,fp,none,access review decision
+graph-beta create updateData.deviceProfiles,unflagged_sample,,,555,fp,none,device config
+graph-beta create updateData.drivers,unflagged_sample,,,555,fp,none,update catalog data
+graph-beta create user.distributionLists,unflagged_sample,,,555,fp,none,business data op
+graph-beta create virtualEndpoint.cloudPcPools,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create windowsSoftwareCompliancePolicy.restrictedSoftwareItems,unflagged_sample,,,555,fp,none,compliance config
+graph-beta create zone.aggregations,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta create zone.environments,unflagged_sample,,,555,fp,none,config not access policy
+graph-beta function applicationTemplate[].categories,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function backupReport.getStatisticsByPolicy,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function cloudPcExternalPartner.retrieveActionReports,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function cloudPcExternalPartner.retrieveDeployAgentActionResults,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function cloudPcManagedLicense[].retrieveManagedLicenseOperation,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function cloudPcProvisioningPolicy.retrievePolicyUpdateStatusResult,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function copilotReportRoot.getMicrosoft365CopilotUsageUserDetailByDate,unflagged_sample,,,555,fp,none,report/job run
+graph-beta function delegatedAdminCustomer[].filterByCurrentUser,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function exchangeMessageTrace.getDetailsByRecipient,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function fileStorageContainer[].getByUser,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function managedDevice.retrieveDeviceLocalAdminAccountDetail,unflagged_sample,,,555,fp,none,no secret returned
+graph-beta function managedDevice.retrieveRecoveryLockPasscode,unflagged_sample,,,555,tp,credential_mint,returns recovery lock passcode
+graph-beta function relatedTenant[].refreshStatus,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function reportRoot.getClipchampActivityUserCountsTrend,unflagged_sample,,,555,fp,none,report/job run
+graph-beta function reportRoot.getMicrosoft365Emissions,unflagged_sample,,,555,fp,none,report/job run
+graph-beta function reportRoot.getSharePointApiUsage,unflagged_sample,,,555,fp,none,report/job run
+graph-beta function resourcePolicyConfiguration.getFederatedIdentityCredentialSubject,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function security.getHuntingSchema,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function serviceActivity.getMetricsForAgentIdAutonomousSignInFailure,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function serviceActivity.getMetricsForAgentIdInteractiveSignInFailure,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function serviceActivity.getMetricsForAgentIdInteractiveSignInSuccess,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function subjectProcessingResult[].summary,unflagged_sample,,,555,fp,none,read-only list
+graph-beta function userTeamwork.getAllRetainedTargetedMessages,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 action accessReviewInstance.batchApplyCustomDataProvidedResourceDecisions,unflagged_sample,,,555,fp,none,access review decision
+graph-v1.0 action alert[].moveAlerts,unflagged_sample,,,555,fp,none,incident triage
+graph-v1.0 action browseSessionBase.browse,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 action configurationBaseline[].createSnapshot,unflagged_sample,,,555,fp,none,config snapshot
+graph-v1.0 action crossTenantMigrationJob.migrate,unflagged_sample,,,555,tp,cross_account_share,migrates users to other tenant
+graph-v1.0 action crossTenantMigrationTask.cancel,unflagged_sample,,,555,fp,none,cancels job
+graph-v1.0 action device[].provision,unflagged_sample,,,555,tp,credential_mint,registers device identity
+graph-v1.0 action mailFolder.importMime,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 action mailbox.createImportSession,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 action message.reportMessage,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 action multiTenantOrganizationPartnerConfigurationTemplate.resetToDefaultSettings,unflagged_sample,,,555,fp,none,resets to defaults
+graph-v1.0 action numberAssignment[].assignNumber,unflagged_sample,,,555,fp,none,telephony config
+graph-v1.0 action numberAssignment[].unassignNumber,unflagged_sample,,,555,fp,none,telephony config
+graph-v1.0 action numberAssignment[].updateNumber,unflagged_sample,,,555,fp,none,telephony config
+graph-v1.0 action permission.revokeGrants,unflagged_sample,,,555,fp,none,revokes not mints
+graph-v1.0 action presence.clearLocation,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 action presence.setAutomaticLocation,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 action presence.setManualLocation,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 action printJob[].release,unflagged_sample,,,555,fp,none,print job op
+graph-v1.0 action privilegedAccessGroupAssignmentScheduleRequest.updateRequest,unflagged_sample,,,555,tp,policy_mutation,approves PIM group assignment request
+graph-v1.0 action servicePrincipal.attest,unflagged_sample,,,555,fp,none,attestation metadata
+graph-v1.0 action teamsPolicyUserAssignment[].assign,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 action tenantGovernanceSetting.enableRelatedTenants,unflagged_sample,,,555,fp,none,tenant discovery feature
+graph-v1.0 action user.attest,unflagged_sample,,,555,fp,none,attestation metadata
+graph-v1.0 action workflow.cancelProcessing,unflagged_sample,,,555,fp,none,workflow maintenance
+graph-v1.0 action workflow.clearQuarantine,unflagged_sample,,,555,fp,none,workflow maintenance
+graph-v1.0 action workflow.previewWorkflow,unflagged_sample,,,555,fp,none,preview only
+graph-v1.0 addref agentIdentityBlueprint.sponsors,unflagged_sample,,,555,fp,none,accountability metadata no access
+graph-v1.0 addref agentIdentityBlueprintPrincipal.sponsors,unflagged_sample,,,555,fp,none,accountability metadata no access
+graph-v1.0 addref customDataProvidedResourceUploadSession.files,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 addref printer.pullPrintPrinters,unflagged_sample,,,555,fp,none,print config
+graph-v1.0 addref pullPrintPrinter.printers,unflagged_sample,,,555,fp,none,print config
+graph-v1.0 addref pullPrintPrinter.shares,unflagged_sample,,,555,fp,none,print config
+graph-v1.0 addref snapshot.recoveryPreviewJobs,unflagged_sample,,,555,fp,none,report/job run
+graph-v1.0 addref user.sponsorOf,unflagged_sample,,,555,fp,none,accountability metadata no access
+graph-v1.0 addref workflow.previewScope,unflagged_sample,,,555,fp,none,preview only
+graph-v1.0 create accessPackageResource.uploadSessions,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create agentIdentityBlueprint.inheritablePermissions,unflagged_sample,,,555,tp,policy_mutation,grants agent inheritable permissions
+graph-v1.0 create auditCoreRoot.queries,unflagged_sample,,,555,fp,none,audit search read-only
+graph-v1.0 create backupRestoreRoot.browseSessions,unflagged_sample,,,555,fp,none,backup browse
+graph-v1.0 create crossTenantAccessPolicyConfigurationPartner.m365Capabilities,unflagged_sample,,,555,tp,cross_account_share,cross-tenant inbound access partner
+graph-v1.0 create crossTenantMigrationJob.users,unflagged_sample,,,555,tp,cross_account_share,adds users to cross-tenant migration
+graph-v1.0 create directory.remoteTenantGroups,unflagged_sample,,,555,tp,cross_account_share,references remote tenant group
+graph-v1.0 create distributionList.singleValueExtendedProperties,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create ediscoveryCase.caseMembers,unflagged_sample,,,555,fp,none,ordinary list membership
+graph-v1.0 create entitlementManagement.accessPackageSuggestions,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 create entitlementManagement.externalOriginResourceConnectors,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create entitlementManagement.subjects,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create fileStorageContainer.sharePointGroups,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create identityGovernance.catalogs,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create identityLifecycle.complianceIssues,unflagged_sample,,,555,fp,none,compliance tracking
+graph-v1.0 create identityVerifiedIdRoot.profiles,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create lifecyclePolicy.versions,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create list.permissions,unflagged_sample,,,555,tp,policy_mutation,grants list permission to principal
+graph-v1.0 create mailboxFolder.childFolders,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create mailboxFolder.items,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create mailboxItem.singleValueExtendedProperties,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create messageTracingRoot.messageTraces,unflagged_sample,,,555,fp,none,report/job run
+graph-v1.0 create note.singleValueExtendedProperties,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create peopleAdminSettings.profilePropertySettings,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create peopleAdminSettings.profileSources,unflagged_sample,,,555,fp,none,config not access policy
+graph-v1.0 create print.pullPrintPrinters,unflagged_sample,,,555,fp,none,print config
+graph-v1.0 create telephoneNumberManagementRoot.numberAssignments,unflagged_sample,,,555,fp,none,telephony config
+graph-v1.0 create tenantGovernance.governanceRequests,unflagged_sample,,,555,tp,cross_account_share,cross-tenant governance relationship request
+graph-v1.0 create tenantGovernance.relatedTenants,unflagged_sample,,,555,fp,none,tenant discovery list
+graph-v1.0 create todoTask.singleValueExtendedProperties,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create unifiedRoot.decisions,unflagged_sample,,,555,fp,none,access review decision
+graph-v1.0 create user.distributionLists,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create user.notes,unflagged_sample,,,555,fp,none,business data op
+graph-v1.0 create workflow.subjectProcessingResults,unflagged_sample,,,555,fp,none,report/job run
+graph-v1.0 function adhocCall[].getAllTranscripts,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function browseSessionBase.browse,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function calendar[].delta,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function exchangeMessageTrace.getDetailsByRecipient,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function fido2AuthenticationMethod[].creationOptions,unflagged_sample,,,555,tp,credential_mint,FIDO2 registration challenge for user
+graph-v1.0 function note[].delta,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function printJob[].releaseWait,unflagged_sample,,,555,fp,none,print job op
+graph-v1.0 function pullPrintPrinter.memberSuggestions,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function recoveryJob.getFailedChanges,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function recoveryPreviewJob.getChanges,unflagged_sample,,,555,fp,none,read-only list
+graph-v1.0 function subscription[].getVapidPublicKey,unflagged_sample,,,555,fp,none,public key read-only
+graph-v1.0 function workHoursAndLocationsSetting.occurrencesView,unflagged_sample,,,555,fp,none,read-only list

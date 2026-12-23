@@ -19,7 +19,8 @@ is only needed for the last step (where in the kill chain, what telemetry, how a
 | 3. Map | LLM step: for flagged ops only, propose attack-path placement (ATT&CK Cloud, `aws/aws-threat-models`), expected CloudTrail event, abusability. Structured JSON output. | Not started |
 | 4. Backtest | Ground-truth list of well-known primitives. Find the commit that introduced each one, score it as of that commit, report recall per category and alert rate over a time window. | MVP done |
 | 5a. GCP | Discovery docs from `googleapis/google-api-go-client` (history to 2013), same diff/score/backtest. GCP IAM permission diffs not yet. | MVP done |
-| 5b. Azure | ARM specs from `Azure/azure-rest-api-specs`: history test passed, prototype source in `sources/azure.py`, no Azure rules yet. Entra ID (Microsoft Graph) not started. | Prototype |
+| 5b. Azure | ARM specs from `Azure/azure-rest-api-specs`, whole repo per ref in ~10 s via content keys. Azure rule layer (v2), blind-labelled 12-month window plus an out-of-sample window. | MVP done |
+| 5c. Entra ID | Microsoft Graph CSDL from `microsoftgraph/msgraph-metadata` (v1.0 + beta, history to 2019). Graph rule layer (v1), two blind-labelled windows. Recall is poor. | Prototype |
 | 6. Run on a schedule | GitHub Action that diffs each new botocore release and opens an issue / writes a feed. | Later |
 
 ## Metrics for the post
@@ -301,11 +302,125 @@ writes as policy mutation, `runCommand(s)`/`extensions`/`runbooks`/`exec` as cod
 
 **Practical notes.**
 - Use a **full clone** (~740 MB). Lazy blob fetching on a partial clone was too slow and flaky for ARM.
-- `operations()` needs an explicit provider list for now. Loading all ~7,000 spec files
-  per ref works but is slow.
+- Whole-repo loads are now fast: all ~15,000 ARM spec files at a ref stream through one
+  `git cat-file --batch` (~10 s, 19,232 ops across 274 providers at HEAD), parsed once per blob.
 - **Entra ID is a separate source.** App-registration secrets, consent grants and service-principal
   credentials live in Microsoft Graph (`microsoftgraph/msgraph-metadata`), not ARM. Without it,
   Azure coverage misses the identity plane.
 
-**Verdict:** Azure is viable. The history problem is solved by content keys. Next: an
-Azure rule layer, a 12-month window plus blind labels, then Graph.
+**Verdict:** Azure is viable. The history problem is solved by content keys.
+
+## Azure rules (2026-12-22)
+
+**Method, in order, so the numbers mean something.**
+1. Wrote 30 more Azure primitives as a **holdout** into `data/ground_truth_azure.toml`
+   *before* any Azure rule existed (`set = "holdout"`). All 49 resolve at HEAD.
+2. Wrote `AZURE_RULES` from the 19 tune entries only. They match the RBAC action
+   (`.../listKeys/action`, `.../runCommands/write`, `.../roleAssignments/write`) because that's
+   where ARM says what an op does; names and `Properties.*` members carry less.
+3. Scored the holdout **once**: **18/30 (60%)**. That frozen number is the one to quote.
+   The hits are mostly near-copies of tune patterns (`listKeys` on another service). Every category
+   the tune set barely covered scored zero: public exposure, defense evasion, new kinds of policy mutation.
+4. Ran the 12-month window (2025-12-22 → 2026-12-22): **47 of 1,983 new ops flagged (2.4%)**.
+   Blind-labelled every flag **plus a random 250 of the 1,936 unflagged ops**, shuffled together.
+5. Made the v2 fixes from those labels (CHANGELOG), then checked them on a fresh window.
+
+**In-sample window (v1 rules, blind labels):** precision 27/46 = **59%**. Noise: the shared AWS
+`defense_evasion` name rule firing on `Delete*Monitor/*Hub/*Rule`, start/stop/restart calls whose
+response is the whole resource (with its write-only `AdministratorLoginPassword`), and
+rotate/reset calls that don't return the new secret. Real finds include new VM
+`diagnosticRunCommands`, ACI `sandboxgroups/connect` and `aiagentsgroups/connect` (return an access
+token), OpenShift `requestadmincredential`, AKS `aimanagers/.../listcredential`, and App Service
+`agents/listconnectorswithsecrets`.
+
+**Out of sample (2025-06-20 → 2025-12-22, never looked at while writing v2):**
+
+| | Flagged | Precision | Real ones lost |
+|---|---|---|---|
+| Azure v1 → v2 | 28 → 22 | **46% → 73%** | 1 (`sessionpools/rotatemcpservercredentials`, which does return the new credential) |
+
+v2 also added 4 flags there, all real. Backtest with v2: 46/49, but the holdout is in-sample
+now, because some v2 rules were written after seeing holdout misses (marked in the changelog).
+
+## Recall: what the rules miss (2026-12-22)
+
+Precision only says how much of what we flag is real. To see what we *don't* flag, each
+window's blind sheet included a random sample of unflagged new ops. The tp rate in that sample,
+times the number of unflagged ops, estimates the missed primitives. AWS and GCP samples are
+from their out-of-sample windows, labelled blind with the same rubric. Current rules.
+
+| Window | Flagged, precision | Unflagged sample tp | Est. missed | **Est. recall** |
+|---|---|---|---|---|
+| AWS 1.38.42 → 1.42.15 | 71, 83% | 12/199 (6.0%) | 72 (41–122) | **45%** (33–59%) |
+| GCP v0.238.0 → v0.258.0 | 38, 51% | 8/198 (4.0%) | 35 (18–68) | **35%** (22–51%) |
+| Azure 2025-06 → 2025-12 (v2) | 22, 73% | 9/245 (3.7%) | 30 (16–56) | **35%** (22–50%) |
+| Azure 2025-12 → 2026-12 (v1) | 47, 59% | 24/250 (9.6%) | 186 (127–269) | 13% (9–18%) |
+| Graph 2025-12 → 2026-12 | 7, 86% | 20/250 (8.0%) | 44 (29–67) | 12% (8–17%) |
+| Graph 2025-06 → 2025-12 | 11, 56% | 20/199 (10.1%) | 29 (19–44) | 15% (10–21%) |
+
+Ranges are Wilson 95% intervals on the sample rate. Raw: `results/recall-estimate-*.txt`,
+`results/oos-azure-*.txt`, sheets in `labels/misses/`, `labels/oos/`, `labels/azure/`.
+
+**This is the most important number in the project, and it isn't flattering.** The ground-truth
+backtests (94% AWS, 72% GCP) measure recall on *famous* primitives, which have obvious names.
+On the long tail of new operations, the rules catch roughly a third to a half on AWS, GCP and
+Azure, and about one in eight on Graph.
+
+**What the misses look like.** Almost none are famous-shaped. They're new resource types
+where the dangerous part is a field, not the name:
+- a role or identity passed on an *update* (`bedrock-agentcore-control:UpdateAgentRuntime` with a
+  new `roleArn`, Azure PATCHes that attach identities, App Engine `exportAppImage` with a service account)
+- role assignments embedded in a resource body (Azure Mission `communities` with `CommunityRoleAssignments`)
+- vendor-specific credential returns (`customer-profiles:GetUploadJobPath` presigned URL,
+  `managedNetworkFabrics/viewDeviceConfiguration` download URL)
+- security controls with product-specific names (`ecr:RegisterPullTimeUpdateExclusion`,
+  Apigee `securityActions.patch`, Graph `signIn/dismiss` and `riskyAgent/confirmSafe`)
+- cross-tenant features in Graph (`tenantGovernance.*`, `crossTenantMigrationJob`, `m365Capabilities`)
+
+Regex rules will keep missing these, because each one needs its own vocabulary. **This changes the
+plan for stage 3.** The LLM shouldn't only re-rank flags. It should read the *unflagged*
+mutating ops too, as a recall booster, measured with exactly this sampling method. Contamination
+risk is lower here: these are new, obscure ops with no write-ups to memorise.
+
+**Caveats.** Model labels, not human ones. The GCP sample labeller labelled 36 rows by reading
+them and the rest with a name rule (mostly long-running-operation housekeeping as fp), so the
+GCP rate is the weakest. A sample of 200–250 gives wide intervals. The rubric counts any
+caller-chosen identity attachment as pass_role, which is generous (the AWS precision section
+has the same caveat).
+
+## Microsoft Graph / Entra ID (2026-12-22)
+
+**Source.** `microsoftgraph/msgraph-metadata` has no operation list, so `sources/graph.py` derives
+operations from the OData model: bound actions (POST), bound functions (GET), `create` (POST to a
+collection, e.g. `application.federatedIdentityCredentials`) and `addref` (POST `.../$ref`, e.g.
+`application.owners`). It reads v1.0 and beta, because beta is where new identity features land
+first. It uses `schemas/<ver>-Prod.csdl` where it exists (from 2022-06), since that shows new
+ops a window earlier than the processed copy, and falls back to
+`clean_*_metadata/cleanMetadataWithDescriptions*.xml` before that (from 2019-01).
+
+**Ground truth.** 15 tune + 17 holdout entries (holdout written first), all resolving at HEAD.
+Dating is plausible: Temporary Access Pass 2020-07-28, app federated identity credentials
+2021-10-26, domain federation configuration 2022-01-11. Anything from before 2019 is born with service.
+
+**Rules.** `GRAPH_RULES` match "<kind>:<owner>.<name>": add*Password/Key/Certificate actions, new
+`authentication.*Methods` (registering a sign-in method is persistence), owners/members refs,
+role/app-role assignments, consent grants, federation, Intune scripts, conditional access
+policies, invitations. Holdout scored once: **11/17 (65%)**. Misses: PIM eligibility requests,
+administrative-unit scoped role members, identity providers, named locations, cross-tenant
+partners, and creating service principals.
+
+**Windows.** 12 months: 7 of 562 new ops flagged, 6 real. The 6 months before: 11 of 302, 5 real
+and 2 unsure. Estimated recall 12–15% (table above). The rules are precise but narrow. Graph's
+growth is in agent identities, cross-tenant governance and Copilot, and none of that is in the
+tune set. I didn't make a v2: both windows have been read, so there's nowhere clean left to test it.
+
+**Limitation.** New *properties* on existing types (a new credential field on `application`) aren't
+operations here, the same as new members on existing AWS ops.
+
+## Next
+
+1. LLM stage as a recall booster over unflagged mutating ops, measured with the sampling
+   method above on a fresh window.
+2. Human re-label of a random 50 from each sheet, to measure agreement with the model labels.
+3. Graph v2 once a new 6-month window exists to test it on.
+4. Scheduling (weekly feed).

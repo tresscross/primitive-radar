@@ -1,0 +1,8 @@
+7/562 new ops flagged (1.2%)
+  graph-beta action androidManagedStoreAccountEnterpriseSettings.createZeroTouchWebToken credential_mint
+  graph-beta create authentication.resourceAccountKeyAuthenticationMethods credential_mint
+  graph-beta create tenantGovernance.governanceInvitations     cross_account_share
+  graph-v1.0 create authentication.externalAuthenticationMethods credential_mint
+  graph-v1.0 create authentication.resourceAccountKeyAuthenticationMethods credential_mint
+  graph-v1.0 create mobileAppContent.scripts                   code_exec
+  graph-v1.0 create tenantGovernance.governanceInvitations     cross_account_share

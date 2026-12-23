@@ -13,7 +13,8 @@ the finite set of API calls an attacker has to make to reach an outcome. The
 [catalog](https://github.com/tresscross/cloud-detection-chokepoints) only knows the
 chokepoints someone has already found. This is the piece that watches for new ones.
 
-It diffs the AWS (botocore) and GCP (Discovery) API models between releases. It scores every
+It diffs the AWS (botocore), GCP (Discovery), Azure (ARM) and Microsoft Graph (Entra ID) API
+models between releases. It scores every
 new operation against seven categories: pass-role, credential minting, code execution,
 policy changes, cross-account sharing, public exposure and logging tampering. Every flag
 says why it fired. Then it backtests itself against history, so you know how much to trust it.
@@ -30,17 +31,22 @@ says why it fired. Then it backtests itself against history, so you know how muc
 
 ## Does it work
 
-| | AWS | GCP |
-|---|---|---|
-| Known abuse primitives caught (backtest) | 30 / 32 | 26 / 36 |
-| Flags that are real primitives (fresh window, blind labels) | 83% | 51% |
-| Real primitives surfaced per week | ~2 | ~1 |
+| | AWS | GCP | Azure | Entra ID (Graph) |
+|---|---|---|---|---|
+| Famous primitives caught (backtest) | 30 / 32 | 26 / 36 | 18 / 30 holdout\* | 11 / 17 holdout |
+| Flags that are real (fresh window, blind labels) | 83% | 51% | 73% | 56–86% (few flags) |
+| Share of *all* new primitives caught (estimated) | ~45% | ~35% | ~35% | ~12–15% |
+| Real primitives surfaced per week | ~2 | ~1 | ~0.6 | ~0.1 |
 
-Azure (ARM) is a working prototype: the source and backtest dating are done, but there's no Azure rule layer
-yet. See the Azure history test in [docs/PLAN.md](docs/PLAN.md).
+\* Scored once, before any fixes. After the fixes it's 46/49 overall, but that's in-sample.
+
+That third row is the honest one. The famous primitives have obvious names, so the rules catch
+them. The long tail doesn't: a role passed on an update, role assignments buried in a resource body,
+a product-specific way to switch off a security control. Rules catch roughly a third to a half of those.
+Microsoft Graph is newer here, and the rules barely know its vocabulary yet.
 
 The labels are model-made, and I wrote the rules knowing the answers, so treat this as a strong
-first signal and not gospel. The honest gaps (and what the last rule change cost) are in
+first signal and not gospel. How each number was measured, and what it misses, is in
 [docs/PLAN.md](docs/PLAN.md).
 
 ## Steal this
@@ -81,6 +87,20 @@ radar --provider gcp window   --repo ../gcp-go v0.258.0 v0.319.0
 radar --provider gcp backtest --repo ../gcp-go --split 2022-01-01
 ```
 
+Azure needs a full clone (lazy fetching is too slow for ~15,000 spec files). Entra ID reads
+Microsoft Graph's OData schema:
+
+```bash
+git clone https://github.com/Azure/azure-rest-api-specs ../azure-specs
+radar --provider azure window   --repo ../azure-specs <old-sha> <new-sha>
+radar --provider azure backtest --repo ../azure-specs
+
+git clone --filter=blob:none https://github.com/microsoftgraph/msgraph-metadata ../graph
+radar --provider graph window   --repo ../graph <old-sha> <new-sha>
+```
+
+Set `RADAR_CACHE=/tmp/azure.pkl` to keep parsed Azure specs between runs.
+
 Blobless clones fetch files on demand, so a first run is slow and a flaky proxy can drop
 fetches (git calls retry). Alpha API versions are skipped for GCP.
 
@@ -104,14 +124,18 @@ Python 3.11+, no runtime dependencies. Tests: `PYTHONPATH=src python3 -m unittes
    operations that are new. AWS: `botocore/data/<service>/<version>/service-2.json[.gz]`.
    GCP: `<api>/<version>/<api>-api.json`; method names are normalised to verb-first
    PascalCase (`serviceAccounts.keys.create` → `CreateServiceAccountKey`) so one rule
-   set reads both.
+   set reads both. Azure: every ARM spec, keyed by provider + method + path so the repo's
+   reorganisations don't look like new APIs, plus each op's RBAC action. Graph: operations
+   derived from the OData model (bound actions, new collections, `$ref` relationships like app owners).
 2. **Score**: regex rules over the op name and its input/output member names
    ([rules.py](src/radar/rules.py)). Every hit records why it fired. Read-only verbs are
    suppressed, except where they return credentials.
-3. **Backtest**: for each primitive in [data/ground_truth_aws.toml](data/ground_truth_aws.toml)
-   or [data/ground_truth_gcp.toml](data/ground_truth_gcp.toml),
+3. **Backtest**: for each primitive in `data/ground_truth_<provider>.toml`,
    bisect the upstream history to find the commit that introduced it, score it as modelled
-   there, and report recall per category, split into a tuning set and a holdout set by date.
+   there, and report recall per category, split into a tuning set and a holdout set.
+4. **Measure**: blind-label every flag in a window plus a random sample of what wasn't flagged
+   ([scripts/build_blind.py](scripts/build_blind.py), [scripts/score_window.py](scripts/score_window.py)).
+   That gives precision and an estimate of what the rules miss.
 
 ## Responsible use
 

@@ -1,0 +1,8 @@
+old rules: flagged 28, precision 13/28 = 46% (unsure 0)
+new rules: flagged 22, precision 16/22 = 73% (unsure 0)
+new rules dropped 10 old flags (1 tp); added 4 (4 tp)
+  lost tp: microsoft.app POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.app/sessionpools/{}/rotatemcpservercredentials | rotates and returns credentials
+unflagged sample: tp 9/245 = 3.7% (95% CI 1.9%-6.8%) of 815 unflagged
+  => est. missed primitives 30 (16-56)
+  => est. window recall 35% (range 22%-50%); 16 tp flagged
+  missed, by category: {'policy_mutation': 3, 'pass_role': 2, 'defense_evasion': 2, 'credential_mint': 1, 'code_exec': 1}

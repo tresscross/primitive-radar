@@ -99,3 +99,189 @@ category = "code_exec"
 service = "Microsoft.Automation"
 operation = "PUT /automationaccounts/{}/jobs/{}"
 category = "code_exec"
+
+# ---------------------------------------------------------------------------------------
+# HOLDOUT (written 2026-12-22, before any Azure rule existed). Azure rules are tuned only
+# on the entries above; recall on these is reported separately (`set = "holdout"`).
+# Caveat: same author, same general knowledge of ARM naming, so this is a weaker holdout
+# than a date split. It catches rules that only fit the 19 tune entries' exact names.
+
+[[primitive]]
+service = "Microsoft.Web"
+operation = "POST /sites/{}/config/appsettings/list"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Web"
+operation = "POST /sites/{}/config/connectionstrings/list"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Web"
+operation = "POST /sites/{}/host/default/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Web"
+operation = "POST /sites/{}/functions/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.DocumentDB"
+operation = "POST /databaseaccounts/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.DocumentDB"
+operation = "POST /databaseaccounts/{}/listconnectionstrings"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Cache"
+operation = "POST /redis/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.EventHub"
+operation = "POST /namespaces/{}/authorizationrules/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.ServiceBus"
+operation = "POST /namespaces/{}/authorizationrules/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Batch"
+operation = "POST /batchaccounts/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.CognitiveServices"
+operation = "POST /accounts/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.ContainerRegistry"
+operation = "POST /registries/{}/listcredentials"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.ContainerRegistry"
+operation = "POST /registries/{}/generatecredentials"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.ContainerRegistry"
+operation = "POST /registries/{}/schedulerun"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Logic"
+operation = "POST /workflows/{}/triggers/{}/listcallbackurl"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "POST /snapshots/{}/begingetaccess"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "PUT /virtualmachinescalesets/{}/extensions/{}"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Compute"
+operation = "POST /virtualmachinescalesets/{}/virtualmachines/{}/runcommand"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.HybridCompute"
+operation = "PUT /machines/{}/extensions/{}"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.HybridCompute"
+operation = "PUT /machines/{}/runcommands/{}"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Resources"
+operation = "PUT /deploymentscripts/{}"
+category = "code_exec"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.OperationalInsights"
+operation = "POST /workspaces/{}/sharedkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.ApiManagement"
+operation = "POST /service/{}/subscriptions/{}/listsecrets"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.MachineLearningServices"
+operation = "POST /workspaces/{}/listkeys"
+category = "credential_mint"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.ContainerService"
+operation = "PUT /managedclusters/{}/trustedaccessrolebindings/{}"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Sql"
+operation = "PUT /servers/{}/firewallrules/{}"
+category = "public_exposure"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Sql"
+operation = "PUT /servers/{}/administrators/{}"
+category = "policy_mutation"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Network"
+operation = "PUT /networksecuritygroups/{}/securityrules/{}"
+category = "public_exposure"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Security"
+operation = "PUT /pricings/{}"
+category = "defense_evasion"
+set = "holdout"
+
+[[primitive]]
+service = "Microsoft.Authorization"
+operation = "PUT /policyexemptions/{}"
+category = "defense_evasion"
+set = "holdout"

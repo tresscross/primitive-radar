@@ -1,0 +1,201 @@
+op,stratum,predicted,old_predicted,stratum_size,label,category,notes
+apigatewayv2:CreatePortalProduct,unflagged_sample,,,1189,fp,none,config not access policy
+apigatewayv2:DeletePortalProductSharingPolicy,unflagged_sample,,,1189,fp,none,removes sharing
+apigatewayv2:GetPortalProduct,unflagged_sample,,,1189,fp,none,read-only list
+application-signals:PutGroupingConfiguration,unflagged_sample,,,1189,fp,none,config not access policy
+appstream:ListExportImageTasks,unflagged_sample,,,1189,fp,none,read-only list
+arc-region-switch:CreatePlan,unflagged_sample,,,1189,tp,pass_role,plan executionRole passed
+arc-region-switch:DeletePlan,unflagged_sample,,,1189,fp,none,deletes own resource
+arc-region-switch:GetPlanExecution,unflagged_sample,,,1189,fp,none,read-only list
+arc-region-switch:TagResource,unflagged_sample,,,1189,fp,none,config not access policy
+arc-zonal-shift:CancelPracticeRun,unflagged_sample,,,1189,fp,none,deletes own resource
+arc-zonal-shift:StartPracticeRun,unflagged_sample,,,1189,fp,none,report/job run
+backup:GetTieringConfiguration,unflagged_sample,,,1189,fp,none,read-only list
+backup:ListTieringConfigurations,unflagged_sample,,,1189,fp,none,read-only list
+batch:SubmitServiceJob,unflagged_sample,,,1189,tp,pass_role,SageMaker job payload with role
+batch:TerminateServiceJob,unflagged_sample,,,1189,fp,none,deletes own resource
+bcm-dashboards:CreateDashboard,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-agentcore-control:CreateAgentRuntimeEndpoint,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-agentcore-control:CreateApiKeyCredentialProvider,unflagged_sample,,,1189,fp,none,"stores key, not mints"
+bedrock-agentcore-control:CreateEvaluator,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-agentcore-control:CreateGatewayTarget,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-agentcore-control:CreatePolicyEngine,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-agentcore-control:DeleteBrowser,unflagged_sample,,,1189,fp,none,deletes own resource
+bedrock-agentcore-control:DeleteMemory,unflagged_sample,,,1189,fp,none,deletes own resource
+bedrock-agentcore-control:DeleteOnlineEvaluationConfig,unflagged_sample,,,1189,fp,none,deletes own resource
+bedrock-agentcore-control:GetApiKeyCredentialProvider,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:GetEvaluator,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:GetMemory,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:GetOnlineEvaluationConfig,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:GetPolicy,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:GetWorkloadIdentity,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:ListTagsForResource,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore-control:SetTokenVaultCMK,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-agentcore-control:UpdateAgentRuntime,unflagged_sample,,,1189,tp,pass_role,sets roleArn and agent code
+bedrock-agentcore:CompleteResourceTokenAuth,unflagged_sample,,,1189,tp,credential_mint,completes OAuth token issuance
+bedrock-agentcore:GetAgentCard,unflagged_sample,,,1189,fp,none,read-only list
+bedrock-agentcore:InvokeAgentRuntime,unflagged_sample,,,1189,fp,none,inference call not code exec
+bedrock-agentcore:StartMemoryExtractionJob,unflagged_sample,,,1189,fp,none,report/job run
+bedrock-agentcore:StopCodeInterpreterSession,unflagged_sample,,,1189,fp,none,deletes own resource
+bedrock-agentcore:UpdateBrowserStream,unflagged_sample,,,1189,fp,none,config not access policy
+bedrock-runtime:CountTokens,unflagged_sample,,,1189,fp,none,inference call not code exec
+bedrock:ExportAutomatedReasoningPolicyVersion,unflagged_sample,,,1189,fp,none,read-only list
+bedrock:GetAutomatedReasoningPolicyTestResult,unflagged_sample,,,1189,fp,none,read-only list
+bedrock:GetFoundationModelAvailability,unflagged_sample,,,1189,fp,none,read-only list
+bedrock:ListAutomatedReasoningPolicies,unflagged_sample,,,1189,fp,none,read-only list
+bedrock:StartAutomatedReasoningPolicyTestWorkflow,unflagged_sample,,,1189,fp,none,report/job run
+bedrock:UpdateAutomatedReasoningPolicyAnnotations,unflagged_sample,,,1189,fp,none,config not access policy
+billing:AssociateSourceViews,unflagged_sample,,,1189,fp,none,config not access policy
+billing:DisassociateSourceViews,unflagged_sample,,,1189,fp,none,deletes own resource
+braket:CreateSpendingLimit,unflagged_sample,,,1189,fp,none,config not access policy
+braket:UpdateSpendingLimit,unflagged_sample,,,1189,fp,none,config not access policy
+cloudfront:UpdateConnectionFunction,unflagged_sample,,,1189,tp,code_exec,updates edge function code
+cloudtrail:ListInsightsData,unflagged_sample,,,1189,fp,none,read-only list
+cloudwatch:DescribeAlarmContributors,unflagged_sample,,,1189,fp,none,read-only list
+compute-optimizer-automation:DisassociateAccounts,unflagged_sample,,,1189,fp,none,deletes own resource
+compute-optimizer-automation:GetAutomationEvent,unflagged_sample,,,1189,fp,none,read-only list
+compute-optimizer-automation:ListAutomationEventSteps,unflagged_sample,,,1189,fp,none,read-only list
+compute-optimizer-automation:TagResource,unflagged_sample,,,1189,fp,none,config not access policy
+connect:CreateContactFlowModuleAlias,unflagged_sample,,,1189,fp,none,config not access policy
+connect:DeleteWorkspace,unflagged_sample,,,1189,fp,none,deletes own resource
+connect:DeleteWorkspaceMedia,unflagged_sample,,,1189,fp,none,deletes own resource
+connect:DeleteWorkspacePage,unflagged_sample,,,1189,fp,none,deletes own resource
+connect:DisassociateSecurityProfiles,unflagged_sample,,,1189,fp,none,revokes not grants
+connect:SearchEvaluationForms,unflagged_sample,,,1189,fp,none,read-only list
+connect:SearchViews,unflagged_sample,,,1189,fp,none,read-only list
+connect:UpdateDataTablePrimaryValues,unflagged_sample,,,1189,fp,none,business data op
+connect:UpdateWorkspaceVisibility,unflagged_sample,,,1189,fp,none,config not access policy
+connectcases:DeleteRelatedItem,unflagged_sample,,,1189,fp,none,deletes own resource
+connectcases:SearchAllRelatedItems,unflagged_sample,,,1189,fp,none,read-only list
+customer-profiles:CreateUploadJob,unflagged_sample,,,1189,fp,none,business data op
+customer-profiles:GetUploadJob,unflagged_sample,,,1189,fp,none,read-only list
+customer-profiles:GetUploadJobPath,unflagged_sample,,,1189,tp,credential_mint,returns presigned upload URL
+customer-profiles:ListRecommenderRecipes,unflagged_sample,,,1189,fp,none,read-only list
+customer-profiles:PutDomainObjectType,unflagged_sample,,,1189,fp,none,config not access policy
+customer-profiles:StopUploadJob,unflagged_sample,,,1189,fp,none,deletes own resource
+customer-profiles:UpdateRecommender,unflagged_sample,,,1189,fp,none,config not access policy
+datazone:AssociateGovernedTerms,unflagged_sample,,,1189,fp,none,config not access policy
+datazone:DeleteAccountPool,unflagged_sample,,,1189,fp,none,deletes own resource
+datazone:GetAccountPool,unflagged_sample,,,1189,fp,none,read-only list
+datazone:PutDataExportConfiguration,unflagged_sample,,,1189,fp,none,config not access policy
+dms:GetTargetSelectionRules,unflagged_sample,,,1189,fp,none,read-only list
+ds:DescribeADAssessment,unflagged_sample,,,1189,fp,none,read-only list
+ds:EnableCAEnrollmentPolicy,unflagged_sample,,,1189,unsure,credential_mint,enables cert auto-enrollment
+dsql:GetClusterPolicy,unflagged_sample,,,1189,fp,none,read-only list
+ec2:DeleteIpamPrefixListResolverTarget,unflagged_sample,,,1189,fp,none,deletes own resource
+ec2:DeleteTransitGatewayMeteringPolicyEntry,unflagged_sample,,,1189,fp,none,deletes own resource
+ec2:GetIpamPolicyAllocationRules,unflagged_sample,,,1189,fp,none,read-only list
+ec2:GetIpamPrefixListResolverRules,unflagged_sample,,,1189,fp,none,read-only list
+ec2:GetTransitGatewayMeteringPolicyEntries,unflagged_sample,,,1189,fp,none,read-only list
+ec2:ModifyIpamPrefixListResolverTarget,unflagged_sample,,,1189,fp,none,config not access policy
+ec2:RestoreVolumeFromRecycleBin,unflagged_sample,,,1189,fp,none,config not access policy
+ec2:UpdateInterruptibleCapacityReservationAllocation,unflagged_sample,,,1189,fp,none,config not access policy
+ecr:RegisterPullTimeUpdateExclusion,unflagged_sample,,,1189,tp,defense_evasion,suppresses pull activity recording
+freetier:GetAccountActivity,unflagged_sample,,,1189,fp,none,read-only list
+fsx:DetachAndDeleteS3AccessPoint,unflagged_sample,,,1189,fp,none,deletes own resource
+glue:GetGlueIdentityCenterConfiguration,unflagged_sample,,,1189,fp,none,read-only list
+groundstation:CreateDataflowEndpointGroupV2,unflagged_sample,,,1189,fp,none,config not access policy
+guardduty:GetThreatEntitySet,unflagged_sample,,,1189,fp,none,read-only list
+guardduty:GetTrustedEntitySet,unflagged_sample,,,1189,fp,none,read-only list
+iam:AssociateDelegationRequest,unflagged_sample,,,1189,fp,none,"associates, does not approve"
+iam:DisableOutboundWebIdentityFederation,unflagged_sample,,,1189,fp,none,"disables feature, reduces access"
+iam:ListDelegationRequests,unflagged_sample,,,1189,fp,none,read-only list
+invoicing:CreateProcurementPortalPreference,unflagged_sample,,,1189,fp,none,config not access policy
+invoicing:DeleteProcurementPortalPreference,unflagged_sample,,,1189,fp,none,deletes own resource
+invoicing:ListProcurementPortalPreferences,unflagged_sample,,,1189,fp,none,read-only list
+iot-managed-integrations:GetAccountAssociation,unflagged_sample,,,1189,fp,none,read-only list
+iot-managed-integrations:GetConnectorDestination,unflagged_sample,,,1189,fp,none,read-only list
+iot-managed-integrations:GetManagedThingCertificate,unflagged_sample,,,1189,fp,none,public cert only
+iot-managed-integrations:ListConnectorDestinations,unflagged_sample,,,1189,fp,none,read-only list
+iot-managed-integrations:ListDeviceDiscoveries,unflagged_sample,,,1189,fp,none,read-only list
+iot-managed-integrations:ListDiscoveredDevices,unflagged_sample,,,1189,fp,none,read-only list
+iot-managed-integrations:UpdateCloudConnector,unflagged_sample,,,1189,fp,none,config not access policy
+kinesis:UpdateAccountSettings,unflagged_sample,,,1189,fp,none,config not access policy
+license-manager:CreateLicenseAssetGroup,unflagged_sample,,,1189,fp,none,config not access policy
+license-manager:ListLicenseAssetRulesets,unflagged_sample,,,1189,fp,none,read-only list
+logs:AssociateSourceToS3TableIntegration,unflagged_sample,,,1189,fp,none,config not access policy
+mediaconnect:BatchGetRouterInput,unflagged_sample,,,1189,fp,none,read-only list
+mediaconnect:BatchGetRouterOutput,unflagged_sample,,,1189,fp,none,read-only list
+mediaconnect:ListRouterOutputs,unflagged_sample,,,1189,fp,none,read-only list
+mediaconnect:StartRouterInput,unflagged_sample,,,1189,fp,none,report/job run
+medialive:ListAlerts,unflagged_sample,,,1189,fp,none,read-only list
+mwaa-serverless:GetWorkflow,unflagged_sample,,,1189,fp,none,read-only list
+mwaa-serverless:ListWorkflowVersions,unflagged_sample,,,1189,fp,none,read-only list
+mwaa-serverless:TagResource,unflagged_sample,,,1189,fp,none,config not access policy
+neptune-graph:StartGraph,unflagged_sample,,,1189,fp,none,report/job run
+neptune-graph:StopGraph,unflagged_sample,,,1189,fp,none,deletes own resource
+network-firewall:CreateProxyConfiguration,unflagged_sample,,,1189,fp,none,config not access policy
+network-firewall:DescribeProxy,unflagged_sample,,,1189,fp,none,read-only list
+network-firewall:DescribeProxyRuleGroup,unflagged_sample,,,1189,fp,none,read-only list
+network-firewall:ListProxies,unflagged_sample,,,1189,fp,none,read-only list
+network-firewall:UpdateProxyConfiguration,unflagged_sample,,,1189,tp,defense_evasion,can weaken proxy default actions
+networkmanager:ListAttachmentRoutingPolicyAssociations,unflagged_sample,,,1189,fp,none,read-only list
+networkmanager:PutAttachmentRoutingPolicyLabel,unflagged_sample,,,1189,fp,none,config not access policy
+networkmanager:RemoveAttachmentRoutingPolicyLabel,unflagged_sample,,,1189,fp,none,deletes own resource
+notifications:ListMemberAccounts,unflagged_sample,,,1189,fp,none,read-only list
+nova-act:InvokeActStep,unflagged_sample,,,1189,fp,none,inference call not code exec
+observabilityadmin:ListTelemetryRules,unflagged_sample,,,1189,fp,none,read-only list
+observabilityadmin:TestTelemetryPipeline,unflagged_sample,,,1189,fp,none,report/job run
+observabilityadmin:ValidateTelemetryPipelineConfiguration,unflagged_sample,,,1189,fp,none,report/job run
+odb:CreateCloudVmCluster,unflagged_sample,,,1189,tp,credential_mint,registers SSH public keys
+odb:DeleteOdbNetwork,unflagged_sample,,,1189,fp,none,deletes own resource
+odb:GetOciOnboardingStatus,unflagged_sample,,,1189,fp,none,read-only list
+odb:ListOdbPeeringConnections,unflagged_sample,,,1189,fp,none,read-only list
+odb:UpdateCloudExadataInfrastructure,unflagged_sample,,,1189,fp,none,config not access policy
+opensearch:PutDefaultApplicationSetting,unflagged_sample,,,1189,fp,none,config not access policy
+opensearchserverless:GetIndex,unflagged_sample,,,1189,fp,none,read-only list
+organizations:ListInboundResponsibilityTransfers,unflagged_sample,,,1189,fp,none,read-only list
+osis:ListPipelineEndpointConnections,unflagged_sample,,,1189,fp,none,read-only list
+outposts:GetOutpostBillingInformation,unflagged_sample,,,1189,fp,none,read-only list
+partnercentral-account:GetVerification,unflagged_sample,,,1189,fp,none,read-only list
+partnercentral-account:PutAllianceLeadContact,unflagged_sample,,,1189,fp,none,config not access policy
+partnercentral-benefits:CreateBenefitApplication,unflagged_sample,,,1189,fp,none,config not access policy
+partnercentral-benefits:ListBenefitAllocations,unflagged_sample,,,1189,fp,none,read-only list
+partnercentral-benefits:RecallBenefitApplication,unflagged_sample,,,1189,fp,none,config not access policy
+partnercentral-benefits:UntagResource,unflagged_sample,,,1189,fp,none,deletes own resource
+partnercentral-channel:AcceptChannelHandshake,unflagged_sample,,,1189,fp,none,business data op
+partnercentral-selling:ListOpportunityFromEngagementTasks,unflagged_sample,,,1189,fp,none,read-only list
+partnercentral-selling:StartOpportunityFromEngagementTask,unflagged_sample,,,1189,fp,none,report/job run
+payment-cryptography:GetCertificateSigningRequest,unflagged_sample,,,1189,fp,none,CSR not credential
+qconnect:ListSpans,unflagged_sample,,,1189,fp,none,read-only list
+quicksight:ListFlows,unflagged_sample,,,1189,fp,none,read-only list
+quicksight:UpdateActionConnector,unflagged_sample,,,1189,fp,none,config not access policy
+repostspace:GetChannel,unflagged_sample,,,1189,fp,none,read-only list
+resourcegroupstaggingapi:ListRequiredTags,unflagged_sample,,,1189,fp,none,read-only list
+route53globalresolver:CreateAccessSource,unflagged_sample,,,1189,tp,policy_mutation,allows CIDR access to resolver
+route53globalresolver:DeleteDNSView,unflagged_sample,,,1189,fp,none,deletes own resource
+route53globalresolver:ListHostedZoneAssociations,unflagged_sample,,,1189,fp,none,read-only list
+route53globalresolver:UpdateDNSView,unflagged_sample,,,1189,tp,defense_evasion,"firewall fail-open, DNSSEC off"
+rtbfabric:DeleteOutboundExternalLink,unflagged_sample,,,1189,fp,none,deletes own resource
+rtbfabric:GetOutboundExternalLink,unflagged_sample,,,1189,fp,none,read-only list
+rtbfabric:GetRequesterGateway,unflagged_sample,,,1189,fp,none,read-only list
+rtbfabric:GetResponderGateway,unflagged_sample,,,1189,fp,none,read-only list
+rtbfabric:ListLinks,unflagged_sample,,,1189,fp,none,read-only list
+rtbfabric:ListRequesterGateways,unflagged_sample,,,1189,fp,none,read-only list
+s3:GetBucketAbac,unflagged_sample,,,1189,fp,none,read-only list
+s3tables:GetTableBucketMetricsConfiguration,unflagged_sample,,,1189,fp,none,read-only list
+s3tables:GetTableRecordExpirationJobStatus,unflagged_sample,,,1189,fp,none,read-only list
+s3tables:GetTableReplicationStatus,unflagged_sample,,,1189,fp,none,read-only list
+s3tables:PutTableBucketStorageClass,unflagged_sample,,,1189,fp,none,config not access policy
+s3tables:UntagResource,unflagged_sample,,,1189,fp,none,deletes own resource
+s3vectors:CreateIndex,unflagged_sample,,,1189,fp,none,config not access policy
+s3vectors:ListVectors,unflagged_sample,,,1189,fp,none,read-only list
+s3vectors:PutVectors,unflagged_sample,,,1189,fp,none,business data op
+s3vectors:TagResource,unflagged_sample,,,1189,fp,none,config not access policy
+sagemaker:AttachClusterNodeVolume,unflagged_sample,,,1189,fp,none,config not access policy
+sagemaker:BatchAddClusterNodes,unflagged_sample,,,1189,fp,none,config not access policy
+sagemaker:BatchReplaceClusterNodes,unflagged_sample,,,1189,fp,none,config not access policy
+sagemaker:DescribeReservedCapacity,unflagged_sample,,,1189,fp,none,read-only list
+sagemaker:ListClusterEvents,unflagged_sample,,,1189,fp,none,read-only list
+sagemaker:UpdatePipelineVersion,unflagged_sample,,,1189,fp,none,config not access policy
+security-ir:SendFeedback,unflagged_sample,,,1189,fp,none,config not access policy
+service-quotas:StartQuotaUtilizationReport,unflagged_sample,,,1189,fp,none,report/job run
+sesv2:GetTenant,unflagged_sample,,,1189,fp,none,read-only list
+socialmessaging:CreateWhatsAppMessageTemplateFromLibrary,unflagged_sample,,,1189,fp,none,config not access policy
+ssm-sap:ListSubCheckResults,unflagged_sample,,,1189,fp,none,read-only list
+ssm-sap:ListSubCheckRuleResults,unflagged_sample,,,1189,fp,none,read-only list
+wickr:CreateNetwork,unflagged_sample,,,1189,fp,none,config not access policy
+wickr:DeleteNetwork,unflagged_sample,,,1189,fp,none,deletes own resource
+wickr:GetNetwork,unflagged_sample,,,1189,fp,none,read-only list
+wickr:UpdateNetwork,unflagged_sample,,,1189,fp,none,config not access policy
+wickr:UpdateUser,unflagged_sample,,,1189,tp,credential_mint,can reset user password

@@ -1,6 +1,6 @@
 """primitive-radar CLI.
 
-  radar [--provider aws|gcp] diff --repo ../botocore OLD_REF NEW_REF [--all]
+  radar [--provider aws|gcp|azure|graph] diff --repo ../botocore OLD_REF NEW_REF [--all]
   radar backtest --repo ../botocore [--truth data/ground_truth_aws.toml] [--split 2022-01-01]
   radar window   --repo ../botocore OLD_REF NEW_REF [--sheet labels/x.csv]  # alert rate; optional labelling sheet
   radar precision labels/x.csv                           # precision from a labelled sheet
@@ -20,7 +20,7 @@ from .rules import score
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="radar")
     p.add_argument("--provider", choices=sorted(SOURCES), default="aws",
-                   help="aws: botocore checkout; gcp: google-api-go-client checkout")
+                   help="aws: botocore; gcp: google-api-go-client; azure: azure-rest-api-specs (full clone); graph: msgraph-metadata")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     d = sub.add_parser("diff", help="new ops between two botocore refs, scored")

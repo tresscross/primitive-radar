@@ -1,0 +1,283 @@
+op,stratum,predicted,old_predicted,stratum_size,label,category,notes
+microsoft.apimanagement POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/gateways/{}/hostnamebindings/{}/refreshsecret,flagged,,credential_mint,32,fp,none,rotates not returns secret
+microsoft.apimanagement POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/authorizationproviders/{}/refreshsecret,flagged,,credential_mint,32,fp,none,refreshes not mints
+microsoft.apimanagement POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/clientapplications/{}/listsecrets,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns client app secrets
+microsoft.app POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.app/sessionpools/{}/fetchmcpservercredentials,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns MCP server credentials
+microsoft.app POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.app/sessionpools/{}/rotatemcpservercredentials,flagged,,credential_mint,32,tp,credential_mint,rotates and returns credentials
+microsoft.authorization POST /providers/microsoft.management/managementgroups/{}/providers/microsoft.authorization/acquirepolicytoken,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns policy token
+microsoft.cognitiveservices DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/managednetworks/{}/outboundrules/{},flagged,,defense_evasion,32,fp,none,deletes own resource
+microsoft.datadog POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.datadog/monitors/{}/getdefaultapplicationkey,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns Datadog application key
+microsoft.deviceregistry GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/credentials/default,flagged,credential_mint,credential_mint,32,fp,none,read-only no secrets
+microsoft.deviceregistry PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/credentials/default/policies/{},flagged,policy_mutation,policy_mutation,32,fp,none,cert config not access policy
+microsoft.deviceregistry PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/credentials/default,flagged,credential_mint,credential_mint,32,tp,credential_mint,creates device registry credential
+microsoft.managednetworkfabric DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkmonitors/{},flagged,,defense_evasion,32,fp,none,deletes own resource
+microsoft.managednetworkfabric PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkmonitors/{},flagged,,defense_evasion,32,fp,none,monitoring config not security
+microsoft.managednetworkfabric POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkdevices/{}/runrocommand,flagged,code_exec,code_exec,32,tp,code_exec,runs command on device
+microsoft.managednetworkfabric POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkdevices/{}/runrwcommand,flagged,code_exec,code_exec,32,tp,code_exec,runs RW command on device
+microsoft.mission DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/communities/{}/transithubs/{},flagged,,defense_evasion,32,fp,none,deletes own resource
+microsoft.mission PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/communities/{},flagged,pass_role,,32,tp,policy_mutation,sets community role assignments
+microsoft.mission PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/communities/{}/transithubs/{},flagged,,defense_evasion,32,fp,none,ordinary config
+microsoft.mission PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{},flagged,pass_role,,32,tp,policy_mutation,sets enclave role assignments
+microsoft.monitor DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/discoveryrules/{},flagged,,defense_evasion,32,fp,none,monitoring config not security
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/activedirectoryconfigs/{},flagged,pass_role,,32,tp,pass_role,attaches user-assigned identity
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{},flagged,pass_role,,32,tp,pass_role,assigns user-assigned identity
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackuppolicies/{},flagged,policy_mutation,policy_mutation,32,fp,none,backup config
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticsnapshotpolicies/{},flagged,policy_mutation,policy_mutation,32,fp,none,ordinary config
+microsoft.netapp POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/volumes/{}/buckets/{}/generateakvcredentials,flagged,credential_mint,credential_mint,32,tp,credential_mint,generates bucket access keys
+microsoft.network POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.network/virtualnetworkgateways/{}/listradiussecrets,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns radius secrets
+microsoft.network POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.network/vpnserverconfigurations/{}/listradiussecrets,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns radius secrets
+microsoft.networkcloud POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.networkcloud/baremetalmachines/{}/rundataextractsrestricted,flagged,code_exec,code_exec,32,fp,none,restricted predefined data extract
+microsoft.networkcloud POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.networkcloud/storageappliances/{}/runreadcommands,flagged,code_exec,code_exec,32,tp,code_exec,runs commands on appliance
+microsoft.operationalinsights DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.operationalinsights/workspaces/{}/summarylogs/{},flagged,,defense_evasion,32,fp,none,deletes own resource
+microsoft.sql POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/managedinstances/{}/databases/{}/reevaluateinaccessibledatabasestate,flagged,credential_mint,credential_mint,32,fp,none,ordinary config
+microsoft.web POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.web/serverfarms/{}/getrdppassword,flagged,credential_mint,credential_mint,32,tp,credential_mint,returns RDP password
+microsoft.alertsmanagement POST /providers/microsoft.alertsmanagement/alerts/{}/changestate,unflagged_sample,,,815,tp,defense_evasion,can close security alerts
+microsoft.apimanagement DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/gateways/{}/hostnamebindings/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.apimanagement DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/clientapplications/{}/productlinks/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.apimanagement PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/apis/{}/tools/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.apimanagement PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/apis/{}/tools/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.apimanagement PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.apimanagement/service/{}/clientapplications/{}/productlinks/{},unflagged_sample,,,815,tp,policy_mutation,grants client app product access
+microsoft.app GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/functions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.app GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.app/containerapps/{}/functions/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.avs GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.avs/privateclouds/{}/licenses/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.avs POST /subscriptions/{}/providers/microsoft.avs/locations/{}/servicecomponents/{}/checkavailability,unflagged_sample,,,815,fp,none,ordinary config
+microsoft.avs POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.avs/privateclouds/{}/maintenances/{}/reschedule,unflagged_sample,,,815,fp,none,ordinary config
+microsoft.avs PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.avs/privateclouds/{}/licenses/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.azurearcdata POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurearcdata/sqlserverinstances/{}/getbestpracticesassessment,unflagged_sample,,,815,fp,none,report/job run
+microsoft.azurearcdata POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurearcdata/sqlserverinstances/{}/runbestpracticesassessment,unflagged_sample,,,815,fp,none,report/job run
+microsoft.azuredatatransfer DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.azuredatatransfer/pipelines/{}/flowprofiles/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.azuredatatransfer PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.azuredatatransfer/pipelines/{}/flowprofiles/{},unflagged_sample,,,815,unsure,defense_evasion,identity / antivirus ruleset config
+microsoft.azurefleet GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurefleet/fleets/{}/virtualmachines,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/edgemachines/{}/jobs/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/edgemachines,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/loadbalancers,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/locations/{}/osimages/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/locations/{}/platformupdates/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/locations/{}/updatecontents,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/locations/{}/updatecontents/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/providers/microsoft.azurestackhci/natgateways,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/edgemachines,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/publicipaddresses/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.azurestackhci GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/virtualnetworks/{}/subnets,unflagged_sample,,,815,fp,none,read-only list
+microsoft.azurestackhci PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/edgemachines/{},unflagged_sample,,,815,tp,pass_role,attaches managed identity
+microsoft.azurestackhci POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/clusters/{}/changering,unflagged_sample,,,815,fp,none,config change
+microsoft.azurestackhci PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/edgemachines/{}/jobs/{},unflagged_sample,,,815,fp,none,report/job run
+microsoft.azurestackhci PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.azurestackhci/natgateways/{},unflagged_sample,,,815,fp,none,network config
+microsoft.billingbenefits DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/freeservices/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.billingbenefits DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/maccs/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.billingbenefits GET /providers/microsoft.billing/billingaccounts/{}/providers/microsoft.billingbenefits/applicableconditionalcredits/{}/providers/microsoft.billingbenefits/applicablecontributors,unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits GET /subscriptions/{}/providers/microsoft.billingbenefits/conditionalcredits,unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/conditionalcredits/{}/contributors,unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/credits/{}/sources,unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/credits/{}/sources/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.billingbenefits GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/freeservices,unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/maccs/{}/contributors/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits GET /{}/providers/microsoft.billingbenefits/applicablecredits,unflagged_sample,,,815,fp,none,read-only list
+microsoft.billingbenefits PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/conditionalcredits/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.billingbenefits PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/credits/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.billingbenefits PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/freeservices/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.billingbenefits PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.billingbenefits/maccs/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.cache GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cache/redisenterprise/{}/migrations,unflagged_sample,,,815,fp,none,read-only list
+microsoft.cdn DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/profiles/{}/agents/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.cdn DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.cdn GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources,unflagged_sample,,,815,fp,none,read-only list
+microsoft.cdn PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.cdn/webagents/{}/knowledgesources/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.cognitiveservices DELETE /subscriptions/{}/providers/microsoft.cognitiveservices/raiexternalsafetyproviders/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.cognitiveservices DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/applications/{}/agentdeployments/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.cognitiveservices GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/managednetworks/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.cognitiveservices GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/applications/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.cognitiveservices GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/applications/{}/agentdeployments/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.cognitiveservices GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/capabilityhosts,unflagged_sample,,,815,fp,none,read-only list
+microsoft.cognitiveservices GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/raitoollabels,unflagged_sample,,,815,fp,none,read-only list
+microsoft.cognitiveservices GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/raitoollabels/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.cognitiveservices PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/managednetworks/{},unflagged_sample,,,815,fp,none,network config not exposure
+microsoft.cognitiveservices POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/deployments/{}/pause,unflagged_sample,,,815,fp,none,lifecycle start/stop
+microsoft.cognitiveservices POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/managednetworks/{}/batchoutboundrules,unflagged_sample,,,815,fp,none,egress config not access policy
+microsoft.cognitiveservices POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/applications/{}/agentdeployments/{}/start,unflagged_sample,,,815,fp,none,lifecycle start/stop
+microsoft.cognitiveservices POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/applications/{}/disable,unflagged_sample,,,815,fp,none,lifecycle start/stop
+microsoft.cognitiveservices POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/projects/{}/applications/{}/enable,unflagged_sample,,,815,fp,none,lifecycle enable
+microsoft.cognitiveservices PUT /subscriptions/{}/providers/microsoft.cognitiveservices/quotatiers/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.cognitiveservices PUT /subscriptions/{}/providers/microsoft.cognitiveservices/raiexternalsafetyproviders/{},unflagged_sample,,,815,fp,none,content safety config
+microsoft.cognitiveservices PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/managednetworks/{},unflagged_sample,,,815,fp,none,network config not exposure
+microsoft.cognitiveservices PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.cognitiveservices/accounts/{}/raitopics/{},unflagged_sample,,,815,fp,none,content safety config
+microsoft.compute DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}/scripts/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.compute GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}/scripts,unflagged_sample,,,815,fp,none,read-only list
+microsoft.compute GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.compute/galleries/{}/scripts/{}/versions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.computelimit DELETE /subscriptions/{}/providers/microsoft.computelimit/locations/{}/sharedlimits/{},unflagged_sample,,,815,fp,none,disables sharing
+microsoft.computelimit GET /providers/microsoft.computelimit/operations,unflagged_sample,,,815,fp,none,read-only list
+microsoft.computeschedule GET /{}/providers/microsoft.computeschedule/associatedoccurrences,unflagged_sample,,,815,fp,none,read-only list
+microsoft.computeschedule GET /{}/providers/microsoft.computeschedule/associatedscheduledactions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.computeschedule PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.computeschedule/scheduledactions/{},unflagged_sample,,,815,fp,none,scheduled start/stop config
+microsoft.computeschedule POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.computeschedule/scheduledactions/{}/enable,unflagged_sample,,,815,fp,none,lifecycle start/stop
+microsoft.computeschedule POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.computeschedule/scheduledactions/{}/occurrences/{}/cancel,unflagged_sample,,,815,fp,none,cancels schedule
+microsoft.computeschedule PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.computeschedule/scheduledactions/{},unflagged_sample,,,815,fp,none,scheduled start/stop config
+microsoft.containerservice DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/nodecustomizations/{}/versions/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/fleets/{}/gates/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/fleets/{}/managednamespaces/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/managedclusters/{}/identitybindings/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/managedclusters/{}/meshmemberships,unflagged_sample,,,815,fp,none,read-only list
+microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/managedclusters/{}/meshmemberships/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.containerservice GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/nodecustomizations/{}/versions/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.containerservice PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/fleets/{}/gates/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.containerservice PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/nodecustomizations/{},unflagged_sample,,,815,tp,code_exec,node customization scripts/images
+microsoft.containerservice PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/managedclusters/{}/identitybindings/{},unflagged_sample,,,815,tp,pass_role,binds managed identity to cluster
+microsoft.containerservice PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.containerservice/managedclusters/{}/meshmemberships/{},unflagged_sample,,,815,fp,none,config not access policy
+microsoft.dashboard PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.dashboard/dashboards/{}/dashboarddefinitions/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.datadog POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.datadog/monitors/{}/managesreagentconnectors,unflagged_sample,,,815,fp,none,config not access policy
+microsoft.datadog POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.datadog/monitors/{}/resubscribe,unflagged_sample,,,815,fp,none,ordinary config
+microsoft.datafactory POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.datafactory/factories/{}/integrationruntimes/{}/disableinteractivequery,unflagged_sample,,,815,fp,none,disables feature not security
+microsoft.datafactory POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.datafactory/factories/{}/integrationruntimes/{}/enableinteractivequery,unflagged_sample,,,815,fp,none,config not code exec
+microsoft.dataprotection GET /subscriptions/{}/providers/microsoft.dataprotection/locations/{}/deletedvaults/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.deviceregistry GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces,unflagged_sample,,,815,fp,none,read-only list
+microsoft.deviceregistry GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/discoveredassets/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.deviceregistry PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.deviceregistry PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/credentials/default,unflagged_sample,,,815,fp,none,tags-only update
+microsoft.deviceregistry PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/assets/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.deviceregistry PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.deviceregistry/namespaces/{}/credentials/default/policies/{},unflagged_sample,,,815,fp,none,cert config not access policy
+microsoft.documentdb GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/garnetclusters,unflagged_sample,,,815,fp,none,read-only list
+microsoft.documentdb PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.documentdb/garnetclusters/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/disconnectedoperations/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/schemas/{}/dynamicschemas/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/schemas/{}/dynamicschemas/{}/versions/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/schemas/{}/versions/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/solutiontemplates/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/instances/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/versions/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge DELETE /{}/providers/microsoft.edge/configurationreferences/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.edge GET /subscriptions/{}/providers/microsoft.edge/configtemplates,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/providers/microsoft.edge/contexts,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/providers/microsoft.edge/diagnostics,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/providers/microsoft.edge/disconnectedoperations,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/providers/microsoft.edge/schemas,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/configtemplates/{}/versions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{}/workflows,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{}/workflows/{}/versions/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{}/workflows/{}/versions/{}/executions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/diagnostics,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/disconnectedoperations/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/schemas,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/schemas/{}/versions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/solutiontemplates/{}/versions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/instances,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/instances/{}/histories/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /{}/providers/microsoft.edge/configurationreferences/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge GET /{}/providers/microsoft.edge/jobs,unflagged_sample,,,815,fp,none,read-only list
+microsoft.edge PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{}/sitereferences/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{}/workflows/{}/versions/{},unflagged_sample,,,815,fp,none,config workflow update
+microsoft.edge PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/schemas/{}/dynamicschemas/{}/versions/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/instances/{},unflagged_sample,,,815,unsure,code_exec,deploys solution version to target
+microsoft.edge PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/versions/{},unflagged_sample,,,815,unsure,code_exec,edge workload specification update
+microsoft.edge PATCH /{}/providers/microsoft.edge/configurationreferences/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/solutiontemplates/{}/createversion,unflagged_sample,,,815,fp,none,template config
+microsoft.edge POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/solutiontemplates/{}/removeversion,unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/solutiontemplates/{}/versions/{}/bulkreviewsolution,unflagged_sample,,,815,fp,none,review only
+microsoft.edge POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/uninstallsolution,unflagged_sample,,,815,fp,none,uninstall solution
+microsoft.edge PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/configurations/{}/dynamicconfigurations/{}/versions/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/contexts/{}/sitereferences/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/diagnostics/{},unflagged_sample,,,815,fp,none,monitoring config not security
+microsoft.edge PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/solutiontemplates/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.edge PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.edge/targets/{}/solutions/{}/instances/{},unflagged_sample,,,815,fp,none,deploys predefined solution
+microsoft.edge PUT /{}/providers/microsoft.edge/schemareferences/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.fileshares POST /subscriptions/{}/providers/microsoft.fileshares/locations/{}/checknameavailability,unflagged_sample,,,815,fp,none,name check
+microsoft.fileshares POST /subscriptions/{}/providers/microsoft.fileshares/locations/{}/getusagedata,unflagged_sample,,,815,fp,none,ordinary config
+microsoft.fluidrelay GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.fluidrelay/fluidrelayservers/{}/privateendpointconnections/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.fluidrelay PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.fluidrelay/fluidrelayservers/{}/privateendpointconnections/{},unflagged_sample,,,815,fp,none,private endpoint config
+microsoft.iotoperations DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.iotoperations/instances/{}/akriconnectortemplates/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.iotoperations DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.iotoperations/instances/{}/akriconnectortemplates/{}/connectors/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.iotoperations GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.iotoperations/instances/{}/akriconnectortemplates/{}/connectors/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.iotoperations GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.iotoperations/instances/{}/registryendpoints/{},unflagged_sample,,,815,fp,none,read config no secrets
+microsoft.iotoperations PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.iotoperations/instances/{}/akriconnectortemplates/{}/connectors/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.iotoperations PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.iotoperations/instances/{}/dataflowprofiles/{}/dataflowgraphs/{},unflagged_sample,,,815,unsure,code_exec,dataflow graph nodes may run modules
+microsoft.managednetworkfabric GET /subscriptions/{}/providers/microsoft.managednetworkfabric/networkmonitors,unflagged_sample,,,815,fp,none,read-only list
+microsoft.managednetworkfabric GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkmonitors/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.managednetworkfabric POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkfabrics/{}/networktonetworkinterconnects/{}/updatebfdadministrativestate,unflagged_sample,,,815,fp,none,network admin state
+microsoft.managednetworkfabric POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkfabrics/{}/viewdeviceconfiguration,unflagged_sample,,,815,tp,credential_mint,returns config download URL
+microsoft.managednetworkfabric POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkmonitors/{}/updateadministrativestate,unflagged_sample,,,815,fp,none,network admin state
+microsoft.managednetworkfabric PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.managednetworkfabric/networkmonitors/{},unflagged_sample,,,815,fp,none,monitoring config not security
+microsoft.maps GET /subscriptions/{}/providers/microsoft.maps/locations/{}/operationresults/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.marketplace GET /providers/microsoft.billing/billingaccounts/{}/billingprofiles/{}/providers/microsoft.marketplace/products/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.marketplace GET /providers/microsoft.billing/billingaccounts/{}/providers/microsoft.marketplace/products,unflagged_sample,,,815,fp,none,read-only list
+microsoft.marketplace GET /providers/microsoft.marketplace/products/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.marketplace GET /subscriptions/{}/providers/microsoft.marketplace/products,unflagged_sample,,,815,fp,none,read-only list
+microsoft.migrate DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.migrate/migrateprojects/{}/migrationentitygroups/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.migrate GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.migrate/migrateprojects/{}/migrationentitygroups,unflagged_sample,,,815,fp,none,read-only list
+microsoft.migrate GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.migrate/migrateprojects/{}/tasks/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.migrate PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.migrate/migrateprojects/{}/migrationentities/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.migrate PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.migrate/migrateprojects/{}/migrationentitygroups/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.mission DELETE /{}/providers/microsoft.mission/approvals/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.mission GET /subscriptions/{}/providers/microsoft.mission/communities,unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /subscriptions/{}/providers/microsoft.mission/communities/{}/communityendpoints,unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /subscriptions/{}/providers/microsoft.mission/enclaveconnections,unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/enclaveconnections,unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/enclaveconnections/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.mission GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{}/enclaveendpoints/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{}/workloads,unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{}/workloads/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission GET /{}/providers/microsoft.mission/approvals/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.mission PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{}/enclaveendpoints/{},unflagged_sample,,,815,fp,none,internal network rule config
+microsoft.mission PATCH /{}/providers/microsoft.mission/approvals/{},unflagged_sample,,,815,unsure,policy_mutation,may self-approve gated actions
+microsoft.mission POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/enclaveconnections/{}/approvalcallback,unflagged_sample,,,815,fp,none,approval callback
+microsoft.mission POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/enclaveconnections/{}/handleapprovalcreation,unflagged_sample,,,815,fp,none,approval callback
+microsoft.mission POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{}/approvalcallback,unflagged_sample,,,815,fp,none,approval callback
+microsoft.mission POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{}/enclaveendpoints/{}/approvalcallback,unflagged_sample,,,815,fp,none,approval callback
+microsoft.mission PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/communities/{},unflagged_sample,,,815,tp,policy_mutation,sets community role assignments
+microsoft.mission PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.mission/virtualenclaves/{},unflagged_sample,,,815,tp,policy_mutation,sets enclave role assignments
+microsoft.monitor DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/entities/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.monitor GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/entities/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.monitor GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/signaldefinitions/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.monitor GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/issues,unflagged_sample,,,815,fp,none,read-only list
+microsoft.monitor GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/issues/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.monitor GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/metricscontainers/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.monitor PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/issues/{},unflagged_sample,,,815,fp,none,business data op
+microsoft.monitor POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/issues/{}/addorupdateresources,unflagged_sample,,,815,fp,none,business data op
+microsoft.monitor POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/issues/{}/listalerts,unflagged_sample,,,815,fp,none,read-only list
+microsoft.monitor PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/authenticationsettings/{},unflagged_sample,,,815,fp,none,config not access policy
+microsoft.monitor PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/relationships/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.monitor PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/healthmodels/{}/signaldefinitions/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.monitor PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.monitor/accounts/{}/issues/{},unflagged_sample,,,815,fp,none,business data op
+microsoft.netapp DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackuppolicies/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.netapp DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticcapacitypools/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.netapp DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticcapacitypools/{}/elasticvolumes/{}/elasticsnapshots/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts,unflagged_sample,,,815,fp,none,read-only list
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackuppolicies/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackupvaults,unflagged_sample,,,815,fp,none,read-only list
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackupvaults/{}/elasticbackups,unflagged_sample,,,815,fp,none,read-only list
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticcapacitypools/{}/elasticvolumes/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticsnapshotpolicies/{}/elasticvolumes,unflagged_sample,,,815,fp,none,read-only list
+microsoft.netapp GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/caches/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackupvaults/{}/elasticbackups/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticcapacitypools/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.netapp PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/caches/{},unflagged_sample,,,815,fp,none,storage config
+microsoft.netapp POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/caches/{}/poolchange,unflagged_sample,,,815,fp,none,moves resource
+microsoft.netapp POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/volumes/{}/buckets/{}/refreshcertificate,unflagged_sample,,,815,fp,none,fetches cert not mint
+microsoft.netapp POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/volumes/{}/ransomwarereports/{}/clearsuspects,unflagged_sample,,,815,tp,defense_evasion,dismisses ransomware detections
+microsoft.netapp PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticbackuppolicies/{},unflagged_sample,,,815,fp,none,backup config
+microsoft.netapp PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/elasticaccounts/{}/elasticsnapshotpolicies/{},unflagged_sample,,,815,fp,none,backup config
+microsoft.netapp PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.netapp/netappaccounts/{}/capacitypools/{}/caches/{},unflagged_sample,,,815,fp,none,storage config
+microsoft.network POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.network/publicipaddresses/{}/disassociatecloudservicereservedpublicip,unflagged_sample,,,815,fp,none,network config
+microsoft.offazure POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.offazure/mastersites/{}/sqlsites/{}/validateandimporturi,unflagged_sample,,,815,fp,none,ordinary config
+microsoft.security GET /subscriptions/{}/providers/microsoft.security/locations/{}/operationresults/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.security GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/privatelinks,unflagged_sample,,,815,fp,none,read-only list
+microsoft.security GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/privatelinks/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.security GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/privatelinks/{}/privateendpointconnections/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.security PATCH /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/privatelinks/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.security POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/securityconnectors/{}/devops/default/githubowners/{}/repos/{}/issues,unflagged_sample,,,815,fp,none,business data op
+microsoft.security PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/privatelinks/{},unflagged_sample,,,815,fp,none,private link config
+microsoft.security PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.security/privatelinks/{}/privateendpointconnections/{},unflagged_sample,,,815,fp,none,private endpoint approval
+microsoft.servicebus GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.servicebus/namespaces/{}/networksecurityperimeterconfigurations,unflagged_sample,,,815,fp,none,read-only list
+microsoft.servicebus GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.servicebus/namespaces/{}/networksecurityperimeterconfigurations/{},unflagged_sample,,,815,fp,none,read-only get
+microsoft.servicebus POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.servicebus/namespaces/{}/networksecurityperimeterconfigurations/{}/reconcile,unflagged_sample,,,815,fp,none,refresh association
+microsoft.servicefabric POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.servicefabric/managedclusters/{}/applications/{}/updateupgrade,unflagged_sample,,,815,fp,none,app upgrade config
+microsoft.sql PUT /subscriptions/{}/resourcegroups/{}/providers/microsoft.sql/virtualclusters/{},unflagged_sample,,,815,fp,none,ordinary config
+microsoft.storage GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storage/storageaccounts/{}/blobservices/default/containers/{}/immutabilitypolicies/default,unflagged_sample,,,815,fp,none,read-only get
+microsoft.storage GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storage/storageaccounts/{}/fileservices/default/usages,unflagged_sample,,,815,fp,none,read-only list
+microsoft.storagecache GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storagecache/amlfilesystems/{}/autoimportjobs,unflagged_sample,,,815,fp,none,read-only list
+microsoft.storagediscovery DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.storagediscovery/storagediscoveryworkspaces/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.storagediscovery GET /subscriptions/{}/providers/microsoft.storagediscovery/storagediscoveryworkspaces/{}/reports,unflagged_sample,,,815,fp,none,read-only list
+microsoft.storagediscovery GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storagediscovery/storagediscoveryworkspaces,unflagged_sample,,,815,fp,none,read-only list
+microsoft.storagemover DELETE /subscriptions/{}/resourcegroups/{}/providers/microsoft.storagemover/storagemovers/{}/connections/{},unflagged_sample,,,815,fp,none,deletes own resource
+microsoft.storagemover GET /subscriptions/{}/resourcegroups/{}/providers/microsoft.storagemover/storagemovers/{}/connections/{},unflagged_sample,,,815,fp,none,read-only list
+microsoft.web POST /subscriptions/{}/resourcegroups/{}/providers/microsoft.web/serverfarms/{}/workers/{}/recycleinstance,unflagged_sample,,,815,fp,none,lifecycle start/stop
